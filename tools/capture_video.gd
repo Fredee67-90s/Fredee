@@ -45,6 +45,16 @@ func _run() -> void:
 	_player = _world.get_node("Player")
 	_camera = _world.get_node("CameraRig")
 	await process_frame
+	# One physics step per rendered frame, and no catch-up. Software
+	# rendering takes seconds a frame, and by default Godot answers a slow
+	# frame by running up to eight physics steps to keep up with the wall
+	# clock. That silently stretches every beat by a factor it does not
+	# report: the run-ups overshoot, the jumps sail past the boxes, and the
+	# recording stops matching the dry run that was used to check the route.
+	# Here wall-clock time means nothing and only the step count does.
+	Engine.max_physics_steps_per_frame = 1
+	Engine.time_scale = 1.0
+
 	_dry = DisplayServer.get_name() == "headless"
 	if _dry:
 		print("headless: dry run, no frames written")

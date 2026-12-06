@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/training_ground.gd" id="1_world"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="3_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/mobile_controls.tscn" id="4_touch"]
+[ext_resource type="Script" path="res://scripts/ui/debug_label.gd" id="5_debug"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.62, 0.66, 0.68, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.76, 0.8, 1)
+ambient_light_energy = 0.48
+tonemap_mode = 0
+sdfgi_enabled = false
+glow_enabled = false
+fog_enabled = false
+
+[sub_resource type="LabelSettings" id="DebugText"]
+font_size = 16
+font_color = Color(0.92, 0.94, 0.95, 1)
+outline_size = 4
+outline_color = Color(0.05, 0.06, 0.07, 0.85)
+
+[node name="TrainingGround" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766, -0.407, 0.497, 0, 0.774, 0.633, -0.643, -0.485, 0.593, 0, 12, 0)
+light_energy = 0.95
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="Boxes" type="Node3D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 6)
+
+[node name="CameraRig" parent="." instance=ExtResource("3_camera")]
+target_path = NodePath("../Player")
+
+[node name="MobileControls" parent="." instance=ExtResource("4_touch")]
+player_path = NodePath("../Player")
+camera_rig_path = NodePath("../CameraRig")
+
+[node name="DebugLayer" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="DebugLabel" type="Label" parent="DebugLayer"]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 440.0
+offset_bottom = 220.0
+label_settings = SubResource("DebugText")
+script = ExtResource("5_debug")
+player_path = NodePath("../../Player")
+camera_rig_path = NodePath("../../CameraRig")

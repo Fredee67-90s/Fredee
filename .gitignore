@@ -1,0 +1,16 @@
+# Godot
+.godot/
+.import/
+export.cfg
+export_presets.cfg
+*.translation
+
+# Blender
+*.blend1
+art/blender/__pycache__/
+
+# Local tooling. tools/ is committed — it holds the generators and verifiers.
+# Only a downloaded engine binary would land here, and it never gets committed.
+bin/
+*.x86_64
+Godot_v*

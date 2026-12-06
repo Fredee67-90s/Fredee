@@ -154,6 +154,12 @@ pacing — is still open.
 
 ---
 
+- `jump_fall` holds the arms straight out to the sides. It reads clearly as
+  falling and it is unmistakable against `jump_rise`, but in a still it looks
+  more like a star than a ninja. The pose is in `fall_pose()` in
+  `art/blender/ninja_anim.py` and wants the arms brought forward and down
+  before anyone sees this outside the team.
+
 ## Things deliberately not built
 
 Wall running, tree climbing, water running — all present in the reference

@@ -198,6 +198,14 @@ namespace Fredee.Motor
             _controller.stepOffset = Mathf.Min(_controller.stepOffset, height * 0.45f);
         }
 
+        public void SetStepOffset(float stepOffset)
+        {
+            if (_controller == null) _controller = GetComponent<CharacterController>();
+            // Unity requires the step offset to stay under the capsule height, or the
+            // controller silently refuses to move at all.
+            _controller.stepOffset = Mathf.Clamp(stepOffset, 0f, _controller.height * 0.45f);
+        }
+
         public void SuppressGroundProbe(float seconds)
         {
             _groundSuppression.Set(seconds);

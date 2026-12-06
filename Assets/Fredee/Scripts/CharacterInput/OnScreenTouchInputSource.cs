@@ -235,14 +235,18 @@ namespace Fredee.CharacterInput
             {
                 if (_hideStickWhenIdle && _stickBase.gameObject.activeSelf != active)
                     _stickBase.gameObject.SetActive(active);
-                if (active) _stickBase.position = _stickOrigin;
+                if (active) _stickBase.position = new Vector3(_stickOrigin.x, _stickOrigin.y, 0f);
             }
 
             if (_stickKnob != null)
             {
                 if (_hideStickWhenIdle && _stickKnob.gameObject.activeSelf != active)
                     _stickKnob.gameObject.SetActive(active);
-                if (active) _stickKnob.position = _stickOrigin + Current.Move * radiusPixels;
+                if (active)
+                {
+                    Vector2 knob = _stickOrigin + Current.Move * radiusPixels;
+                    _stickKnob.position = new Vector3(knob.x, knob.y, 0f);
+                }
             }
         }
     }

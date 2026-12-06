@@ -57,6 +57,9 @@ namespace Fredee.Motor
         /// <summary>Resize the capsule. Lets chibi and normal proportions share one controller.</summary>
         void Resize(float height, float radius);
 
+        /// <summary>Highest obstacle the character walks up without jumping.</summary>
+        void SetStepOffset(float stepOffset);
+
         /// <summary>
         /// Ignore the ground for a moment. Called when a jump starts so the character does not
         /// immediately re-detect the floor it just left.

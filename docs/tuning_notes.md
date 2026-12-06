@@ -76,6 +76,31 @@ at touchdown, which the spec forbids. The animator time-scales the clip to fit
 completes at 0.375 s. That is the belt; the braces is that landing always
 travels to `jump_land` regardless of what the flip is doing.
 
+### The 4m box versus the double jump
+
+Measured in engine, at a standing run and the spec's `gravity 22`,
+`jump_height 2.8` and `double_jump_height 2.0`:
+
+| landing height | horizontal carry from takeoff | peak reached |
+|---|---|---|
+| 1 m box | 8.85 m | 2.92 m |
+| 2 m box | 7.80 m | 2.92 m |
+| 4 m box, double jump | 8.70 m | **4.23 m** |
+
+So a double jump clears the tallest test box by **23 cm**, and only when the
+second press comes near the top of the first jump. Press it early or late and
+the 4 m box is unreachable.
+
+That may well be the intention — the tallest box in a training ground ought to
+be the one you have to do properly. But it is 23 cm of margin on a value the
+spec gives as a starting point, so it should be a decision rather than a
+coincidence. Raising `double_jump_height` from 2.0 to about 2.4 would make it
+comfortable; leaving it makes the 4 m box a skill check. Not changed, because
+the spec's numbers are the spec's numbers until Ferdinand says otherwise.
+
+Worth re-measuring after any change to `gravity`, `apex_gravity_scale` or
+`apex_hang_threshold`: the apex float contributes most of the clearance.
+
 ### Camera framing
 
 The reference puts the feet at about 85% down the screen and the head at about

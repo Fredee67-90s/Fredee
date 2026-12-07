@@ -9,7 +9,7 @@ import {TAG, CARD, NEWS, T34, T39, T44, SIGN1, SIGN2, SIGN3, WIN} from './stage'
 
 /** set props the camera can frame (centre + radius / half-extents), kept in step with set.tsx */
 export const PROPS: Props = {
-  tag: [TAG, 0.17], card: [CARD, 0.32], news: [[NEWS[0], NEWS[1] - 0.04, NEWS[2] + 0.1], 0.28],
+  tag: [TAG, 0.17], card: [CARD, 0.32], news: [[NEWS[0], NEWS[1] - 0.04, NEWS[2] + 0.01], 0.28],
   t34: [T34, 0.14], t39: [T39, 0.14], t44: [T44, 0.14],
   sign1: [SIGN1, 0.42], sign2: [SIGN2, 0.4], sign3: [SIGN3, 0.42], win: [WIN, 0.55],
 };

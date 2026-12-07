@@ -561,9 +561,15 @@ export function hatTex(who: Who, view: View): PartTex | null {
   const sd = view === 'side' ? 1 : 0;
   // SHAPE: hats sit askew (front: per-character tilt; side: brim snapped down at the front), brims are lenses with pointed,
   // up-turned tips (was flat ellipses), crowns are tapered with a pinch (was rounded domes)
-  const tilt = view === 'side' ? (L.hat === 'cloche' ? 0.04 : 0.07) : view === 'back' ? -SHAPES[who].tilt : SHAPES[who].tilt;
+  // FACES: the reference tilts hats 5-15 deg, but a full tilt swings a brim tip up to 7 cm on a 25 cm
+  // head, which bares the skull on the rising side and reads as a hat that is not seated. Damped to the
+  // low end of the measured band (0.22 rad -> 0.10 = 5.7 deg), which keeps the askew character cue.
+  const TILT_K = 0.45;
+  const tilt = view === 'side' ? (L.hat === 'cloche' ? 0.04 : 0.07) : (view === 'back' ? -SHAPES[who].tilt : SHAPES[who].tilt) * TILT_K;
   return mk(`hat:${who}:${view}`, rx * 3.2, ry * 2.6, rx * 1.6, ry * 1.85, 1100, (g) => {
-    const by = L.hat === 'cloche' ? by0 - 0.025 : L.hat === 'cap' ? by0 + 0.01 : by0;
+    // FACES: a boater is a flat straw disc, so at by0 it perches on the crown of the skull and the head
+    // shows above its brim. Dropped 2.2 cm, like the cap, so it sits ON the head.
+    const by = L.hat === 'cloche' ? by0 - 0.025 : L.hat === 'cap' ? by0 + 0.01 : L.hat === 'boater' ? by0 + 0.022 : by0;
     g.translate(0, by); g.rotate(tilt); g.translate(0, -by);
     /** brim lens: pointed tips lifted by `up`; half = front (lower) half only */
     const lens = (cx: number, hw: number, th: number, up: number, half: boolean) => {
@@ -582,13 +588,13 @@ export function hatTex(who: Who, view: View): PartTex | null {
       brush(g, [-rx * 0.12, by - 0.17], [-rx * 0.06, by - 0.13], [-rx * 0.02, by - 0.11], 0.002, 0.007, 0.001);
       lens(sd * 0.03, rx * 1.42, 0.036, 0.03, true);
     } else if (L.hat === 'boater') {
-      lens(sd * 0.02, rx * 1.34, 0.032, 0.012, false);
-      const C = () => { g.moveTo(-rx * 0.74, by); g.lineTo(-rx * 0.66, by - 0.125); g.lineTo(rx * 0.66, by - 0.125); g.lineTo(rx * 0.74, by); g.closePath(); };
+      lens(sd * 0.02, rx * 1.44, 0.032, 0.012, false);
+      const C = () => { g.moveTo(-rx * 0.84, by); g.lineTo(-rx * 0.75, by - 0.125); g.lineTo(rx * 0.75, by - 0.125); g.lineTo(rx * 0.84, by); g.closePath(); };
       inkUnder(g, C, 0.6);
       g.beginPath(); C(); g.fillStyle = col; g.fill(); g.save(); g.beginPath(); C(); g.clip(); g.fillStyle = band; g.fillRect(-rx, by - 0.062, rx * 2, 0.042);
-      g.lineWidth = 0.004; g.strokeStyle = 'rgba(122,59,34,.45)'; for (let x = -rx * 0.7; x < rx * 0.7; x += 0.02) { g.beginPath(); g.moveTo(x, by - 0.125); g.lineTo(x + 0.01, by - 0.062); g.stroke(); } g.restore();
-      g.beginPath(); C(); inkS(g); g.beginPath(); ell(g, 0, by - 0.125, rx * 0.66, 0.026); fillInk(g, col);
-      lens(sd * 0.02, rx * 1.34, 0.032, 0.012, true);
+      g.lineWidth = 0.004; g.strokeStyle = 'rgba(122,59,34,.45)'; for (let x = -rx * 0.8; x < rx * 0.8; x += 0.02) { g.beginPath(); g.moveTo(x, by - 0.125); g.lineTo(x + 0.01, by - 0.062); g.stroke(); } g.restore();
+      g.beginPath(); C(); inkS(g); g.beginPath(); ell(g, 0, by - 0.125, rx * 0.75, 0.026); fillInk(g, col);
+      lens(sd * 0.02, rx * 1.44, 0.032, 0.012, true);
     } else if (L.hat === 'cloche') {
       // bell pulled down on one side (asymmetric hem dipping toward the flower)
       const C = () => { g.moveTo(-rx * 1.12, by + 0.05); g.bezierCurveTo(-rx * 1.2, by - 0.24, rx * 1.14, by - 0.22, rx * 1.14, by + 0.09); g.lineTo(rx * 1.22, by + 0.13);

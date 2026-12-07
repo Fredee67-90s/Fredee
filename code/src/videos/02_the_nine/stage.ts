@@ -12,7 +12,7 @@ export {TOTAL, shotAt};
 // ---- the two hero price cards and the props the camera frames (kept in step with set.tsx / takes.ts) ----
 export const TAG: V3 = [-0.95, 1.08, -4.2];       // shelf card on a wire arm, in the aisle, facing +x (eye level: heads are at y 1.05-1.10)
 export const CARD: V3 = [-2.4, 1.7, 1.6];         // card hanging over the till, facing +z
-export const NEWS: V3 = [2.7, 0.78, -0.2];        // 1880s newspaper spread on a barrel in the side aisle
+export const NEWS: V3 = [2.7, 0.775, -0.2];        // 1880s newspaper spread on a barrel in the side aisle
 export const RACK: V3 = [6.9, 0.95, 4.78];        // sidewalk dress rack, three tags
 // z 4.95: the tags hang on the STREET side of the dresses (rail 4.78, dresses 4.84) - behind them the
 // camera frames the back of a frock

@@ -78,7 +78,10 @@ export const SetBefore: React.FC<P> = ({d, f, st, tod}) => {
     <group position={[NEWS[0], 0, NEWS[2]]}>
       <M m={q.barrel} g={cyl} p={[0, 0.35, 0]} s={[0.58, 0.7, 0.58]} />
       <M m={q.iron} g={cyl} p={[0, 0.17, 0]} s={[0.6, 0.05, 0.6]} sh={false} /><M m={q.iron} g={cyl} p={[0, 0.55, 0]} s={[0.6, 0.05, 0.6]} sh={false} />
-      <mesh geometry={plane} material={q.news} position={[0, NEWS[1] - 0.04, 0.1]} rotation={[-1.05, 0, 0.1]} scale={[0.42, 0.52, 1]} />
+      {/* flat on the barrel head, not a card stood up through it: barrel top is y 0.70 (centre 0.35 + half
+          of height 0.7), so the sheet lies at 0.735 with a 0.12 rad tilt, and 0.36 x 0.45 keeps its corners
+          inside the 0.29 m rim instead of hanging in the air */}
+      <mesh geometry={plane} material={q.news} position={[0, NEWS[1] - 0.04, 0.01]} rotation={[-Math.PI / 2 + 0.12, 0, 0.1]} scale={[0.36, 0.45, 1]} />
     </group>
 
     {/* ---- the sidewalk dress rack: three dresses, three tags ---- */}

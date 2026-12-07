@@ -8,7 +8,8 @@
     "typecheck": "tsc -p src/videos/02_the_nine/tsconfig.json",
     "gates": "tsx --tsconfig src/videos/02_the_nine/tsconfig.json src/engine/check/gates.ts",
     "still:full": "REMOTION_LOOK=full remotion still src/index.ts Preview out/still_full.png --frame=60",
-    "preview:full": "REMOTION_LOOK=full remotion render src/index.ts Preview out/preview_full.mp4"
+    "preview:full": "REMOTION_LOOK=full remotion render src/index.ts Preview out/preview_full.mp4",
+    "shake": "tsx --tsconfig src/videos/02_the_nine/tsconfig.json src/engine/check/shake.ts"
   },
   "dependencies": {
     "@fontsource/archivo-black": "^5.3.0",

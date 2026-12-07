@@ -13,14 +13,17 @@ bad=()
 n=0
 while read -r t v; do
   n=$((n+1))
-  big=$(awk -v v="$v" 'BEGIN{print (v>15)?1:0}')
+  big=$(awk -v v="$v" 'BEGIN{print (v>12)?1:0}')
   [ "$big" = "1" ] || continue
   i=$n
   a=$(printf "%s/element-%04d.png" "$DIR" $((i-1))); c=$(printf "%s/element-%04d.png" "$DIR" $((i+1)))
   [ -f "$a" ] && [ -f "$c" ] || continue
   skip=$(convert "$a" "$c" -compose difference -composite -format "%[fx:mean*255]" info:)
-  # neighbours match each other => the frame between them is the odd one out
-  if awk -v s="$skip" 'BEGIN{exit !(s<12)}'; then bad+=("$i"); fi
+  # Ratio, not a fixed threshold: a corrupt frame differs from its predecessor FAR more than the
+  # predecessor differs from the frame after it (the change reverts). A genuine cut or a fast move
+  # gives roughly the same figure both ways, because the change persists. A fixed cut-off fails
+  # here - during a travel the neighbours are already 13-18 apart, which hid two corrupt frames.
+  if awk -v x="$v" -v s="$skip" 'BEGIN{exit !(x > 2.5*s)}'; then bad+=("$i"); fi
 done < /tmp/d.txt
 echo "corrupt frames: ${#bad[@]}"
 printf '%s\n' "${bad[@]}" | tr '\n' ',' | sed 's/,$//'

@@ -14,7 +14,7 @@ import {drawPrice, drawBoard, drawTagS, drawNewspaper} from './props';
 import type {Stage} from './stage';
 import {TAG, CARD, NEWS, T34, T39, T44, SIGN1, SIGN2, SIGN3, WIN} from './stage';
 
-export const AUDIO: {voice: string | null; bed: string | null} = {voice: null, bed: null};
+export const AUDIO: {voice: string | null; bed: string | null} = {voice: 'voice.wav', bed: null};
 
 const box = new THREE.BoxGeometry(1, 1, 1), plane = new THREE.PlaneGeometry(1, 1), cyl = new THREE.CylinderGeometry(0.5, 0.5, 1, 14);
 const unlit = (t: THREE.Texture) => new THREE.MeshBasicMaterial({map: t});

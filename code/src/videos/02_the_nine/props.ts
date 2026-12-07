@@ -47,8 +47,8 @@ export function drawTagS(txt: string) {
   const W = 256, H = 192, [c, g] = mk(W, H);
   g.fillStyle = '#f4ead6'; g.fillRect(0, 0, W, H); g.lineWidth = 10; g.strokeStyle = INK; g.strokeRect(5, 5, W - 10, H - 10);
   g.beginPath(); g.arc(W / 2, 34, 11, 0, 7); g.fillStyle = INK; g.fill();
-  g.fillStyle = '#b2391f'; g.font = `900 92px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText(txt, W / 2, 122);
+  g.fillStyle = '#b2391f'; g.font = `900 84px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('$' + txt, W / 2, 122);
   return tex(c);
 }
 /** 1880s newspaper page: dry-goods column already full of 99 cent prices */

@@ -14,9 +14,11 @@ export const TAG: V3 = [-0.95, 1.08, -4.2];       // shelf card on a wire arm, i
 export const CARD: V3 = [-2.4, 1.7, 1.6];         // card hanging over the till, facing +z
 export const NEWS: V3 = [2.7, 0.78, -0.2];        // 1880s newspaper spread on a barrel in the side aisle
 export const RACK: V3 = [6.9, 0.95, 4.78];        // sidewalk dress rack, three tags
-export const T34: V3 = [6.1, 1.0, 4.7];
-export const T39: V3 = [6.9, 1.0, 4.7];
-export const T44: V3 = [7.7, 1.0, 4.7];
+// z 4.95: the tags hang on the STREET side of the dresses (rail 4.78, dresses 4.84) - behind them the
+// camera frames the back of a frock
+export const T34: V3 = [6.1, 1.0, 4.95];
+export const T39: V3 = [6.9, 1.0, 4.95];
+export const T44: V3 = [7.7, 1.0, 4.95];
 export const SIGN1: V3 = [10.6, 1.18, 5.2];       // shelf-tag board
 export const SIGN2: V3 = [12.6, 1.25, 5.0];       // diner menu
 export const SIGN3: V3 = [14.6, 1.3, 4.95];       // gas sign
@@ -87,7 +89,7 @@ export function stage(f: number): Stage {
     // ---------------- back inside: the queue ----------------
     case 'last': // "Nobody wanted a fair price. They wanted the nine."
       // the queue is staggered across the floor, not end-on, so all three faces stay clear of each other
-      P.push({who: 'goldman', p: [-2.6, 0, 0.75], act: 'idle', expr: 'smug', gaze: [-2.8, 1, 3.0]});
+      P.push({who: 'goldman', p: [-3.2, 0, 0.5], act: 'idle', expr: 'smug', gaze: [-2.8, 1, 3.0]});   // far end of the counter: the final push passes close to the till
       P.push({who: 'grandma', p: [-2.8, 0, 3.0], act: 'idle', expr: 'happy', gaze: [-2.6, 1, 0.75]});
       P.push({who: 'oldman', p: [-1.9, 0, 3.2], act: 'idle', expr: 'neutral', gaze: CARD});
       P.push({who: 'shopper', p: [-1.0, 0, 3.4], act: 'idle', expr: 'happy', gaze: CARD});

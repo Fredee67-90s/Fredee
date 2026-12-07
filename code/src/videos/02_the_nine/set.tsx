@@ -52,7 +52,7 @@ type P = {d: ReturnType<typeof useSetData>; f: number; st: Stage; cam: THREE.Vec
 
 export const SetBefore: React.FC<P> = ({d, f, st, tod}) => {
   const {m, q} = d;
-  const nine = f >= S.myth + W('myth', 'dropped');                 // the card over the till drops a penny on the word
+  const nine = f >= S.myth + W('myth', 'ninety-nine');             // the card over the till drops a penny ON the number (it is only on screen from "Prices", so flipping on "dropped" is too quick to read)
   const lean = Math.max(0, Math.min(1, (f - S.karma) / 240)) * 0.22; // the chain's board leans over as the year goes
   return (<>
     <Set m={m} f={f} /><Town tod={tod} /><StreetClock hours={st.clock} />
@@ -61,7 +61,7 @@ export const SetBefore: React.FC<P> = ({d, f, st, tod}) => {
 
     {/* ---- hero shelf card: a wire arm off the left gondola, card facing the aisle ---- */}
     <group position={TAG}>
-      <M m={q.iron} g={cyl} p={[-0.08, 0, 0]} s={[0.014, 0.17, 0.014]} r={[0, 0, Math.PI / 2]} sh={false} />
+      <M m={q.iron} g={cyl} p={[-0.1, 0, -0.07]} s={[0.014, 0.22, 0.014]} r={[0, 0, Math.PI / 2]} sh={false} />
       <M m={q.cream} p={[0, 0, -0.012]} s={[0.33, 0.25, 0.025]} />
       <mesh geometry={plane} material={q.tag399} position={[0, 0, 0.006]} scale={[0.31, 0.23, 1]} />
     </group>
@@ -69,8 +69,9 @@ export const SetBefore: React.FC<P> = ({d, f, st, tod}) => {
     {/* ---- the card hanging over the till: 1.00 until the price "dropped", then 99c ---- */}
     <group position={CARD}>
       {[-0.13, 0.13].map((x) => <M key={x} m={q.iron} g={cyl} p={[x, 0.9, 0]} s={[0.01, 1.8, 0.01]} sh={false} />)}
-      <M m={q.cream} p={[0, 0, -0.012]} s={[0.42, 0.32, 0.025]} />
-      <mesh geometry={plane} material={nine ? q.cardNine : q.cardRound} position={[0, 0, 0.006]} scale={[0.4, 0.3, 1]} />
+      <M m={q.cream} p={[0, 0, 0]} s={[0.42, 0.32, 0.025]} />
+      <mesh geometry={plane} material={nine ? q.cardNine : q.cardRound} position={[0, 0, 0.014]} scale={[0.4, 0.3, 1]} />
+      <mesh geometry={plane} material={nine ? q.cardNine : q.cardRound} position={[0, 0, -0.014]} rotation={[0, Math.PI, 0]} scale={[0.4, 0.3, 1]} />
     </group>
 
     {/* ---- the 1880s newspaper, spread on a flour barrel in the side aisle ---- */}

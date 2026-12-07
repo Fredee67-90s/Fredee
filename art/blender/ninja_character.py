@@ -120,101 +120,161 @@ def build_head() -> list[bpy.types.Object]:
 
 
 def build_hair() -> list[bpy.types.Object]:
-    """One solid geometry mass with a jagged spiky silhouette.
+    """One solid geometry mass with a spiky silhouette.
 
-    Not strand cards, not alpha planes: a sculpted chunk with spikes cut into
-    the outline, flat black with barely any highlight.
+    Not strand cards, not alpha planes: a sculpted chunk, flat black with
+    barely any highlight, as section 7 asks for.
 
-    The cap wraps low down the back and sides of the skull and is cut away at
-    the front, so the fringe hangs over the forehead without covering the eyes.
+    Built as three things that do different jobs. A smooth cap that wraps the
+    back and sides of the skull and is cut away at the front. A ring of long
+    spikes sweeping up and back off the crown, which is what gives the
+    silhouette. And a short row of locks hanging over the forehead, stopping
+    above the brows.
+
+    The locks matter more than they sound. An earlier version cut a sawtooth
+    into the bottom edge of the cap instead, and the result read as a bowl cut
+    with a zigzag hem rather than as hair: the teeth all pointed straight down,
+    the same length, evenly spaced. Separate locks of different lengths, each
+    bowed forward off the skull, read as hair falling.
     """
     pieces: list[bpy.types.Object] = []
 
+    # Enough rings to follow the skull. With only a handful the wall between
+    # them is straight, and a straight wall around a head is a crash helmet:
+    # the bottom third was one unbroken cylinder and read as moulded plastic.
+    # The nape ring tucks back in so the mass ends rather than being sawn off.
     cap_profile = [
-        (1.436, 0.088, 0.104),
-        (1.478, 0.091, 0.108),
-        (1.516, 0.092, 0.109),
-        (1.556, 0.086, 0.102),
-        (1.594, 0.068, 0.080),
-        (1.624, 0.036, 0.042),
-        (1.640, 0.012, 0.014),
+        (1.420, 0.080, 0.094),
+        (1.446, 0.086, 0.100),
+        (1.474, 0.088, 0.103),
+        (1.504, 0.088, 0.103),
+        (1.534, 0.086, 0.100),
+        (1.564, 0.079, 0.092),
+        (1.594, 0.064, 0.074),
+        (1.618, 0.040, 0.046),
+        (1.640, 0.013, 0.015),
     ]
     cap = tube(
         "hair_cap",
         [Vector((0.0, 0.008, z)) for z, _a, _b in cap_profile],
         [(rx, ry) for _z, rx, ry in cap_profile],
-        segments=26,
+        segments=28,
         cap_start=False,
     )
-    _shape_hairline(cap, bottom_z=1.436, front_z=Z_HAIRLINE + 0.034)
-    _jag(cap, amount=0.010)
+    # The fringe hangs just over this edge, so the edge itself must sit low.
+    # Lifted clear of the brows it becomes a visible brim with a bare
+    # forehead above it, which is the one thing a fringe is there to prevent.
+    _shape_hairline(cap, bottom_z=1.420, front_z=Z_HAIRLINE - 0.004,
+                    side_z=1.458)
+    # Just enough to stop it reading as a moulded helmet, far less than the
+    # amount that turned the whole mass into noise.
+    _jag(cap, amount=0.003)
     set_material(cap, "hair", COL["hair"])
     shade_smooth(cap)
     pieces.append(_register(cap, HEADB))
 
-    spikes = []
+    locks: list[bpy.types.Object] = []
 
-    # Crown spikes, swept up and back. Deterministic, so the silhouette is the
-    # same every build and the renders in docs/ are reproducible.
-    for i in range(20):
-        a = (i / 20.0) * math.tau
-        jag = ((i * 7) % 5) / 4.0
-        front = max(0.0, -math.cos(a))          # 1 at the front, 0 at the back
-        length = (0.040 + 0.040 * (((i * 11) % 7) / 6.0)) * (1.0 - 0.35 * front)
-        ring_z = 1.560 + 0.030 * math.cos(a * 2.0 + 0.7)
+    # Crown spikes. `a` is measured from dead ahead, which is -Y: the
+    # character is modelled facing Blender's forward.
+    for i in range(13):
+        a = (i / 13.0) * math.tau + 0.24
+        back = max(0.0, math.cos(a))          # 1 behind, 0 in front
+        k = ((i * 5) % 7) / 6.0
+        # Swept, not radial. Spikes of one length pointing straight out make a
+        # sea urchin; the silhouette wants most of the mass travelling back.
+        length = 0.040 + 0.072 * (0.30 + 0.70 * back) * (0.45 + 0.55 * k)
+        ring_z = 1.560 + 0.026 * math.cos(a * 2.0 + 0.5)
+        # Based outside the cap, not on it. Started flush and angled shallow,
+        # a spike lies along the dome and reads as a ridge moulded into a
+        # helmet rather than as a lock standing off the head.
         base = Vector((
-            math.cos(a) * 0.072,
-            math.sin(a) * 0.086 + 0.008,
+            math.sin(a) * 0.082,
+            -math.cos(a) * 0.096 + 0.008,
             ring_z,
         ))
         direction = Vector((
-            math.cos(a) * (0.55 + 0.3 * jag),
-            math.sin(a) * (0.35 + 0.3 * jag) + 0.72,   # swept back
-            0.62 + 0.45 * jag,
+            math.sin(a) * (0.40 + 0.20 * k),
+            -math.cos(a) * (0.20 + 0.16 * k) + 0.58,   # swept back
+            0.80 + 0.24 * k,
         )).normalized()
-        spikes.append(_spike(f"hair_spike_{i}", base, direction, length,
-                             0.019 + 0.007 * jag))
+        tip = base + direction * length
+        locks.append(_lock(f"hair_spike_{i}", base, tip,
+                           width=0.017 + 0.008 * k,
+                           thickness=0.012 + 0.005 * k,
+                           bow=Vector((0.0, 0.008, 0.008))))
 
-    # Jagged fringe over the forehead. Points stop at the hairline so the eyes
-    # stay clear — the reference has the fringe above the brow, not over it.
-    for i in range(11):
-        t = i / 10.0
-        a = math.radians(-74.0 + 148.0 * t)        # measured from dead ahead
-        jag = ((i * 3) % 4) / 3.0
-        tip_z = Z_HAIRLINE - 0.014 + 0.018 * jag
+    # Fringe. Seven locks across the forehead, bowed forward off the skull,
+    # tips stopping at the hairline so the eyes stay clear.
+    for i in range(7):
+        t = i / 6.0
+        a = math.radians(-78.0 + 156.0 * t)
+        k = ((i * 3) % 4) / 3.0
+        drop = 0.060 + 0.034 * k - 0.016 * abs(t - 0.5) * 2.0
         base = Vector((
-            math.sin(a) * 0.084,
-            -math.cos(a) * 0.100 + 0.008,
-            1.580 + 0.012 * jag,
+            math.sin(a) * 0.078,
+            -math.cos(a) * 0.094 + 0.008,
+            1.580 + 0.010 * k,
         ))
+        # Hanging, not pointing. The tip stays close to the skull in plan and
+        # most of the travel is downward, or the fringe aims at the camera.
         tip = Vector((
             math.sin(a) * 0.086,
-            -math.cos(a) * 0.110 + 0.008,
-            tip_z,
+            -math.cos(a) * 0.104 + 0.008,
+            max(Z_HAIRLINE - 0.034, base.z - drop - 0.030),
         ))
-        spikes.append(_spike_to(f"hair_fringe_{i}", base, tip,
-                                0.016 + 0.007 * jag))
+        locks.append(_lock(f"hair_fringe_{i}", base, tip,
+                           width=0.013 + 0.006 * k,
+                           thickness=0.009,
+                           bow=Vector((math.sin(a) * 0.004,
+                                       -math.cos(a) * 0.007,
+                                       0.002))))
 
-    # Sideburns in front of the ears.
+    # Side locks in front of the ears, and a few at the nape.
     for side, sx in (("l", -1.0), ("r", 1.0)):
-        spikes.append(_spike_to(
-            f"hair_sideburn_{side}",
-            Vector((sx * 0.082, -0.020, 1.520)),
-            Vector((sx * 0.080, -0.044, 1.452)),
-            0.020,
+        locks.append(_lock(
+            f"hair_side_{side}",
+            Vector((sx * 0.086, -0.026, 1.542)),
+            Vector((sx * 0.094, -0.052, 1.436)),
+            width=0.020, thickness=0.013,
+            bow=Vector((sx * 0.006, -0.008, 0.0)),
         ))
-        spikes.append(_spike_to(
-            f"hair_nape_{side}",
-            Vector((sx * 0.050, 0.070, 1.470)),
-            Vector((sx * 0.044, 0.082, 1.400)),
-            0.026,
-        ))
+        for j, (y, z0, z1) in enumerate(((0.060, 1.472, 1.408),
+                                         (0.080, 1.458, 1.412))):
+            locks.append(_lock(
+                f"hair_nape_{side}_{j}",
+                Vector((sx * (0.054 - 0.018 * j), y, z0)),
+                Vector((sx * (0.046 - 0.016 * j), y + 0.016, z1)),
+                width=0.022, thickness=0.014,
+                bow=Vector((0.0, 0.006, 0.0)),
+            ))
 
-    for s in spikes:
+    for s in locks:
         set_material(s, "hair", COL["hair"])
         shade_smooth(s)
         pieces.append(_register(s, HEADB))
     return pieces
+
+
+def _lock(name: str, base: Vector, tip: Vector, width: float,
+          thickness: float, bow: Vector | None = None) -> bpy.types.Object:
+    """A tapered lock of hair: wider than it is thick, bowed, ending in a point.
+
+    `width` is across the lock and `thickness` through it, so a lock reads as
+    a flattened chunk rather than a round spike. `bow` displaces the midpoint,
+    which is what keeps a lock from looking like a drawn line.
+    """
+    axis = tip - base
+    mid = base.lerp(tip, 0.52) + (bow or Vector((0.0, 0.0, 0.0)))
+    return tube(
+        name,
+        [base - axis * 0.22, base, mid, tip],
+        [(width * 0.72, thickness * 0.72),
+         (width, thickness),
+         (width * 0.60, thickness * 0.64),
+         (0.0024, 0.0024)],
+        segments=7,
+    )
 
 
 def _spike(name: str, base: Vector, direction: Vector, length: float,
@@ -234,20 +294,32 @@ def _spike_to(name: str, base: Vector, tip: Vector,
 
 
 def _shape_hairline(obj: bpy.types.Object, bottom_z: float,
-                    front_z: float) -> None:
-    """Lift the front of the hair's bottom edge clear of the face.
+                    front_z: float, side_z: float) -> None:
+    """Lift the hair's bottom edge by how far round the head it is.
 
-    The cap is built as a plain dome; this cuts its front away so the mass
-    wraps the back and sides of the skull and the forehead is left for the
-    fringe to hang over.
+    The cap is built as a plain dome, so its bottom edge is a flat ring. Left
+    flat it comes down to jaw level the whole way round, past the ear, and the
+    result is unmistakably a crash helmet with a chin guard.
+
+    Hair does not do that. It is lowest at the nape, rises in front of the ear
+    and is cut away entirely at the forehead for the fringe to hang over. So
+    the edge is lifted to `front_z` dead ahead, `side_z` at the ears, and left
+    where it is at the back.
     """
+    band = 0.090
     for v in obj.data.vertices:
-        if v.co.z > bottom_z + 0.075:
+        if v.co.z > bottom_z + band:
             continue
-        angle = math.atan2(v.co.x, -(v.co.y - 0.008))    # 0 is dead ahead
-        t = max(0.0, 1.0 - abs(angle) / math.radians(96.0))
-        depth = (bottom_z + 0.075 - v.co.z) / 0.075
-        v.co.z += (front_z - bottom_z) * (t ** 1.5) * depth
+        # 0 is dead ahead, pi is the back of the head.
+        t = abs(math.atan2(v.co.x, -(v.co.y - 0.008))) / math.pi
+        if t < 0.5:
+            u = t / 0.5
+            target = front_z + (side_z - front_z) * (u * u * (3.0 - 2.0 * u))
+        else:
+            u = (t - 0.5) / 0.5
+            target = side_z + (bottom_z - side_z) * (u * u * (3.0 - 2.0 * u))
+        depth = min(1.0, (bottom_z + band - v.co.z) / band)
+        v.co.z += (target - bottom_z) * depth
 
 
 def _jag(obj: bpy.types.Object, amount: float) -> None:
@@ -268,19 +340,27 @@ def build_face_features() -> list[bpy.types.Object]:
 
     for side, sx in (("l", -1.0), ("r", 1.0)):
         # Almond sclera: an ellipsoid squashed flat and pinched at the corners.
-        # Slightly larger than realistic but nowhere near big-anime-eye.
-        centre = Vector((sx * 0.0445, -0.080, Z_EYE))
+        # Set shallow in the face. At the eye's distance off the centre line
+        # the skull has already curved back to about y -0.084, so a sclera any
+        # further forward stops being an eye in a socket and becomes a bead
+        # glued to the face.
+        centre = Vector((sx * 0.0445, -0.075, Z_EYE))
         sclera = ellipsoid(f"eye_white_{side}", centre,
-                           Vector((0.030, 0.014, 0.0165)),
+                           Vector((0.029, 0.013, 0.0145)),
                            segments=18, rings=12)
-        _almond(sclera, centre, half_width=0.030)
+        _almond(sclera, centre, half_width=0.029)
         set_material(sclera, "eye_white", COL["eye_white"])
         shade_smooth(sclera)
         parts.append(_register(sclera, HEADB))
 
+        # The iris nearly fills the opening, and it is a flat lens rather than
+        # a ball. A round iris set into a round sclera buries its own rim: the
+        # sclera surface curves forward faster than the iris does, so only the
+        # very middle of the iris shows and the eye reads as a dark slit.
+        # Flat and sitting proud of the white avoids that entirely.
         iris = ellipsoid(f"eye_dark_{side}",
-                         Vector((sx * 0.0445, -0.0875, Z_EYE - 0.0010)),
-                         Vector((0.0105, 0.008, 0.0125)),
+                         Vector((sx * 0.0445, -0.0885, Z_EYE - 0.0008)),
+                         Vector((0.0132, 0.0026, 0.0126)),
                          segments=14, rings=10)
         set_material(iris, "eye_dark", COL["eye_dark"])
         shade_smooth(iris)
@@ -289,9 +369,9 @@ def build_face_features() -> list[bpy.types.Object]:
         # Dark upper lash line, following the top of the eye.
         lash = tube(
             f"eye_lash_{side}",
-            [Vector((sx * 0.018, -0.080, Z_EYE + 0.008)),
-             Vector((sx * 0.044, -0.088, Z_EYE + 0.0145)),
-             Vector((sx * 0.070, -0.080, Z_EYE + 0.007))],
+            [Vector((sx * 0.018, -0.082, Z_EYE + 0.008)),
+             Vector((sx * 0.044, -0.090, Z_EYE + 0.0140)),
+             Vector((sx * 0.070, -0.082, Z_EYE + 0.007))],
             [(0.0030, 0.0038), (0.0038, 0.0046), (0.0026, 0.0032)],
             segments=6,
         )
@@ -427,19 +507,57 @@ def build_body() -> list[bpy.types.Object]:
         parts.append(_register(arm, bones))
 
         # Hands open and flat, trailing — the naruto run pose needs a paddle,
-        # not a fist.
-        hand = tube(
-            f"hand_{side}",
-            [Vector((sx * (X_SHOULDER + 0.004), 0.0, Z_WRIST + 0.004)),
-             Vector((sx * (X_SHOULDER + 0.001), -0.004, Z_WRIST - 0.042)),
-             Vector((sx * (X_SHOULDER - 0.003), -0.007, Z_FINGERTIP + 0.026)),
-             Vector((sx * (X_SHOULDER - 0.005), -0.008, Z_FINGERTIP + 0.014))],
-            [(0.023, 0.019), (0.031, 0.018), (0.029, 0.015), (0.020, 0.012)],
+        # not a fist. A paddle, though, not a spike: the first version was one
+        # tube tapering to a point, which at arm's length in profile read as
+        # a blade on the end of the wrist. Palm, four fingers and a thumb is
+        # barely more geometry and reads as a hand from any angle.
+        hand_bones = [bones[-1], bones[-2]]
+        wrist_x = sx * (X_SHOULDER + 0.004)
+        knuckle_z = Z_WRIST - 0.078
+
+        palm = tube(
+            f"palm_{side}",
+            [Vector((wrist_x, 0.0, Z_WRIST + 0.006)),
+             Vector((wrist_x, -0.004, Z_WRIST - 0.028)),
+             Vector((wrist_x, -0.008, Z_WRIST - 0.058)),
+             Vector((wrist_x, -0.010, knuckle_z))],
+            [(0.023, 0.018), (0.030, 0.018), (0.032, 0.016), (0.031, 0.014)],
             segments=10,
         )
-        set_material(hand, "skin", COL["skin"])
-        shade_smooth(hand)
-        parts.append(_register(hand, [bones[-1], bones[-2]]))
+        set_material(palm, "skin", COL["skin"])
+        shade_smooth(palm)
+        parts.append(_register(palm, hand_bones))
+
+        # Index to little, middle longest, fanning very slightly outward and
+        # curling forward: a dead straight splay reads as a rake.
+        for i, length in enumerate((0.050, 0.056, 0.051, 0.041)):
+            off = (i - 1.5) * 0.0168
+            base = Vector((wrist_x + sx * off, -0.010, knuckle_z + 0.004))
+            tip = Vector((wrist_x + sx * (off * 1.18),
+                          -0.016,
+                          knuckle_z + 0.004 - length))
+            mid = base.lerp(tip, 0.5) + Vector((0.0, -0.005, 0.0))
+            finger = tube(
+                f"finger_{side}_{i}",
+                [base, mid, tip],
+                [(0.0088, 0.0076), (0.0080, 0.0070), (0.0058, 0.0052)],
+                segments=6,
+            )
+            set_material(finger, "skin", COL["skin"])
+            shade_smooth(finger)
+            parts.append(_register(finger, hand_bones))
+
+        thumb = tube(
+            f"thumb_{side}",
+            [Vector((wrist_x - sx * 0.020, -0.006, Z_WRIST - 0.026)),
+             Vector((wrist_x - sx * 0.032, -0.016, Z_WRIST - 0.050)),
+             Vector((wrist_x - sx * 0.038, -0.026, Z_WRIST - 0.070))],
+            [(0.0105, 0.0095), (0.0092, 0.0084), (0.0062, 0.0058)],
+            segments=6,
+        )
+        set_material(thumb, "skin", COL["skin"])
+        shade_smooth(thumb)
+        parts.append(_register(thumb, hand_bones))
 
         leg_bones = LEG_L if sx < 0 else LEG_R
         leg = tube(
@@ -485,10 +603,15 @@ def build_body() -> list[bpy.types.Object]:
 def build_outfit() -> list[bpy.types.Object]:
     parts: list[bpy.types.Object] = []
 
-    # Loose v-neck short-sleeve shirt, dark olive-brown. The hem flares and
-    # stops at the hip so the sash shows below it, as in the reference.
+    # Loose v-neck short-sleeve shirt, dark olive-brown. The hem hangs past
+    # the waist and the sash is tied over it. Cutting the hem above the sash
+    # instead leaves a band of bare torso between the two that no amount of
+    # tuning elsewhere will hide.
     shirt_profile = [
-        (0.956, 0.148, 0.110),
+        (0.858, 0.151, 0.113),
+        (0.898, 0.149, 0.111),
+        (0.934, 0.146, 0.108),
+        (0.962, 0.144, 0.106),
         (0.980, 0.144, 0.106),
         (Z_WAIST + 0.05, 0.142, 0.104),
         (Z_CHEST - 0.04, 0.149, 0.108),
@@ -510,13 +633,18 @@ def build_outfit() -> list[bpy.types.Object]:
     parts.append(_register(shirt, SPINE + ["Neck", "LeftShoulder", "RightShoulder"]))
 
     for side, sx, bones in (("l", -1.0, ARM_L), ("r", 1.0, ARM_R)):
+        # The sleeve runs down the arm, not out from the shoulder. Built
+        # mostly sideways it ended in a large ring facing outward, which
+        # rendered as a stiff pointed flap standing proud of each shoulder.
         sleeve = tube(
             f"sleeve_{side}",
-            [Vector((sx * 0.082, 0.0, Z_SHOULDER + 0.018)),
-             Vector((sx * 0.148, 0.0, Z_SHOULDER - 0.015)),
-             Vector((sx * 0.166, 0.0, Z_ELBOW + 0.110)),
-             Vector((sx * 0.170, 0.0, Z_ELBOW + 0.088))],
-            [(0.058, 0.068), (0.072, 0.076), (0.066, 0.066), (0.063, 0.063)],
+            [Vector((sx * 0.095, 0.0, Z_SHOULDER + 0.030)),
+             Vector((sx * 0.140, 0.0, Z_SHOULDER + 0.006)),
+             Vector((sx * 0.158, 0.0, Z_SHOULDER - 0.075)),
+             Vector((sx * 0.164, 0.0, Z_ELBOW + 0.085)),
+             Vector((sx * 0.166, 0.0, Z_ELBOW + 0.050))],
+            [(0.068, 0.076), (0.074, 0.078), (0.068, 0.070),
+             (0.060, 0.062), (0.057, 0.059)],
             segments=14,
             cap_start=False,
             cap_end=False,
@@ -538,9 +666,11 @@ def build_outfit() -> list[bpy.types.Object]:
              Vector((sx * 0.080, 0.004, 0.340)),
              Vector((sx * 0.080, 0.006, 0.282)),
              Vector((sx * 0.080, 0.006, 0.262))],
-            [(0.100, 0.090), (0.100, 0.092), (0.100, 0.094), (0.098, 0.094),
-             (0.094, 0.094), (0.090, 0.090), (0.082, 0.082),
-             (0.054, 0.054), (0.050, 0.050)],
+            # About 2cm of slack over the leg. The first pass carried 4cm,
+            # which is not loose trousers, it is a pair of balloons.
+            [(0.086, 0.080), (0.086, 0.080), (0.086, 0.082), (0.084, 0.082),
+             (0.078, 0.078), (0.072, 0.072), (0.065, 0.065),
+             (0.050, 0.050), (0.047, 0.047)],
             segments=14,
             cap_start=False,
             cap_end=False,
@@ -597,9 +727,9 @@ def build_outfit() -> list[bpy.types.Object]:
     # Purple-blue sash tied at the waist, below the shirt hem.
     sash = tube(
         "sash",
-        [Vector((0.0, 0.0, 0.938)), Vector((0.0, 0.0, 0.902)),
-         Vector((0.0, 0.0, 0.872))],
-        [(0.157, 0.118), (0.162, 0.122), (0.156, 0.116)],
+        [Vector((0.0, 0.0, 0.966)), Vector((0.0, 0.0, 0.932)),
+         Vector((0.0, 0.0, 0.900))],
+        [(0.152, 0.114), (0.158, 0.119), (0.151, 0.113)],
         segments=20,
         cap_start=False,
         cap_end=False,
@@ -608,17 +738,19 @@ def build_outfit() -> list[bpy.types.Object]:
     shade_smooth(sash)
     parts.append(_register(sash, ["Hips", "Spine"]))
 
-    knot = ellipsoid("sash_knot", Vector((-0.112, -0.086, 0.902)),
-                     Vector((0.030, 0.024, 0.028)), segments=10, rings=8)
+    # On the hip. Sitting forward of it, the knot reads from the front as a
+    # lump in the middle of the character, which is not what anyone wants.
+    knot = ellipsoid("sash_knot", Vector((-0.146, -0.040, 0.930)),
+                     Vector((0.026, 0.023, 0.025)), segments=10, rings=8)
     set_material(knot, "sash", COL["sash"])
     shade_smooth(knot)
     parts.append(_register(knot, ["Hips", "Spine"]))
 
     tail = tube(
         "sash_tail",
-        [Vector((-0.118, -0.086, 0.884)),
-         Vector((-0.124, -0.080, 0.806)),
-         Vector((-0.126, -0.072, 0.738))],
+        [Vector((-0.150, -0.040, 0.912)),
+         Vector((-0.157, -0.034, 0.830)),
+         Vector((-0.160, -0.026, 0.756))],
         [(0.019, 0.010), (0.016, 0.008), (0.010, 0.006)],
         segments=8,
     )

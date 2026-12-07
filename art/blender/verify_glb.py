@@ -1,9 +1,9 @@
-"""Check art/ninja.glb against the export checklist in section 5.
+"""Check a character .glb against the export checklist in section 5.
 
 Pure Python — no Blender, no Godot. Reads the .glb directly so the thing being
 checked is the file that actually ships, not the scene it came from.
 
-    python3 -I art/blender/verify_glb.py
+    python3 -I art/blender/verify_glb.py [art/ninja_vrm.glb]
 
 Checks:
   1. every action is present under its exact expected name, and nothing else is
@@ -93,6 +93,9 @@ def quat_angle(a, b) -> float:
 def main() -> int:
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
     path = os.path.join(root, "art", "ninja.glb")
+    for arg in sys.argv[1:]:
+        if not arg.startswith("--"):
+            path = arg if os.path.isabs(arg) else os.path.join(root, arg)
     gltf, binary = load_glb(path)
 
     failures: list[str] = []

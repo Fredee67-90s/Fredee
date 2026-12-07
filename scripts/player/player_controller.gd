@@ -89,6 +89,19 @@ const STATE_NAMES := {
 @export var double_jump_flip_duration: float = 0.5
 ## Air jumps granted per airborne period. The spec says one. Do not allow a third.
 @export var max_air_jumps: int = 1
+## Shortest time the jump cut will not touch, in seconds.
+##
+## Variable jump height works by multiplying upward velocity by
+## jump_cut_multiplier the moment the button comes up. With no floor on it, a
+## one-frame tap was cut almost immediately: 0.28s of air and a 26cm hop. That
+## is short enough that a quick tap-tap puts the second press on the ground, so
+## it starts a new jump and the double jump looks broken. Holding the cut off
+## for the first fraction of a second guarantees a hop worth having, and with
+## it a window the second press can land in.
+@export var min_jump_time: float = 0.10
+## A floor contact tilted more than this is treated as a corner, not ground.
+@export var ledge_normal_tolerance: float = 25.0
+@export var ledge_nudge_speed: float = 2.5
 
 @export_group("Turning")
 ## Spec start: 12 rad/s. Visual yaw of the model in walk and run.
@@ -146,6 +159,7 @@ var _facing_yaw: float = 0.0
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
 var _air_jumps_remaining: int = 1
+var _time_since_jump: float = 0.0
 var _flip_timer: float = 0.0
 var _land_timer: float = 0.0
 var _jump_released: bool = true
@@ -420,6 +434,7 @@ func _apply_ground_gravity() -> void:
 
 
 func _apply_air_gravity(delta: float, input: MoveInput) -> void:
+	_time_since_jump += delta
 	var g := gravity
 	if absf(velocity.y) < apex_hang_threshold:
 		g *= apex_gravity_scale
@@ -427,7 +442,7 @@ func _apply_air_gravity(delta: float, input: MoveInput) -> void:
 		g *= fall_gravity_scale
 
 	# Variable jump height: letting go early cuts the remaining rise.
-	if velocity.y > 0.0 and _jump_released:
+	if velocity.y > 0.0 and _jump_released and _time_since_jump >= min_jump_time:
 		velocity.y *= jump_cut_multiplier
 		_jump_released = false
 
@@ -452,6 +467,7 @@ func _try_leave_ground(input: MoveInput) -> bool:
 
 func _do_jump() -> void:
 	velocity.y = sqrt(2.0 * gravity * jump_height)
+	_time_since_jump = 0.0
 	_jump_buffer_timer = 0.0
 	_coyote_timer = 0.0
 	_air_jumps_remaining = max_air_jumps
@@ -465,6 +481,7 @@ func _do_jump() -> void:
 
 func _do_double_jump() -> void:
 	velocity.y = sqrt(2.0 * gravity * double_jump_height)
+	_time_since_jump = 0.0
 	_air_jumps_remaining -= 1
 	_jump_buffer_timer = 0.0
 	_jump_released = false
@@ -509,7 +526,34 @@ func _post_move(delta: float) -> void:
 	if is_on_floor() and not _was_on_floor and is_airborne_state():
 		_land_if_grounded(_read_input())
 	_was_on_floor = is_on_floor()
+	_resolve_ledge()
 	_emit_footfall_dust(delta)
+
+
+## Stop the capsule perching on the lip of a box.
+##
+## A capsule's rounded bottom resting against a 90-degree corner is a stable
+## balance, and the contact normal comes back at about 45 degrees, which is
+## inside floor_max_angle, so the character is reported as standing. Landing
+## between 0.15m and 0.20m short of a 2m box left him at y=1.91 to 1.95 —
+## neither on top of it nor fallen off it, and stuck there indefinitely.
+##
+## Rather than widen floor_max_angle, which would let him stand on things he
+## should slide off, a contact that is clearly not flat ground gets a small
+## horizontal push along the normal. Within a few frames he is either properly
+## on the box or properly off it. Both are fine; perching is not.
+func _resolve_ledge() -> void:
+	if not is_on_floor():
+		return
+	var normal := get_floor_normal()
+	if rad_to_deg(normal.angle_to(Vector3.UP)) < ledge_normal_tolerance:
+		return
+	var push := Vector3(normal.x, 0.0, normal.z)
+	if push.length() < 0.001:
+		return
+	push = push.normalized() * ledge_nudge_speed
+	velocity.x += push.x
+	velocity.z += push.z
 
 
 func _update_model_yaw(delta: float) -> void:

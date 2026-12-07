@@ -1,7 +1,7 @@
 [gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_ctrl"]
-[ext_resource type="PackedScene" path="res://art/ninja.glb" id="2_model"]
+[ext_resource type="PackedScene" path="res://art/ninja_vrm.glb" id="2_model"]
 [ext_resource type="Script" path="res://scripts/player/cel_material_binder.gd" id="3_cel"]
 [ext_resource type="Script" path="res://scripts/player/player_animator.gd" id="4_anim"]
 [ext_resource type="AnimationNodeBlendTree" path="res://scenes/player/player_anim_tree.tres" id="5_tree"]
@@ -9,8 +9,8 @@
 [ext_resource type="Shader" path="res://shaders/dust.gdshader" id="7_dustshader"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
-radius = 0.26
-height = 1.6
+radius = 0.28
+height = 1.75
 
 [sub_resource type="Gradient" id="DustGradient"]
 offsets = PackedFloat32Array(0, 0.25, 1)
@@ -65,12 +65,13 @@ script = ExtResource("1_ctrl")
 camera_rig_path = NodePath("../CameraRig")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
 shape = SubResource("Capsule")
 
 [node name="ModelPivot" type="Node3D" parent="."]
 
 [node name="Model" parent="ModelPivot" instance=ExtResource("2_model")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
 script = ExtResource("3_cel")
 
 [node name="AnimationTree" type="AnimationTree" parent="."]

@@ -266,7 +266,9 @@ class PoseBuilder:
         return self
 
 
-def apply_pose(armature: bpy.types.Object, pose: PoseBuilder) -> None:
+def apply_pose(armature: bpy.types.Object, pose: PoseBuilder,
+               align: dict[str, Matrix] | None = None,
+               only: set[str] | None = None) -> None:
     """Turn armature-space orientations into Blender's local pose basis.
 
     Blender composes a bone as
@@ -274,6 +276,22 @@ def apply_pose(armature: bpy.types.Object, pose: PoseBuilder) -> None:
     and we want the bone's armature-space 3x3 to come out as
         A[b] = Q[b] @ M[b]
     so the basis is whatever makes that true, given the parent's A.
+
+    `align` retargets the pose onto a skeleton whose rest differs from the one
+    the pose functions were authored against — a VRoid rig, say, which rests in
+    a T-pose with its own bone rolls. Pass `align[b] = M_authored[b] @
+    M_this[b]^-1` and the bone's armature-space orientation comes out as
+        A[b] = Q[b] @ M_authored[b]
+    which is exactly what the authored rig would have done, twist included. The
+    bone's *length* and head stay this rig's, so proportions are preserved and
+    only the orientation is borrowed. See vrm_retarget.py.
+
+    `only` names the bones the pose is allowed to drive. Anything outside it
+    keeps an identity basis and so simply follows its parent, which is what a
+    borrowed rig's fingers, eyes and hair bones want: without it they would be
+    counter-rotated to hold a fixed world orientation while the hand turned.
+    Left as None every bone is driven, which is the behaviour the project's own
+    22-bone rig has always had.
     """
     rest: dict[str, Matrix] = {}
     world: dict[str, Matrix] = {}
@@ -282,8 +300,6 @@ def apply_pose(armature: bpy.types.Object, pose: PoseBuilder) -> None:
         name = bone.name
         m = bone.matrix_local.to_3x3()
         rest[name] = m
-        target = pose.get(name).to_matrix() @ m
-        world[name] = target
 
         parent = bone.parent
         if parent is None:
@@ -291,9 +307,22 @@ def apply_pose(armature: bpy.types.Object, pose: PoseBuilder) -> None:
         else:
             carrier = world[parent.name] @ rest[parent.name].inverted() @ m
 
-        basis = carrier.inverted() @ target
         pbone = armature.pose.bones[name]
         pbone.rotation_mode = "QUATERNION"
+
+        if only is not None and name not in only:
+            # Not ours to drive: ride along with the parent.
+            world[name] = carrier
+            pbone.rotation_quaternion = Quaternion()
+            continue
+
+        q = pose.get(name).to_matrix()
+        if align is not None and name in align:
+            q = q @ align[name]
+        target = q @ m
+        world[name] = target
+
+        basis = carrier.inverted() @ target
         pbone.rotation_quaternion = basis.to_quaternion()
 
         offset = pose.loc.get(name)

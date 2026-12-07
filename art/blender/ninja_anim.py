@@ -43,8 +43,20 @@ ALL_BONES = [
 ]
 
 
+def clamp(value: float, low: float, high: float) -> float:
+    return max(low, min(high, value))
+
+
 def _ease(t: float) -> float:
     return t * t * (3.0 - 2.0 * t)
+
+
+# How far an ankle may leave its neutral angle, in degrees. A real one gives
+# about 20 of dorsiflexion (toes up) and 50 of plantarflexion (toes down).
+ANKLE_UP = -20.0
+ANKLE_DOWN = 50.0
+TOE_UP = -5.0
+TOE_DOWN = 60.0
 
 
 def leg(P: PoseBuilder, side: str, thigh_forward: float, knee_bend: float,
@@ -55,12 +67,30 @@ def leg(P: PoseBuilder, side: str, thigh_forward: float, knee_bend: float,
     knee_bend      degrees the shin trails the thigh (always >= 0)
     foot_pitch     degrees the toes point down from horizontal
     splay          degrees the leg opens sideways
+
+    `foot_pitch` is deliberately an angle against the *horizon*, not against
+    the shin, because that is what keeps a planted foot flat on the ground
+    through the contact phase however the leg above it is arranged.
+
+    The catch, and it was a real bug: left unbounded that also pins the foot
+    flat while the leg is in the air, so a run swinging the shin back 58 asks
+    the ankle for 58 of bend and the foot folds in a way no ankle does. So the
+    flat-to-the-horizon angle is worked out first and then clamped to a human
+    range around neutral. Planted feet still sit flat; swinging ones give up
+    and follow the shin once they run out of joint.
     """
     s = OUT[side]
+    shin_pitch = -(thigh_forward - knee_bend)
+    # Neutral ankle is foot pitch == shin pitch: both bones then sit at their
+    # rest angle to each other, whatever that rest angle happens to be.
+    ankle = clamp(foot_pitch - shin_pitch, ANKLE_UP, ANKLE_DOWN)
+    foot = shin_pitch + ankle
+    toe = clamp(toe_pitch - foot, TOE_UP, TOE_DOWN) + foot
+
     P.world(f"{side}UpperLeg", pitch=-thigh_forward, roll=s * splay)
-    P.world(f"{side}LowerLeg", pitch=-(thigh_forward - knee_bend), roll=s * splay * 0.6)
-    P.world(f"{side}Foot", pitch=foot_pitch, roll=s * splay * 0.4)
-    P.world(f"{side}Toes", pitch=toe_pitch)
+    P.world(f"{side}LowerLeg", pitch=shin_pitch, roll=s * splay * 0.6)
+    P.world(f"{side}Foot", pitch=foot, roll=s * splay * 0.4)
+    P.world(f"{side}Toes", pitch=toe)
 
 
 def arm(P: PoseBuilder, side: str, forward: float, elbow: float,
@@ -83,16 +113,27 @@ def arm(P: PoseBuilder, side: str, forward: float, elbow: float,
 
 
 def spine(P: PoseBuilder, total_pitch: float, yaw: float = 0.0,
-          head_pitch: float = 0.0, head_yaw: float = 0.0) -> None:
+          head_pitch: float = 0.0, head_yaw: float = 0.0,
+          hips_share: float = 0.22) -> None:
     """Distribute a forward pitch down the spine and keep the head where asked.
 
     Because orientations are absolute, asking for head_pitch = -5 while the
     torso is at 62 gives the neck counter-rotation for free. That is what keeps
     the gaze forward instead of at the floor in the naruto run.
+
+    `hips_share` is how much of the lean the pelvis takes. At the default 0.22
+    the character hinges at the waist, which is right for a walk or a run where
+    the hips stay under the shoulders. The naruto run needs the opposite: the
+    reference shows one straight line from head to trailing foot, so it asks
+    for a much larger share and the body leans as a whole instead of folding.
+    The three joints above the hips are spaced evenly through what is left.
     """
-    P.world("Hips", pitch=total_pitch * 0.22, yaw=yaw * 0.30)
-    P.world("Spine", pitch=total_pitch * 0.52, yaw=yaw * 0.55)
-    P.world("Chest", pitch=total_pitch * 0.78, yaw=yaw * 0.80)
+    rest = 1.0 - hips_share
+    P.world("Hips", pitch=total_pitch * hips_share, yaw=yaw * 0.30)
+    P.world("Spine", pitch=total_pitch * (hips_share + rest * 0.38),
+            yaw=yaw * 0.55)
+    P.world("Chest", pitch=total_pitch * (hips_share + rest * 0.72),
+            yaw=yaw * 0.80)
     P.world("UpperChest", pitch=total_pitch, yaw=yaw)
     P.world("Neck", pitch=(total_pitch + head_pitch) * 0.5, yaw=head_yaw * 0.4)
     P.world("Head", pitch=head_pitch, yaw=head_yaw)
@@ -167,7 +208,7 @@ def pose_run(P: PoseBuilder, p: float) -> None:
     a = p * TAU
 
     for side, phase in (("Left", a), ("Right", a + math.pi)):
-        thigh = 46.0 * math.sin(phase)
+        thigh = 58.0 * math.sin(phase)
         knee = 12.0 + 88.0 * max(0.0, math.sin(phase - 1.5)) \
             + 26.0 * max(0.0, math.sin(phase + 2.9))
         foot = 6.0 - 20.0 * math.sin(phase + 0.5)
@@ -205,25 +246,42 @@ def pose_naruto_run(P: PoseBuilder, p: float) -> None:
     """
     a = p * TAU
 
+    # Most of the lean comes from the hips, so the body reads as one line
+    # rather than a fold at the waist. The head sits near the body line and
+    # looks along it: asking for a level head while the chest is at 66 makes
+    # the neck counter-rotate the whole way and buries the skull in the
+    # shoulders, which is what it was doing.
     spine(P, total_pitch=66.0 + 2.0 * math.sin(2.0 * a),
           yaw=3.0 * math.sin(a),
-          head_pitch=-6.0, head_yaw=-2.0 * math.sin(a))
+          head_pitch=34.0, head_yaw=-2.0 * math.sin(a),
+          hips_share=0.46)
 
-    # 92 points the upper arm straight back and a touch above the body line.
+    # Trailing back at roughly shoulder height, NOT stacked along the spine.
+    #
+    # This used to ask for -114, on the reasoning that the torso's back line
+    # runs 24 above horizontal so the arms should too. Hold it next to
+    # reference/naruto_run_two_angles.jpg and that is plainly not what the
+    # footage does: the arms stream backwards at or a little below the
+    # shoulders, hands around hip height. Along the spine instead puts both
+    # arms above the shoulder line, and from behind they read as a V over the
+    # head. -84 trails them straight back and a few degrees down, and the
+    # splay comes down with them so they stop looking like wings.
+    #
     # The sine terms are the few degrees of secondary motion, nothing more.
+    # They must never become a swing.
     for side in ("Left", "Right"):
         arm(P, side,
-            forward=-97.0 + 2.5 * math.sin(2.0 * a),
-            elbow=7.0 + 1.5 * math.sin(2.0 * a + 1.0),
-            out=16.0,
-            shoulder_back=20.0,
-            shoulder_lift=-8.0,
-            hand=10.0)
+            forward=-84.0 + 2.5 * math.sin(2.0 * a),
+            elbow=8.0 + 1.5 * math.sin(2.0 * a + 1.0),
+            out=14.0,
+            shoulder_back=12.0,
+            shoulder_lift=0.0,
+            hand=8.0)
 
     # Long, fully extended stride reaching far in front and far behind, with a
     # longer airborne phase than run.
     for side, phase in (("Left", a), ("Right", a + math.pi)):
-        thigh = 62.0 * math.sin(phase)
+        thigh = 72.0 * math.sin(phase)
         knee = 8.0 + 96.0 * max(0.0, math.sin(phase - 1.35))
         foot = 10.0 - 24.0 * math.sin(phase + 0.4)
         leg(P, side, thigh_forward=thigh, knee_bend=knee, foot_pitch=foot,
@@ -289,9 +347,13 @@ def pose_jump_rise(P: PoseBuilder, p: float) -> None:
 
 def pose_fall_base(P: PoseBuilder, drift: float) -> None:
     spine(P, total_pitch=-2.0 + drift * 2.0, head_pitch=-8.0)
+    # Out and a little forward, elbows bent. Held at 76 out with the elbows
+    # straight -- which is what this was -- the pose is a capital T, and from
+    # the game camera, which sits behind, a T reads as the arms being thrown
+    # up into a V above the shoulders.
     for side in ("Left", "Right"):
-        arm(P, side, forward=-6.0 + drift * 4.0, elbow=4.0,
-            out=76.0 + drift * 5.0, shoulder_lift=14.0)
+        arm(P, side, forward=20.0 + drift * 4.0, elbow=28.0,
+            out=34.0 + drift * 4.0, shoulder_lift=5.0)
     leg(P, "Left", thigh_forward=20.0 + drift * 4.0, knee_bend=26.0,
         foot_pitch=26.0, toe_pitch=12.0, splay=18.0)
     leg(P, "Right", thigh_forward=-28.0 - drift * 4.0, knee_bend=50.0,
@@ -402,7 +464,8 @@ CLIPS: list[tuple[str, int, bool, object]] = [
 
 
 def bake_clip(arm_obj: bpy.types.Object, name: str, frames: int, loop: bool,
-              pose_fn) -> bpy.types.Action:
+              pose_fn, align: dict | None = None,
+              only: set | None = None) -> bpy.types.Action:
     """Sample `pose_fn` on every frame and key it.
 
     For a loop the function is evaluated at phase i / frames, so the final
@@ -423,7 +486,7 @@ def bake_clip(arm_obj: bpy.types.Object, name: str, frames: int, loop: bool,
         clear_pose(arm_obj)
         builder = PoseBuilder(arm_obj)
         pose_fn(builder, phase)
-        apply_pose(arm_obj, builder)
+        apply_pose(arm_obj, builder, align, only)
 
         # Keep successive quaternions in the same hemisphere, or the 360 degree
         # flip interpolates the short way and unwinds itself.

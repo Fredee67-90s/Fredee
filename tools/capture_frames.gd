@@ -19,6 +19,10 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	# Software rendering takes seconds a frame here, so without this Godot
+	# runs up to eight catch-up physics steps per rendered frame and every
+	# scripted beat below silently stretches.
+	Engine.max_physics_steps_per_frame = 1
 	DirAccess.make_dir_recursive_absolute(OUT)
 	var packed := load("res://scenes/training_ground.tscn") as PackedScene
 	_world = packed.instantiate()

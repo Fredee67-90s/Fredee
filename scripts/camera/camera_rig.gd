@@ -13,11 +13,6 @@ class_name CameraRig
 @export var target_path: NodePath
 ## Pivot height above the character's origin. Spec: 1.6 m.
 @export var pivot_height: float = 1.6
-## Extra height added to the focus point only. Raising the focus pushes the
-## character low in frame, which is what the reference framing shows: the space
-## belongs in front of the character, not behind. Tune this against
-## docs/reference/camera_framing.jpg.
-@export var frame_raise: float = 0.95
 
 @export_group("Follow damping")
 ## Horizontal follow is tight. Spec: about 0.08 s.
@@ -35,11 +30,32 @@ class_name CameraRig
 @export_group("Per-state distance and FOV")
 @export var idle_distance: float = 4.5
 @export var idle_fov: float = 70.0
-@export var run_distance: float = 4.8
-@export var run_fov: float = 74.0
+@export var run_distance: float = 4.6
+@export var run_fov: float = 72.0
 ## The FOV widening in naruto run is doing a lot of work for the sense of speed.
-@export var naruto_distance: float = 5.4
-@export var naruto_fov: float = 82.0
+@export var naruto_distance: float = 4.9
+@export var naruto_fov: float = 75.0
+
+@export_group("Keeping the character in frame")
+## Where the feet should sit, as a fraction down the screen, once the camera
+## has settled. The reference puts them at about 0.85 and the character at
+## roughly a fifth of frame height.
+##
+## This has to be held per state, not set once. Pulling back and widening for
+## speed makes the character both smaller and higher up: at 5.4m and 82 FOV
+## the feet sat at 69% and he was an eighth of the frame, which is the middle
+## of the screen, not the bottom. The raise below compensates.
+@export var target_feet_fraction: float = 0.85
+@export var idle_frame_raise: float = 0.95
+@export var run_frame_raise: float = 1.52
+@export var naruto_frame_raise: float = 2.02
+## Hard limits. The vertical lag is deliberate and the character is meant to
+## climb and drop in frame during a jump, but never off the edge of it.
+@export var max_feet_fraction: float = 0.94
+@export var min_head_fraction: float = 0.04
+@export var target_height: float = 1.77
+## How far the save is allowed to move the camera, in metres.
+@export var frame_fix_limit: float = 3.0
 ## Roughly how long the eased distance/FOV change takes. Spec: about 0.35 s.
 @export var state_blend_time: float = 0.35
 
@@ -60,7 +76,9 @@ class_name CameraRig
 var _target: Node3D
 var _yaw: float = 0.0
 var _pitch: float = 0.0
-var _focus: Vector3 = Vector3.ZERO
+var _focus: Vector3
+var _raise: float = 0.95
+var _frame_fix: float = 0.0
 var _distance: float = 4.5
 var _fov: float = 70.0
 var _idle_since_input: float = 0.0
@@ -73,7 +91,7 @@ func _ready() -> void:
 	_distance = idle_distance
 	_fov = idle_fov
 	if _target:
-		_focus = _target.global_position + Vector3.UP * (pivot_height + frame_raise)
+		_focus = _target.global_position + Vector3.UP * (pivot_height + idle_frame_raise)
 		global_position = _focus
 		if _spring:
 			_spring.add_excluded_object(_target.get_rid())
@@ -107,14 +125,15 @@ func _physics_process(delta: float) -> void:
 		return
 
 	_apply_look(delta)
-	_follow(delta)
 	_apply_state_framing(delta)
+	_follow(delta)
 
 	rotation = Vector3(_pitch, _yaw, 0.0)
 	if _spring:
 		_spring.spring_length = _distance
 	if _camera:
 		_camera.fov = _fov
+	_keep_in_frame(delta)
 
 
 func _apply_look(delta: float) -> void:
@@ -144,7 +163,7 @@ func _auto_align(delta: float) -> void:
 
 ## The split-damping follow. Horizontal is tight, vertical lags.
 func _follow(delta: float) -> void:
-	var wanted := _target.global_position + Vector3.UP * (pivot_height + frame_raise)
+	var wanted := _target.global_position + Vector3.UP * (pivot_height + _raise)
 
 	var h_alpha := _smoothing(horizontal_lag, delta)
 	var v_alpha := _smoothing(vertical_lag, delta)
@@ -160,25 +179,68 @@ func _apply_state_framing(delta: float) -> void:
 	var player := _target as PlayerController
 	var want_distance := idle_distance
 	var want_fov := idle_fov
+	var want_raise := idle_frame_raise
 	if player:
 		match player.state:
 			PlayerController.State.RUN:
 				want_distance = run_distance
 				want_fov = run_fov
+				want_raise = run_frame_raise
 			PlayerController.State.NARUTO_RUN:
 				want_distance = naruto_distance
 				want_fov = naruto_fov
+				want_raise = naruto_frame_raise
 			PlayerController.State.JUMP, PlayerController.State.DOUBLE_JUMP:
 				# Hold whatever framing the launch was made at, so the jump arc
 				# is not fighting a FOV change as well.
 				want_distance = _distance
 				want_fov = _fov
+				want_raise = _raise
 
 	# Three time constants lands within a couple of percent of the target in
 	# state_blend_time, which is the "about 0.35s, eased" the spec asks for.
 	var alpha := _smoothing(state_blend_time / 3.0, delta)
 	_distance = lerpf(_distance, want_distance, alpha)
 	_fov = lerpf(_fov, want_fov, alpha)
+	_raise = lerpf(_raise, want_raise, alpha)
+
+
+## Last line of defence on framing: whatever the vertical lag is doing, the
+## character does not leave the screen.
+##
+## The lag is the point of the rig and must not be damped away — the character
+## is supposed to climb in frame on the way up and drop on the way down. But
+## landing on a 2m box after a full jump moves him nearly three metres in
+## under a second, and a 0.25s lag turns that into feet below the bottom edge.
+## So the lag runs free inside a band and is simply not allowed outside it.
+##
+## The correction is a bounded offset that is re-derived every frame, not
+## something added into the follow. Folded into _focus it feeds back into its
+## own measurement a frame later and walks the camera off to infinity, which
+## is exactly what the first version did.
+func _keep_in_frame(delta: float) -> void:
+	if _camera == null or _target == null:
+		return
+	var view_h := float(_camera.get_viewport().get_visible_rect().size.y)
+	if view_h < 1.0:
+		return
+	var feet := _camera.unproject_position(_target.global_position).y / view_h
+	var head := _camera.unproject_position(
+		_target.global_position + Vector3.UP * target_height).y / view_h
+	# World height spanned by the whole frame at the character's distance.
+	var metres_per_frame := 2.0 * _distance * tan(deg_to_rad(_fov) * 0.5)
+	var want := _frame_fix
+	if feet > max_feet_fraction:
+		want = _frame_fix - (feet - max_feet_fraction) * metres_per_frame
+	elif head < min_head_fraction:
+		want = _frame_fix + (min_head_fraction - head) * metres_per_frame
+	else:
+		want = 0.0   # inside the band: hand the frame back to the damping
+	want = clampf(want, -frame_fix_limit, frame_fix_limit)
+	# Snap in hard, ease out gently, so a save is invisible rather than a jolt.
+	var tau := 0.04 if absf(want) > absf(_frame_fix) else 0.18
+	_frame_fix = lerpf(_frame_fix, want, _smoothing(tau, delta))
+	global_position = _focus + Vector3.UP * _frame_fix
 
 
 ## Frame-rate independent exponential smoothing. `tau` is the time constant,

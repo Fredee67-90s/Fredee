@@ -25,24 +25,32 @@ const LOCOMOTION := {
 
 @export_group("Clip stride speeds")
 ## Ground speed each looping clip was authored at, in m/s: how fast the
-## character would travel if the feet never slipped. Measured from the clip,
-## not guessed — leg length 0.795 m, two steps per cycle:
+## character would travel if the feet never slipped. Measured from the clip
+## and the body, not guessed — hip-to-ankle 0.853 m on the shipping avatar,
+## two steps per cycle, so a cycle covers 4 * leg * sin(thigh):
 ##
-##   walk        +-34 deg thigh, 32 frames -> 1.78 m per cycle -> 1.33 m/s
-##   run         +-46 deg thigh, 20 frames -> 2.29 m per cycle -> 2.75 m/s
-##   naruto_run  +-62 deg thigh, 18 frames -> 2.81 m per cycle -> 3.74 m/s
+##   walk        +-34 deg thigh, 32 frames -> 1.91 m per cycle -> 1.43 m/s
+##   run         +-58 deg thigh, 20 frames -> 2.90 m per cycle -> 3.47 m/s
+##   naruto_run  +-72 deg thigh, 18 frames -> 3.25 m per cycle -> 4.33 m/s
+##
+## These move with the body. `make_vrm_art.py` prints the right values for
+## whatever avatar it bakes, because a taller character covers more ground per
+## cycle and leaving these at a shorter body's numbers makes the legs race.
 ##
 ## The animator divides the real speed by these to get the playback rate, so
-## at the spec's speeds the clips run fast and the feet still slip. See
-## docs/tuning_notes.md — this is a real tension in the numbers, not a bug,
-## and these are the values to change if the feet are what bothers you.
-@export var walk_clip_speed: float = 1.33
-@export var run_clip_speed: float = 2.75
-@export var naruto_clip_speed: float = 3.74
+## the contact foot travels backwards at exactly the speed the body travels
+## forwards and nothing skates. That only holds while the result is inside
+## the clamp below.
+@export var walk_clip_speed: float = 1.43
+@export var run_clip_speed: float = 3.47
+@export var naruto_clip_speed: float = 4.33
 @export var min_time_scale: float = 0.5
-## Capped so the legs do not become a blur at top speed. Raising this trades
-## visible skating for a frantic cadence.
-@export var max_time_scale: float = 2.0
+## High enough that the spec's speeds never clamp: run needs 9.0/3.47 = 2.59
+## and naruto_run needs 14.0/4.33 = 3.23. It used to sit at 2.0, which looks
+## sane and is the reason the feet skated 39% in run and 47% in naruto_run —
+## the clamp silently threw away the speed matching exactly when it was
+## needed most. Lower this and the feet start sliding again.
+@export var max_time_scale: float = 3.6
 
 var _playback: AnimationNodeStateMachinePlayback
 var _current: String = "idle"

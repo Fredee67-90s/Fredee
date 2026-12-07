@@ -17,30 +17,33 @@ export const PROPS: Props = {
 export const TAKES: Take[] = [
   // ---- grocery: the hook ----
   {name: 'hook', why: 'open on the price itself, then pull back to find the shopper it is aimed at', keys: [
-    K(R.hook, 'prop:tag', 'CU', 10, 4, 40, {push: 1.06, why: 'the nine, before you know it is a trick'}),
-    K(T('hook', 'store'), 'shopper', 'FS', -10, 8, 58, {move: 'pullpush', lead: 0.3, dur: 0.9, push: 1.04, why: 'wide down the aisle: pulling back ACROSS it puts the camera in the shelves'})]},
+    K(R.hook, 'prop:tag', 'CU', 10, 4, 40, {push: 1.14, why: 'the nine, before you know it is a trick. 2.2 s on one card needs a push you can SEE: 1.06 read as a freeze'}),
+    K(T('hook', 'store'), 'shopper', 'FS', -10, 8, 58, {move: 'pullpush', lead: 0.9, dur: 0.9, push: 1.04, why: 'wide down the aisle: pulling back ACROSS it puts the camera in the shelves'})]},
   // ---- grocery: the myth everybody repeats ----
   {name: 'myth', why: 'the shopkeeper, then travel to the clerk on the word "clerk"', keys: [
     K(R.myth, ['goldman', 'youngman'], 'MCU', 90, 15, 42, {push: 1.05, why: 'along the counter, not across it: at 1.05 m it is head height for this cast'}),
     K(T('myth', 'clerk'), 'youngman', 'MCU', 90, 12, 40, {move: 'arc', lead: 0.3, dur: 0.8, push: 1.06})]},
   {name: 'mythprice', why: 'cut on the turn of the myth: the card over the till drops a penny, then back to the two of them', keys: [
     K(T('myth', 'Prices'), 'prop:card', 'CU', 10, 20, 40, {push: 1.05, settle: [0.08, 0.35]}),
-    K(T('myth', 'register'), ['goldman', 'youngman'], 'MCU', 75, 18, 42, {move: 'pullpush', lead: 0.3, dur: 0.85, push: 1.04})]},
+    K(T('myth', 'register'), ['goldman', 'youngman'], 'MCU', 75, 18, 42, {move: 'pullpush', lead: 0.75, dur: 0.75, push: 1.05, why: 'lands ON "register": at lead 0.3 / dur 0.85 the swing was still mid-air on the word and the frame was bare wall'})]},
   // ---- grocery: no proof ----
   {name: 'noproof', why: 'the grocer shrugs, then down onto the 1880s newspaper that already has the nines in it', keys: [
-    K(R.noproof, 'goldman', 'MCU', -120, 8, 40, {push: 1.05, why: 'shoots toward the shop front: the other way the HELP WANTED / CART PUSHERS sign from video 1 is behind him'}),
-    K(T('noproof', 'eighteen'), 'prop:news', 'CU', 0, 42, 40, {move: 'arc', lead: 0.35, dur: 0.9, push: 1.06})]},
+    K(R.noproof, 'goldman', 'MCU', -120, 8, 40, {push: 1.06, why: 'shoots toward the shop front: the other way the HELP WANTED / CART PUSHERS sign from video 1 is behind him'}),
+    K(T('noproof', 'printing'), 'prop:news', 'MS', 0, 38, 44, {move: 'arc', lead: 0.75, dur: 0.75, push: 1.05, why: 'the proof is the image, so get to it ON "printing" - he used to stand still for 3.8 s first'}),
+    K(T('noproof', 'eighteen'), 'prop:news', 'CU', 6, 46, 36, {move: 'dolly', lead: 0.6, dur: 0.6, push: 1.08, why: 'tighten into the column of 99c prices on the date'})]},
   // ---- grocery: how you read a price ----
   {name: 'read', why: 'her eyes, then a lateral sweep ACROSS the card - the move is the sentence', keys: [
     K(R.read, 'shopper', 'MCU', -15, 8, 40, {push: 1.05, why: 'from the door side of the aisle: at +az the shelf is between her and the lens'}),
     K(T('read', 'Left'), 'pos:-1.05,1.08,-4.18,0.07', 'CU', 10, 2, 36, {push: 1.03, why: 'framed on the LEFT edge of the card: the big digit, nothing else'}),
     K(T('read', 'right'), 'prop:tag', 'CU', 12, 2, 36, {move: 'dolly', lead: 0.12, dur: 0.55, push: 1.04, why: 'slides right to take in the whole price - the move IS the sentence (an arc here swings the lens into the shelf)'})]},
   {name: 'three', why: 'ECU on the big digit on "three", then pull back as she files it and walks on', keys: [
-    K(R.three, 'prop:tag', 'ECU', 8, 2, 34, {push: 1.08}),
-    K(T('three', 'moves'), 'shopper', 'MS', -12, 8, 44, {move: 'pullpush', lead: 0.3, dur: 0.9, push: 1.04})]},
+    K(R.three, 'pos:-1.05,1.08,-4.18,0.07', 'ECU', 8, 2, 34, {push: 1.08, why: 'the big 3 alone on "Three"'}),
+    K(T('three', 'ninety-nine', 2), 'pos:-0.84,1.13,-4.18,0.055', 'ECU', 8, 2, 34, {move: 'dolly', lead: 0.4, dur: 0.4, push: 1.05, why: 'slide right to the raised cents - the part she does not read'}),
+    K(T('three', 'three', 3), 'pos:-1.05,1.08,-4.18,0.07', 'ECU', 8, 2, 34, {move: 'dolly', lead: 0.4, dur: 0.4, push: 1.06, why: 'back to the 3 on "It is three."'}),
+    K(T('three', 'files'), 'shopper', 'MS', -12, 8, 44, {move: 'pullpush', lead: 0.75, dur: 0.75, push: 1.04, why: 'lands on "files" so she has a second to walk off; on "moves" it landed 0.17 s before the cut'})]},
   // ---- street: the catalog test (one take across three beats, no cuts) ----
   {name: 'catalog', why: 'the rack two-shot, then travel tag to tag to tag on each price, then onto the first digit', keys: [
-    K(R.catalog, ['woman', 'youngwoman'], 'FS', 0, 6, 54, {push: 1.04, why: 'straight down the rack axis: angled, the travel to the tags flies through a shopper face'}),
+    K(R.catalog, ['woman', 'youngwoman'], 'FS', 0, 6, 54, {push: 1.12, why: 'straight down the rack axis: angled, the travel to the tags flies through a shopper face'}),
     K(T('catalog', 'thirty-four'), 'prop:t34', 'MS', 0, 12, 40, {move: 'dolly', lead: 0.25, dur: 0.75, push: 1.05}),
     K(T('catalog', 'thirty-nine'), 'prop:t39', 'CU', 0, 4, 40, {move: 'dolly', lead: 0.25, dur: 0.75, push: 1.06}),
     K(T('catalog', 'third'), 'woman', 'MCU', 0, 8, 42, {move: 'dolly', lead: 0.3, dur: 0.85, push: 1.05, why: 'her reaction, not a second wide: a wide here makes the next move fly past her face'}),
@@ -56,12 +59,13 @@ export const TAKES: Take[] = [
   // ---- street: the chain that rounded its prices ----
   {name: 'chain', why: 'the boss, onto his round-number board on "twenty", back to him on "coupons"', keys: [
     K(R.chain, 'banker', 'MS', -25, 8, 42, {push: 1.05, sx: -0.22, why: 'him left of centre so his round-number board has room instead of being cut by the frame'}),
-    K(T('chain', 'twenty'), 'prop:win', 'CU', 0, 6, 40, {move: 'arc', lead: 0.3, dur: 0.8, push: 1.05}),
-    K(T('chain', 'coupons'), 'arms:banker', 'MCU', -20, 6, 40, {move: 'pullpush', lead: 0.25, dur: 0.7, push: 1.06})]},
+    K(T('chain', 'beneath'), 'banker', 'MCU', -12, 10, 40, {move: 'arc', lead: 0.6, dur: 0.6, push: 1.06, why: 'in on him for the sneer'}),
+    K(T('chain', 'honest'), 'prop:win', 'MS', 4, 8, 44, {move: 'dolly', lead: 0.55, dur: 0.55, push: 1.1, why: 'his own board says it - ONE FAIR PRICE 20 30 40 NO COUPONS - and keeps pushing through "became twenty"'}),
+    K(T('chain', 'coupons'), 'arms:banker', 'MCU', -20, 6, 40, {move: 'pullpush', lead: 0.6, dur: 0.6, push: 1.06})]},
   {name: 'karma', why: 'cut on the turn: him and the board, the board alone, then wide as the street empties out', keys: [
-    K(R.karma, ['banker', 'prop:win'], 'WS', -18, 10, 46, {push: 1.04, why: 'wide enough that the board fits beside him instead of being cut'}),
-    K(T('karma', 'billion'), 'prop:win', 'CU', -5, 4, 38, {move: 'dolly', lead: 0.25, dur: 0.7, push: 1.05}),
-    K(T('karma', 'seventeen'), 'banker', 'FS', -30, 6, 46, {move: 'pullpush', lead: 0.3, dur: 0.9, push: 1.03})]},
+    K(R.karma, ['banker', 'prop:win'], 'FS', -18, 10, 46, {push: 1.07, why: 'him AND the board; WS fitted the board but left him a speck for 2.1 s'}),
+    K(T('karma', 'billion'), 'prop:win', 'CU', -5, 4, 38, {move: 'dolly', lead: 0.6, dur: 0.6, push: 1.06}),
+    K(T('karma', 'seventeen'), 'banker', 'FS', -30, 6, 46, {move: 'pullpush', lead: 0.75, dur: 0.75, push: 1.04})]},
   // ---- back inside: the punchline ----
   {name: 'last', why: 'the queue that came back, then push through them onto the nine over the till - the callback', keys: [
     K(R.last, ['grandma', 'oldman', 'shopper'], 'FS', 140, 20, 44, {push: 1.04, why: 'high enough that the sight line to the front of the queue clears the counter'}),

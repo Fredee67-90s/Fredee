@@ -34,13 +34,13 @@ export const TAKES: Take[] = [
   // ---- grocery: how you read a price ----
   {name: 'read', why: 'her eyes, then a lateral sweep ACROSS the card - the move is the sentence', keys: [
     K(R.read, 'shopper', 'MCU', -15, 8, 40, {push: 1.05, why: 'from the door side of the aisle: at +az the shelf is between her and the lens'}),
-    K(T('read', 'Left'), 'pos:-1.05,1.08,-4.18,0.07', 'CU', 10, 2, 36, {push: 1.03, why: 'framed on the LEFT edge of the card: the big digit, nothing else'}),
-    K(T('read', 'right'), 'prop:tag', 'CU', 12, 2, 36, {move: 'dolly', lead: 0.12, dur: 0.55, push: 1.04, why: 'slides right to take in the whole price - the move IS the sentence (an arc here swings the lens into the shelf)'})]},
+    K(T('read', 'Left'), 'pos:-0.984,1.054,-4.19,0.075', 'CU', 10, 2, 36, {move: 'dolly', lead: 0.4, dur: 0.4, push: 1.03, why: 'the big digit alone, landing ON "Left" - centre measured off the card texture, not guessed'}),
+    K(T('read', 'right'), 'prop:tag', 'CU', 12, 2, 36, {move: 'dolly', lead: 0.32, dur: 0.32, push: 1.04, why: 'the move IS the sentence: it leaves the digit on "Left" and reaches the whole price on "right," - the two words are only 0.32 s apart, so the old 0.55 s travel played the whole line over bare aisle'})]},
   {name: 'three', why: 'ECU on the big digit on "three", then pull back as she files it and walks on', keys: [
-    K(R.three, 'pos:-1.05,1.08,-4.18,0.07', 'ECU', 8, 2, 34, {push: 1.08, why: 'the big 3 alone on "Three"'}),
-    K(T('three', 'ninety-nine', 2), 'pos:-0.84,1.13,-4.18,0.055', 'ECU', 8, 2, 34, {move: 'dolly', lead: 0.4, dur: 0.4, push: 1.05, why: 'slide right to the raised cents - the part she does not read'}),
-    K(T('three', 'three', 3), 'pos:-1.05,1.08,-4.18,0.07', 'ECU', 8, 2, 34, {move: 'dolly', lead: 0.4, dur: 0.4, push: 1.06, why: 'back to the 3 on "It is three."'}),
-    K(T('three', 'files'), 'shopper', 'MS', -12, 8, 44, {move: 'pullpush', lead: 0.75, dur: 0.75, push: 1.04, why: 'lands on "files" so she has a second to walk off; on "moves" it landed 0.17 s before the cut'})]},
+    K(R.three, 'pos:-0.984,1.054,-4.19,0.07', 'ECU', 8, 2, 34, {push: 1.08, why: 'the big 3 alone on "Three"'}),
+    K(T('three', 'ninety-nine', 2), 'pos:-0.912,1.100,-4.19,0.055', 'ECU', 8, 2, 34, {move: 'dolly', lead: 0.4, dur: 0.4, push: 1.05, why: 'slide up-right onto the raised cents - the part she does not read'}),
+    K(T('three', 'three', 3), 'pos:-0.984,1.054,-4.19,0.07', 'ECU', 8, 2, 34, {move: 'dolly', lead: 0.4, dur: 0.4, push: 1.06, why: 'back to the 3 on "It is three." - the punchline of the beat'}),
+    K(T('three', 'moves'), 'shopper', 'MS', -12, 8, 44, {move: 'pullpush', lead: 0.6, dur: 0.6, push: 1.04, why: 'on "files" the pull-back started 0.03 s after the 3 landed and swallowed it; "moves" gives the 3 its 0.8 s and still leaves her 0.8 s to walk off'})]},
   // ---- street: the catalog test (one take across three beats, no cuts) ----
   {name: 'catalog', why: 'the rack two-shot, then travel tag to tag to tag on each price, then onto the first digit', keys: [
     K(R.catalog, ['woman', 'youngwoman'], 'FS', 0, 6, 54, {push: 1.12, why: 'straight down the rack axis: angled, the travel to the tags flies through a shopper face'}),

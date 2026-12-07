@@ -161,7 +161,12 @@ def face_negative_y(arm: bpy.types.Object) -> bool:
         if drift > 1e-6:
             raise RuntimeError(f"{obj.name} is not at the origin; "
                                "turning it would need its transform applied")
-        obj.data.transform(turn)
+        # shape_keys=True is not optional here. A VRoid face carries dozens of
+        # blend shapes and the mesh is evaluated from those key blocks, not
+        # from the raw vertices, so turning the vertices alone leaves the
+        # eyes, mouth and brows facing the old way while the head turns. The
+        # result is a face that reads as caved in.
+        obj.data.transform(turn, shape_keys=True)
         obj.data.update()
 
     previous = bpy.context.view_layer.objects.active
@@ -276,11 +281,31 @@ def normalise_rest(arm: bpy.types.Object) -> None:
     bpy.context.view_layer.objects.active = previous
 
 
+# Bones left out of the alignment, so the pose drives them from their own rest
+# instead of the authored rig's.
+#
+# Aligning a bone makes it adopt the authored rig's rest orientation, which is
+# exactly what the arms need: this avatar rests in a T-pose and the clips are
+# written as "forward = 0 means hanging at the side", so the arms have to come
+# down before any of those angles mean anything.
+#
+# The feet are the opposite case, and getting this wrong put the character on
+# permanent tiptoe. Both rigs already rest the same way there - standing, soles
+# flat - but they draw the bone differently: the authored foot runs 52 degrees
+# down-forward from the ankle to the ball, this avatar's runs much flatter.
+# Aligning them forces his shoe about 25 degrees past flat, and every clip
+# lands on the toes. `foot_pitch = 0` means "sole flat on the ground", which is
+# already his rest, so the honest correction is none at all.
+UNALIGNED = {"LeftFoot", "LeftToes", "RightFoot", "RightToes"}
+
+
 def alignment(arm: bpy.types.Object,
               authored: dict[str, Matrix]) -> dict[str, Matrix]:
     """`M_authored @ M_this^-1` per driven bone. See the module docstring."""
     align: dict[str, Matrix] = {}
     for name, target in authored.items():
+        if name in UNALIGNED:
+            continue
         mine = arm.data.bones[name].matrix_local.to_3x3()
         align[name] = target @ mine.inverted()
     return align

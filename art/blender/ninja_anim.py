@@ -351,9 +351,12 @@ def pose_fall_base(P: PoseBuilder, drift: float) -> None:
     # straight -- which is what this was -- the pose is a capital T, and from
     # the game camera, which sits behind, a T reads as the arms being thrown
     # up into a V above the shoulders.
+    # Forward and down rather than straight out to the sides. Wide arms read
+    # as a star in a still, which is what this pose used to be; carried a
+    # little ahead of the body with a real elbow bend it reads as falling.
     for side in ("Left", "Right"):
-        arm(P, side, forward=20.0 + drift * 4.0, elbow=28.0,
-            out=34.0 + drift * 4.0, shoulder_lift=5.0)
+        arm(P, side, forward=26.0 + drift * 5.0, elbow=38.0,
+            out=19.0 + drift * 4.0, shoulder_lift=4.0)
     leg(P, "Left", thigh_forward=20.0 + drift * 4.0, knee_bend=26.0,
         foot_pitch=26.0, toe_pitch=12.0, splay=18.0)
     leg(P, "Right", thigh_forward=-28.0 - drift * 4.0, knee_bend=50.0,
@@ -387,10 +390,10 @@ def pose_jump_land(P: PoseBuilder, p: float) -> None:
     spine(P, total_pitch=4.0 + 20.0 * absorb, head_pitch=-6.0 - 8.0 * absorb)
     for side in ("Left", "Right"):
         arm(P, side,
-            forward=-20.0 + 14.0 * absorb,
-            elbow=12.0 + 34.0 * absorb,
-            out=40.0 - 18.0 * absorb,
-            shoulder_lift=10.0 - 10.0 * absorb)
+            forward=-8.0 + 16.0 * absorb,
+            elbow=18.0 + 40.0 * absorb,
+            out=22.0 - 8.0 * absorb,
+            shoulder_lift=6.0 - 8.0 * absorb)
         leg(P, side,
             thigh_forward=4.0 + 32.0 * absorb,
             knee_bend=8.0 + 58.0 * absorb,

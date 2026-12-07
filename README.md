@@ -58,7 +58,8 @@ shaders/
   dust.gdshader          soft billboarded puff
   ground.gdshader        plain grey with a 1 m grid
 art/
-  ninja.glb              the character, rig and all nine clips
+  ninja_vrm.glb          the shipping character: VRoid avatar, rig, nine clips
+  ninja.glb              the generated test body, same rig and clips
   source/ninja.blend     the same, as a Blender file
   blender/               the scripts that generate both
 docs/
@@ -77,9 +78,23 @@ script — there is no hand-authored .blend to drift from the code:
 
 ```sh
 pip install bpy==5.3.0
-python3 -I art/blender/make_art.py --renders   # writes art/ninja.glb and docs/renders/
-python3 -I art/blender/verify_glb.py           # names, lengths, loops, in-place
+
+# The shipping character: the nine clips retargeted onto a VRoid avatar.
+# Put the .vrm at art/source/avatar.vrm first — it is not in the repo.
+python3 -I art/blender/make_vrm_art.py --renders   # writes art/ninja_vrm.glb
+python3 -I art/blender/verify_glb.py art/ninja_vrm.glb
+
+# The generated test body, still built from script and still working.
+python3 -I art/blender/make_art.py --renders       # writes art/ninja.glb
+python3 -I art/blender/verify_glb.py
 ```
+
+`art/blender/vrm_retarget.py` does the retarget: it turns the avatar to face
+the way the clips expect, renames its humanoid bones, rebuilds its rest frames
+(glTF stores no bone roll, and what the importer invents is not even
+self-consistent) and derives a per-bone alignment so the authored poses land
+on it unchanged. The avatar keeps its own proportions; only the motion is
+borrowed.
 
 ## Verifying
 

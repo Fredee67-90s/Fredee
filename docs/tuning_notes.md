@@ -28,16 +28,19 @@ while the flip plays and resumes when it ends; momentum carries through.
 This is the one real tension in section 3, and it cannot be designed away —
 it is arithmetic.
 
-The character is 1.62 m tall, which gives a hip-to-ankle length of 0.795 m.
-A fully extended stride therefore reaches about `2 × 0.795 × sin(thigh angle)`
-per step. With the clip lengths the spec fixes, the speed each clip would
-travel at if the feet never slipped is:
+The shipping character is the supplied VRoid avatar, 1.767 m tall, which gives
+a hip-to-ankle length of 0.853 m. A fully extended stride therefore reaches
+about `2 × 0.853 × sin(thigh angle)` per step. With the clip lengths the spec
+fixes, the speed each clip would travel at if the feet never slipped is:
 
 | clip | thigh | frames | metres per cycle | implied speed | spec speed | playback rate |
 |---|---|---|---|---|---|---|
-| `walk` | ±34° | 32 | 1.78 | 1.33 m/s | 2.5 m/s | 1.9× |
-| `run` | ±46° | 20 | 2.29 | 2.75 m/s | 9.0 m/s | 3.3× |
-| `naruto_run` | ±62° | 18 | 2.81 | 3.74 m/s | 14.0 m/s | 3.7× |
+| `walk` | ±34° | 32 | 1.91 | 1.43 m/s | 2.5 m/s | 1.7× |
+| `run` | ±58° | 20 | 2.90 | 3.47 m/s | 9.0 m/s | 2.6× |
+| `naruto_run` | ±72° | 18 | 3.25 | 4.33 m/s | 14.0 m/s | 3.2× |
+
+`make_vrm_art.py` prints these for whatever avatar it bakes — they are a
+property of the body, not constants. Swap the character and move them.
 
 At 9 m/s a 1.62 m character physically cannot place their feet. Something has
 to give, and there are only three places it can give from:
@@ -126,7 +129,7 @@ were left alone.
 | 6 | Every looping clip loops seamlessly in Godot | Verified in engine: the seam measures 0.00001° or less, and the step across the loop point is 1.000× a normal step. Clips are sampled every frame from a periodic function, so this is true by construction and measured rather than assumed. |
 | 7 | Camera framing matches the reference side by side | Compared against `reference/camera_framing.jpg`; see the framing note above. |
 | 8 | A jump shows the character rising in frame before the camera settles | Verified in `docs/screens/game_jump_sequence.png` — vertical follow is damped at 0.25 s against 0.08 s horizontal. |
-| 9 | Silhouette matches `reference/character/idle_front_full.jpg` at a glance | Compared; see `docs/renders/character_idle.png`. Close on proportion, outfit and hair mass. It is a test-bed base, not final art. |
+| 9 | Silhouette matches `reference/character/idle_front_full.jpg` at a glance | Now moot in its original form: the character is the supplied VRoid avatar, not the generated test body. See `docs/screens/character_closeup.png`. The generated body is still built by `make_art.py` and still works. |
 | 10 | Face shades nearly flat while the clothing bands hard | Built: one shader, two parameter sets. Face `shadow_value` 0.90 with a 0.30 soft terminator; clothing 0.64–0.67 with a 0.012 terminator. **Verified only under software rendering here.** |
 | 11 | A player messes about in the grey box for ten minutes | **Not verified, and not verifiable without a player.** This is the real gate. |
 
@@ -154,11 +157,17 @@ pacing — is still open.
 
 ---
 
-- `jump_fall` holds the arms straight out to the sides. It reads clearly as
-  falling and it is unmistakable against `jump_rise`, but in a still it looks
-  more like a star than a ninja. The pose is in `fall_pose()` in
-  `art/blender/ninja_anim.py` and wants the arms brought forward and down
-  before anyone sees this outside the team.
+- **Ankles are clamped, deliberately.** `leg()` takes `foot_pitch` as an angle
+  against the horizon, which is what keeps a planted foot flat whatever the leg
+  above it does. Unbounded that also pins the foot flat in the air, so a run
+  swinging the shin back 58° asked the ankle for 58° of bend. It is now clamped
+  to 20° up / 50° down around neutral (`ANKLE_UP`, `ANKLE_DOWN`). Widen those
+  and the feet start folding again.
+- **The retarget leaves the feet unaligned on purpose.** `UNALIGNED` in
+  `vrm_retarget.py` excludes the feet and toes, because both rigs already rest
+  with the soles flat and only draw the bone differently. Aligning them put the
+  character on permanent tiptoe. The arms are the opposite case and must stay
+  aligned: the avatar rests in a T-pose and the clips assume arms at the sides.
 
 ## Things deliberately not built
 

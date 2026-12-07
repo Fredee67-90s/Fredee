@@ -17,6 +17,16 @@ render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_lambert, specular_d
 // stay in one place: see cel_body.tres and cel_face.tres.
 
 uniform vec4 albedo : source_color = vec4(0.82, 0.72, 0.62, 1.0);
+// Optional texture, multiplied into albedo. The generated base character is
+// untextured and leaves this unset; an imported avatar (VRoid and the like)
+// paints its face, eyes and clothing from one atlas and needs it, or the
+// character comes out as flat colour blocks.
+uniform sampler2D albedo_tex : source_color, hint_default_white;
+uniform bool use_albedo_tex = false;
+// Alpha below this is discarded. VRoid builds eyes, brows and the mouth as
+// cut-out decals over the skin, so without this they draw as opaque patches.
+uniform float alpha_cut : hint_range(0.0, 1.0) = 0.5;
+uniform bool use_alpha_cut = false;
 
 // Where the lit/shadow band flips, on a 0..1 remap of N·L.
 uniform float terminator : hint_range(0.0, 1.0) = 0.46;
@@ -36,7 +46,14 @@ uniform bool use_second_band = true;
 // from anything here; there is no normal-flattening trick to go wrong.
 
 void fragment() {
-	ALBEDO = albedo.rgb;
+	vec4 base = albedo;
+	if (use_albedo_tex) {
+		base *= texture(albedo_tex, UV);
+	}
+	if (use_alpha_cut && base.a < alpha_cut) {
+		discard;
+	}
+	ALBEDO = base.rgb;
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
 	METALLIC = 0.0;

@@ -27,9 +27,10 @@ export const TAKES: Take[] = [
     K(T('myth', 'Prices'), 'prop:card', 'CU', 10, 20, 40, {push: 1.05, settle: [0.08, 0.35]}),
     K(T('myth', 'register'), ['goldman', 'youngman'], 'MCU', 75, 18, 42, {move: 'pullpush', lead: 0.85, dur: 0.85, bump: 0.2, push: 1.05, why: 'lands ON "register": at lead 0.3 / dur 0.85 the swing was still mid-air on the word and the frame was bare wall'})]},
   // ---- grocery: no proof ----
-  {name: 'noproof', why: 'the grocer shrugs, then down onto the 1880s newspaper that already has the nines in it', keys: [
-    K(R.noproof, 'goldman', 'MCU', -120, 8, 40, {push: 1.06, why: 'shoots toward the shop front: the other way the HELP WANTED / CART PUSHERS sign from video 1 is behind him'}),
-    K(T('noproof', 'printing'), 'prop:news', 'MS', 0, 38, 44, {move: 'arc', lead: 0.75, dur: 0.75, push: 1.05, why: 'the proof is the image, so get to it ON "printing" - he used to stand still for 3.8 s first'}),
+  {name: 'noproof', why: 'the grocer shrugs off the myth - the claim, before the evidence', keys: [
+    K(R.noproof, 'goldman', 'MCU', -120, 8, 40, {push: 1.06, why: 'shoots toward the shop front: the other way the HELP WANTED / CART PUSHERS sign from video 1 is behind him'})]},
+  {name: 'noproofnews', why: 'CUT to the evidence on "printing": claim, then proof, is an edit - not a camera move', keys: [
+    K(T('noproof', 'printing'), 'prop:news', 'MS', 0, 38, 44, {push: 1.05, why: 'a take start is a hard cut. This was an arc, and the orbit from the grocer to the barrel passed THROUGH him: his hat and face swept across the bottom of frame for ~8 frames, which reads as a glitch'}),
     K(T('noproof', 'eighteen'), 'prop:news', 'CU', 6, 46, 36, {move: 'dolly', lead: 0.6, dur: 0.6, push: 1.08, why: 'tighten into the column of 99c prices on the date'})]},
   // ---- grocery: how you read a price ----
   {name: 'read', why: 'her eyes, then a lateral sweep ACROSS the card - the move is the sentence', keys: [
@@ -64,7 +65,7 @@ export const TAKES: Take[] = [
     K(T('chain', 'coupons'), 'arms:banker', 'MCU', -20, 6, 40, {move: 'pullpush', lead: 0.6, dur: 0.6, push: 1.06})]},
   {name: 'karma', why: 'cut on the turn: him and the board, the board alone, then wide as the street empties out', keys: [
     K(R.karma, ['banker', 'prop:win'], 'FS', -18, 10, 46, {push: 1.07, why: 'him AND the board; WS fitted the board but left him a speck for 2.1 s'}),
-    K(T('karma', 'billion'), 'prop:win', 'CU', -5, 4, 38, {move: 'dolly', lead: 0.6, dur: 0.6, push: 1.06}),
+    K(T('karma', 'billion'), 'prop:win', 'ECU', -5, 4, 38, {move: 'dolly', lead: 0.6, dur: 0.6, push: 1.07, why: 'into NO COUPONS, not back to the whole board: at CU this was the same image as the "became twenty" key six seconds earlier, so the cost of the decision landed on a frame the viewer had already read'}),
     K(T('karma', 'seventeen'), 'banker', 'FS', -30, 6, 46, {move: 'pullpush', lead: 0.75, dur: 0.75, push: 1.04})]},
   // ---- back inside: the punchline ----
   {name: 'last', why: 'the queue that came back, then push through them onto the nine over the till - the callback', keys: [

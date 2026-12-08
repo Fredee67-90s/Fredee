@@ -13,7 +13,16 @@ The source for a version is a commit on branch `ccr-5bba9151-9z42wd`:
 | v2      | `091f3b5` | dead holds removed, every travel lands on its word |
 | v3      | `2bfed7b` | narration added; timeline rebuilt from the real voice; cut to the evidence |
 
-Restore one with `git checkout <commit> -- src/videos/02_the_nine`.
+Video 3, `src/videos/03_cold` - "There Is No Such Thing As Cold":
+
+| version   | what it is |
+|-----------|------------|
+| cold_v1   | first whole-video pass; gates green, but a 5.5 s static stretch and sky above the set |
+| cold_v2   | pump stretch cuts to the circuit diagram; wides shot from inside the room; tin ceiling |
+| cold_v3   | push added through the two remaining quiet holds - final |
+
+Restore one with `git checkout <commit> -- src/videos/02_the_nine`
+(or `src/videos/03_cold` for the cold_* versions).
 (Tags `v1` / `v2` exist locally but this environment's git proxy refuses tag
 pushes, so the commit IDs above are the durable reference.)
 

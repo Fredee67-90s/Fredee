@@ -30,7 +30,7 @@ export const TAKES: Take[] = [
   // ---- the liquid ----
   {name: 'liquid', why: 'the number is the whole trick, so it gets a cut and a frame of its own', keys: [
     K(R.liquid, 'prop:dial', 'CU', 4, 8, 38, {push: 1.08, why: 'minus twelve, alone. Everything after this follows from it'}),
-    K(T('liquid', 'Inside'), 'prop:inside', 'MS', -6, 10, 44, {move: 'dolly', lead: 1.0, dur: 1.0, push: 1.05, why: '1.0 s because this is a CU on a small dial going to an MS - the same acceleration shows more on a tight frame than a wide one. The 0.6 s pause after "twelve" absorbs the longer move'})]},
+    K(T('liquid', 'Inside'), 'prop:inside', 'MS', -6, 10, 44, {move: 'dolly', lead: 1.0, dur: 1.0, push: 1.13, why: '1.0 s because this is a CU on a small dial going to an MS - the same acceleration shows more on a tight frame than a wide one. The 0.6 s pause after "twelve" absorbs the longer move'})]},
   {name: 'liquidchart', why: 'cut to the chart as the liquid starts to boil - the first leg of the circuit lights', keys: [
     K(T('liquid', 'boils', 2), 'prop:chart', 'MS', 0, 4, 42, {push: 1.07, why: 'a take start is a hard cut: the diagram arrives, it is not travelled to'})]},
   // ---- boiling takes the heat ----
@@ -42,7 +42,7 @@ export const TAKES: Take[] = [
     K(T('boil', 'holds'), 'prop:chart', 'MS', 0, 4, 42, {push: 1.05, why: 'a take start is a hard cut. As a move inside the take this swept the lens the whole width of the back wall, from the bottle to the chart, and spent a second of the film on empty wallpaper and a window'})]},
   // ---- the pump ----
   {name: 'pump', why: 'up to the drum: the only part of the loop doing any work', keys: [
-    K(R.pump, 'prop:drum', 'MCU', -8, 4, 42, {push: 1.06, why: 'from the left and nearly level: the drum against the wall, not against its own lid'}),
+    K(R.pump, 'prop:drum', 'MCU', -8, 4, 42, {push: 1.15, why: 'from the left and nearly level: the drum against the wall, not against its own lid. A 2.7 s hold on a dark cylinder needs a push you can SEE - at 1.06 the quietest half-second here measured 0.9 against a median of 5.9, which reads as a stall'}),
   ]},
   {name: 'pumpchart', why: 'CUT to the circuit on "squeezes": the pump leg is the one lit, so the diagram is doing the explaining', keys: [
     K(T('pump', 'squeezes'), 'prop:chart', 'MS', 0, 4, 42, {push: 1.07, why: 'the drum is a dark cylinder against a white cabinet and it barely changes; held from 27 s to 33 s it measured 0.9 against a median of 5.9 - five and a half seconds of one still picture. The chart is already showing leg 1, squeezed by the pump, so this cut carries the sentence instead of repeating the drum'})]},

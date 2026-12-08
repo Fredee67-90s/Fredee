@@ -70,7 +70,7 @@ export function stage(f: number): Stage {
 
     case 'pump': // "A pump squeezes it until it is hotter than your kitchen"
       heat = lf > W('pump', 'drum') ? 1 : 0;
-      P.push({who: 'woman', p: [0.85, 0, -1.7], ...seq(lf, [[0, 'idle', 'neutral'], [W('pump', 'squeezes'), 'lookSide', 'surprised']]), gaze: DRUM});
+      P.push({who: 'woman', p: [0.05, 0, -1.6], ...seq(lf, [[0, 'idle', 'neutral'], [W('pump', 'squeezes'), 'lookSide', 'surprised']]), gaze: DRUM});
       break;
 
     case 'dump': // "Out there it lets the heat go."

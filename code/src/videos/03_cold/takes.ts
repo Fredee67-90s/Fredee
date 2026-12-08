@@ -43,7 +43,9 @@ export const TAKES: Take[] = [
   // ---- the pump ----
   {name: 'pump', why: 'up to the drum: the only part of the loop doing any work', keys: [
     K(R.pump, 'prop:drum', 'MCU', -8, 4, 42, {push: 1.06, why: 'from the left and nearly level: the drum against the wall, not against its own lid'}),
-    K(T('pump', 'squeezes'), 'prop:drum', 'CU', 14, 6, 36, {move: 'dolly', lead: 0.6, dur: 0.6, push: 1.07, why: 'tighten ON "squeezes", crossing to the other side so the move reads as a move'})]},
+  ]},
+  {name: 'pumpchart', why: 'CUT to the circuit on "squeezes": the pump leg is the one lit, so the diagram is doing the explaining', keys: [
+    K(T('pump', 'squeezes'), 'prop:chart', 'MS', 0, 4, 42, {push: 1.07, why: 'the drum is a dark cylinder against a white cabinet and it barely changes; held from 27 s to 33 s it measured 0.9 against a median of 5.9 - five and a half seconds of one still picture. The chart is already showing leg 1, squeezed by the pump, so this cut carries the sentence instead of repeating the drum'})]},
   {name: 'pumpdrum', why: 'cut wider as the gas arrives on top and the drum begins to shed heat', keys: [
     K(T('pump', 'drum'), ['prop:drum', 'prop:fridge'], 'MS', -26, 8, 46, {push: 1.05, why: 'the drum in the context of the cabinet it sits on - wide off-axis so this is plainly a different set-up from the two CUs either side of it'})]},
   // ---- it lets the heat go ----
@@ -53,7 +55,7 @@ export const TAKES: Take[] = [
   // ---- the loop ----
   {name: 'loop', why: 'the whole circuit running, one leg at a time', keys: [
     K(R.loop, 'prop:chart', 'CU', 0, 4, 38, {push: 1.08, why: 'close on the diagram while it cycles: the picture is doing the moving here'}),
-    K(T('loop', 'outside'), ['prop:chart', 'prop:drum'], 'MS', -8, 12, 48, {move: 'pullpush', lead: 0.7, dur: 0.7, push: 1.04})]},
+    K(T('loop', 'outside'), ['prop:chart', 'prop:drum'], 'MS', -8, 6, 76, {move: 'pullpush', lead: 0.7, dur: 0.7, push: 1.04, why: 'the chart and the drum are 2 m apart, so on a 48 lens this pull put the camera at z=+5.2, outside the room and above the wall - open sky along the top of the frame. Same wide-lens fix as the other two wides'})]},
   // ---- the turn ----
   {name: 'twist', why: 'cut wide: the machine, the woman and the room it is quietly heating', keys: [
     K(R.twist, ['woman', 'prop:fridge'], 'FS', -20, 3, 76, {push: 1.06, why: 'near eye level and on a wide lens: a room you are standing IN. At WS/52 the camera had to sit 9 m back - outside the set, over the top of the wall - and the kitchen read as a doll house'}),

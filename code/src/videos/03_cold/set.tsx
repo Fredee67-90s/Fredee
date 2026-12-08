@@ -33,7 +33,7 @@ const usePropMats = () => useMemo(() => ({
   cap: lookToon({color: '#c4452f'}),
   lino: lookToon({color: '#b7472f'}),
   // pressed tin, the right ceiling for a 1930s kitchen - and it stops the wide shots looking over the set wall into sky
-  ceil: (() => { const t = drawTin(); t.repeat.set(5, 4.5); return lookToon({map: t}); })(),
+  ceil: (() => { const t = drawTin(); t.repeat.set(5, 6.3); return lookToon({map: t}); })(),
 }), []);
 
 type P = {d: {m: Mats; q: ReturnType<typeof usePropMats>}; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};
@@ -100,7 +100,7 @@ export const SetBefore: React.FC<P> = ({d, f, st}) => {
     <mesh geometry={plane} material={m.wall} position={[0, 1.5, -2.45]} scale={[5.5, 3.0, 1]} />
     <mesh geometry={plane} material={m.wall} position={[-2.65, 1.5, 0]} rotation={[0, Math.PI / 2, 0]} scale={[5, 3.0, 1]} />
     <mesh geometry={plane} material={m.wall} position={[2.65, 1.5, 0]} rotation={[0, -Math.PI / 2, 0]} scale={[5, 3.0, 1]} />
-    <mesh geometry={plane} material={q.ceil} position={[0, 3.0, -0.2]} rotation={[Math.PI / 2, 0, 0]} scale={[5.5, 5, 1]} />
+    <mesh geometry={plane} material={q.ceil} position={[0, 3.0, 0.3]} rotation={[Math.PI / 2, 0, 0]} scale={[5.5, 7, 1]} />
     <M m={q.lino} p={[0, 0.9, -2.44]} s={[5.5, 0.06, 0.02]} />
     {[[-2.63, 0, Math.PI / 2], [2.63, 0, -Math.PI / 2]].map(([px, , ry], i) =>
       <M key={i} m={q.lino} p={[px as number, 0.9, 0]} s={[0.02, 0.06, 5]} />)}

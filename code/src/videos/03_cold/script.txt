@@ -1,0 +1,10 @@
+[hook] Your fridge does not make cold. There is no such thing as cold.
+[heat] There is only heat, and places it has not reached. Cold is just what is left when heat leaves.
+[job] So the fridge has one job. Find the heat inside the box, pick it up, and carry it out.
+[liquid] It uses a liquid that boils at minus twelve. Inside the walls, where your food is, that is tropical. The liquid boils.
+[boil] And boiling takes heat. It pulls it out of the air, out of the milk, out of your leftovers, and holds it.
+[pump] Now it is a gas, carrying the warmth. A pump squeezes it until it is hotter than your kitchen, and sends it up to the drum on top.
+[dump] Out there it lets the heat go. It turns back into a liquid. And it goes round again.
+[loop] All day. Heat picked up inside. Heat put down outside.
+[twist] Which means a fridge is a heat machine. It warms your kitchen. Always.
+[end] Leave the door open to cool the room down, and the room gets warmer. You are not making cold. You are moving heat, and paying for the trip.

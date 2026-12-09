@@ -1,7 +1,7 @@
 {
   "cell": [
-    61,
-    79
+    85,
+    84
   ],
   "cols": 6,
   "animations": [
@@ -19,6 +19,51 @@
       "name": "run",
       "row": 2,
       "frames": 3
+    },
+    {
+      "name": "clash_windup",
+      "row": 3,
+      "frames": 2
+    },
+    {
+      "name": "clash_strike",
+      "row": 4,
+      "frames": 2
+    },
+    {
+      "name": "clash_block",
+      "row": 5,
+      "frames": 3
+    },
+    {
+      "name": "clash_deflect",
+      "row": 6,
+      "frames": 3
+    },
+    {
+      "name": "clash_counter",
+      "row": 7,
+      "frames": 2
+    },
+    {
+      "name": "clash_clinch",
+      "row": 8,
+      "frames": 2
+    },
+    {
+      "name": "clash_win",
+      "row": 9,
+      "frames": 2
+    },
+    {
+      "name": "clash_lose",
+      "row": 10,
+      "frames": 2
+    },
+    {
+      "name": "knockback",
+      "row": 11,
+      "frames": 2
     }
   ]
 }

@@ -1,58 +1,138 @@
-[gd_resource type="SpriteFrames" load_steps=15 format=3]
+[gd_resource type="SpriteFrames" load_steps=35 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/characters/naruto/naruto_locomotion.png" id="1_sheet"]
 
 [sub_resource type="AtlasTexture" id="At0"]
 atlas = ExtResource("1_sheet")
-region = Rect2(0, 0, 61, 79)
+region = Rect2(0, 0, 85, 84)
 
 [sub_resource type="AtlasTexture" id="At1"]
 atlas = ExtResource("1_sheet")
-region = Rect2(61, 0, 61, 79)
+region = Rect2(85, 0, 85, 84)
 
 [sub_resource type="AtlasTexture" id="At2"]
 atlas = ExtResource("1_sheet")
-region = Rect2(122, 0, 61, 79)
+region = Rect2(170, 0, 85, 84)
 
 [sub_resource type="AtlasTexture" id="At3"]
 atlas = ExtResource("1_sheet")
-region = Rect2(183, 0, 61, 79)
+region = Rect2(255, 0, 85, 84)
 
 [sub_resource type="AtlasTexture" id="At4"]
 atlas = ExtResource("1_sheet")
-region = Rect2(0, 79, 61, 79)
+region = Rect2(0, 84, 85, 84)
 
 [sub_resource type="AtlasTexture" id="At5"]
 atlas = ExtResource("1_sheet")
-region = Rect2(61, 79, 61, 79)
+region = Rect2(85, 84, 85, 84)
 
 [sub_resource type="AtlasTexture" id="At6"]
 atlas = ExtResource("1_sheet")
-region = Rect2(122, 79, 61, 79)
+region = Rect2(170, 84, 85, 84)
 
 [sub_resource type="AtlasTexture" id="At7"]
 atlas = ExtResource("1_sheet")
-region = Rect2(183, 79, 61, 79)
+region = Rect2(255, 84, 85, 84)
 
 [sub_resource type="AtlasTexture" id="At8"]
 atlas = ExtResource("1_sheet")
-region = Rect2(244, 79, 61, 79)
+region = Rect2(340, 84, 85, 84)
 
 [sub_resource type="AtlasTexture" id="At9"]
 atlas = ExtResource("1_sheet")
-region = Rect2(305, 79, 61, 79)
+region = Rect2(425, 84, 85, 84)
 
 [sub_resource type="AtlasTexture" id="At10"]
 atlas = ExtResource("1_sheet")
-region = Rect2(0, 158, 61, 79)
+region = Rect2(0, 168, 85, 84)
 
 [sub_resource type="AtlasTexture" id="At11"]
 atlas = ExtResource("1_sheet")
-region = Rect2(61, 158, 61, 79)
+region = Rect2(85, 168, 85, 84)
 
 [sub_resource type="AtlasTexture" id="At12"]
 atlas = ExtResource("1_sheet")
-region = Rect2(122, 158, 61, 79)
+region = Rect2(170, 168, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At13"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 252, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At14"]
+atlas = ExtResource("1_sheet")
+region = Rect2(85, 252, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At15"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 336, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At16"]
+atlas = ExtResource("1_sheet")
+region = Rect2(85, 336, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At17"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 420, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At18"]
+atlas = ExtResource("1_sheet")
+region = Rect2(85, 420, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At19"]
+atlas = ExtResource("1_sheet")
+region = Rect2(170, 420, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At20"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 504, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At21"]
+atlas = ExtResource("1_sheet")
+region = Rect2(85, 504, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At22"]
+atlas = ExtResource("1_sheet")
+region = Rect2(170, 504, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At23"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 588, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At24"]
+atlas = ExtResource("1_sheet")
+region = Rect2(85, 588, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At25"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 672, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At26"]
+atlas = ExtResource("1_sheet")
+region = Rect2(85, 672, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At27"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 756, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At28"]
+atlas = ExtResource("1_sheet")
+region = Rect2(85, 756, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At29"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 840, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At30"]
+atlas = ExtResource("1_sheet")
+region = Rect2(85, 840, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At31"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 924, 85, 84)
+
+[sub_resource type="AtlasTexture" id="At32"]
+atlas = ExtResource("1_sheet")
+region = Rect2(85, 924, 85, 84)
 
 [resource]
 animations = [{
@@ -109,4 +189,109 @@ animations = [{
 "loop": true,
 "name": &"run",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At13")
+}, {
+"duration": 1.0,
+"texture": SubResource("At14")
+}],
+"loop": true,
+"name": &"clash_windup",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At15")
+}, {
+"duration": 1.0,
+"texture": SubResource("At16")
+}],
+"loop": false,
+"name": &"clash_strike",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At17")
+}, {
+"duration": 1.0,
+"texture": SubResource("At18")
+}, {
+"duration": 1.0,
+"texture": SubResource("At19")
+}],
+"loop": true,
+"name": &"clash_block",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At20")
+}, {
+"duration": 1.0,
+"texture": SubResource("At21")
+}, {
+"duration": 1.0,
+"texture": SubResource("At22")
+}],
+"loop": true,
+"name": &"clash_deflect",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At23")
+}, {
+"duration": 1.0,
+"texture": SubResource("At24")
+}],
+"loop": false,
+"name": &"clash_counter",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At25")
+}, {
+"duration": 1.0,
+"texture": SubResource("At26")
+}],
+"loop": true,
+"name": &"clash_clinch",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At27")
+}, {
+"duration": 1.0,
+"texture": SubResource("At28")
+}],
+"loop": false,
+"name": &"clash_win",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At29")
+}, {
+"duration": 1.0,
+"texture": SubResource("At30")
+}],
+"loop": false,
+"name": &"clash_lose",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("At31")
+}, {
+"duration": 1.0,
+"texture": SubResource("At32")
+}],
+"loop": false,
+"name": &"knockback",
+"speed": 14.0
 }]

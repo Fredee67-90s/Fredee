@@ -10,12 +10,21 @@ character_id = "naruto"
 sprite_frames = ExtResource("2_frames")
 direction_mode = 0
 flip_h_for_left = true
-pivot_offset = Vector2(0, -37)
+pivot_offset = Vector2(0, -40)
 scale_multiplier = 1.0
 animation_map = {
 "idle": "idle",
+"walk": "walk",
 "run": "run",
-"walk": "walk"
+"clash_windup": "clash_windup",
+"clash_strike": "clash_strike",
+"clash_block": "clash_block",
+"clash_deflect": "clash_deflect",
+"clash_counter": "clash_counter",
+"clash_clinch": "clash_clinch",
+"clash_win": "clash_win",
+"clash_lose": "clash_lose",
+"knockback": "knockback"
 }
 source_notes = "Sprite sheet by PedronickMugen (DeviantArt). The sheet states: GIVE CREDITS IF USE - a visible credit is required.
 

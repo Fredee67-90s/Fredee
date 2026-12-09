@@ -63,8 +63,8 @@ func _on_clash_detected(a: Fighter, b: Fighter, contact: Vector2) -> void:
 	# the once-per-match flag.
 	var required := choreography.required_keys()
 	var missing := {
-		_label(a): a.animation_driver.missing_from(required),
-		_label(b): b.animation_driver.missing_from(required),
+		_label(a): _gaps_for(a, required),
+		_label(b): _gaps_for(b, required),
 	}
 	var has_gaps: bool = (missing[_label(a)] as PackedStringArray).size() > 0 \
 		or (missing[_label(b)] as PackedStringArray).size() > 0
@@ -77,6 +77,21 @@ func _on_clash_detected(a: Fighter, b: Fighter, contact: Vector2) -> void:
 		return  # lost the race; another caller already claimed it
 
 	_run_sequence(a, b, contact)
+
+
+## Which required keys a fighter cannot honestly perform.
+##
+## A fighter with artwork but missing specific keys BLOCKS the sequence — that
+## is the case where a clash would have to be faked from unrelated frames.
+##
+## A fighter with no artwork at all is a different situation: it renders the
+## dev stand-in, which names each pose on screen as it plays. That is visibly
+## unfinished rather than a disguised substitution, so it does not block a
+## fighter who does have real frames from performing the exchange properly.
+func _gaps_for(f: Fighter, required: Array) -> PackedStringArray:
+	if f.sprite_set == null or f.sprite_set.is_placeholder():
+		return PackedStringArray()
+	return f.animation_driver.missing_from(required)
 
 
 func _refuse(a: Fighter, b: Fighter, contact: Vector2, missing: Dictionary) -> void:

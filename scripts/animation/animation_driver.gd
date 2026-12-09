@@ -33,7 +33,10 @@ func _ready() -> void:
 	_sprite.centered = true
 	add_child(_sprite)
 	_sprite.animation_finished.connect(_on_sprite_animation_finished)
-	_apply_sprite_set()
+	# Children are ready before parents in Godot, so a parent Fighter has not
+	# assigned its sprite set yet. Defer the first apply, otherwise every
+	# character reports missing artwork it is about to be given.
+	call_deferred("_apply_sprite_set")
 
 
 func set_sprite_set(value: FighterSpriteSet) -> void:

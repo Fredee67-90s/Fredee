@@ -1,0 +1,24 @@
+{
+  "cell": [
+    61,
+    79
+  ],
+  "cols": 6,
+  "animations": [
+    {
+      "name": "idle",
+      "row": 0,
+      "frames": 4
+    },
+    {
+      "name": "walk",
+      "row": 1,
+      "frames": 6
+    },
+    {
+      "name": "run",
+      "row": 2,
+      "frames": 3
+    }
+  ]
+}

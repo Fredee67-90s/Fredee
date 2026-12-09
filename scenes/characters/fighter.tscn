@@ -1,10 +1,9 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/movement/fighter.gd" id="1_fighter"]
 [ext_resource type="Script" path="res://scripts/animation/animation_driver.gd" id="2_driver"]
 [ext_resource type="Script" path="res://scripts/movement/fighter_state_machine.gd" id="3_sm"]
 [ext_resource type="Script" path="res://scripts/movement/states/idle_state.gd" id="4_idle"]
-[ext_resource type="Script" path="res://scripts/movement/states/walk_state.gd" id="5_walk"]
 [ext_resource type="Script" path="res://scripts/movement/states/run_state.gd" id="6_run"]
 [ext_resource type="Script" path="res://scripts/movement/states/clash_state.gd" id="7_clash"]
 [ext_resource type="Script" path="res://scripts/movement/states/knockback_state.gd" id="8_kb"]
@@ -33,9 +32,6 @@ initial_state = "idle"
 
 [node name="Idle" type="Node" parent="StateMachine"]
 script = ExtResource("4_idle")
-
-[node name="Walk" type="Node" parent="StateMachine"]
-script = ExtResource("5_walk")
 
 [node name="Run" type="Node" parent="StateMachine"]
 script = ExtResource("6_run")

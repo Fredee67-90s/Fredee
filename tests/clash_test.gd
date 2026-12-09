@@ -27,7 +27,7 @@ func _ready() -> void:
 func _run_all() -> void:
 	# Section 6 trigger geometry.
 	await _case("head-on sprint DOES trigger", Vector2(1, 0), Vector2(-1, 0), true, true, true)
-	await _case("walking into each other does NOT trigger", Vector2(1, 0), Vector2(-1, 0), false, false, false)
+	await _case("contact while still accelerating does NOT trigger", Vector2(1, 0), Vector2(-1, 0), true, true, false, 0.0, false, 28.0)
 	await _case("stationary opponent does NOT trigger", Vector2(1, 0), Vector2.ZERO, true, false, false)
 	await _case("both running the same way does NOT trigger", Vector2(1, 0), Vector2(1, 0), true, true, false)
 	await _case("running past does NOT trigger", Vector2(1, 0), Vector2(-1, 0), true, true, false, 140.0)
@@ -61,8 +61,9 @@ func _suppression_case() -> void:
 
 
 func _case(label: String, dir_a: Vector2, dir_b: Vector2, sprint_a: bool, sprint_b: bool,
-		expect_clash: bool, lateral_offset: float = 0.0, vertical: bool = false) -> void:
-	var ctx := await _spawn(lateral_offset, vertical)
+		expect_clash: bool, lateral_offset: float = 0.0, vertical: bool = false,
+		start_apart: float = 212.0) -> void:
+	var ctx := await _spawn(lateral_offset, vertical, start_apart)
 	var fired := await _drive(ctx, dir_a, dir_b, sprint_a, sprint_b, 3.0)
 	_assert(label, fired == expect_clash,
 		"expected %s, got %s (last check: %s)" % [expect_clash, fired, ctx.detector.last_failure_reason()])
@@ -70,7 +71,7 @@ func _case(label: String, dir_a: Vector2, dir_b: Vector2, sprint_a: bool, sprint
 	await get_tree().process_frame
 
 
-func _spawn(lateral_offset: float, vertical: bool = false) -> Dictionary:
+func _spawn(lateral_offset: float, vertical: bool = false, start_apart: float = 212.0) -> Dictionary:
 	MatchState.start_new_match()
 	var arena := ARENA.instantiate()
 	add_child(arena)
@@ -93,8 +94,8 @@ func _spawn(lateral_offset: float, vertical: bool = false) -> Dictionary:
 		a.global_position = Vector2(0, -110)
 		b.global_position = Vector2(0, 110)
 	else:
-		a.global_position = Vector2(-212, 0)
-		b.global_position = Vector2(212, lateral_offset)
+		a.global_position = Vector2(-start_apart, 0)
+		b.global_position = Vector2(start_apart, lateral_offset)
 	detector.resume()
 	await get_tree().process_frame
 	return {"arena": arena, "a": a, "b": b, "detector": detector}

@@ -8,7 +8,7 @@ extends RefCounted
 
 # --- Movement (Phase 2-4) ---
 const IDLE := "idle"
-const WALK := "walk"
+const WALK := "walk"  ## Retained for future characters; unused by this design.
 const RUN := "run"          ## Naruto: his signature forward-lean arms-back run.
 const TURN := "turn"        ## Optional; skipped cleanly when absent.
 const SKID := "skid"        ## Optional run->stop deceleration.
@@ -29,7 +29,7 @@ const KNOCKBACK := "knockback"            ## airborne / driven backwards
 const RECOVER := "recover"                ## getting back up
 
 ## Required for the movement milestone to be considered complete.
-const REQUIRED_MOVEMENT: Array[String] = [IDLE, WALK, RUN]
+const REQUIRED_MOVEMENT: Array[String] = [IDLE, RUN]
 
 ## Optional movement polish — absence degrades gracefully, never blocks.
 const OPTIONAL_MOVEMENT: Array[String] = [TURN, SKID]

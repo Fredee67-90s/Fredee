@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="MovementProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/movement/movement_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+walk_speed = 86.0
+run_speed = 228.0
+walk_acceleration = 900.0
+run_acceleration = 740.0
+deceleration = 1450.0
+turn_deceleration = 2000.0
+facing_turn_rate = 15.0
+idle_speed_threshold = 6.0
+run_enter_fraction = 0.55
+clash_speed_fraction = 0.8
+knockback_speed = 330.0
+knockback_duration = 0.55
+knockback_friction = 620.0

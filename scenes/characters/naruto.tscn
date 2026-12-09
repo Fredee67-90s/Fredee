@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/fighter.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://assets/characters/naruto/naruto_sprite_set.tres" id="2_set"]
+[ext_resource type="Resource" path="res://assets/characters/naruto/naruto_movement.tres" id="3_move"]
+
+[node name="Naruto" instance=ExtResource("1_base")]
+sprite_set = ExtResource("2_set")
+movement_profile = ExtResource("3_move")
+
+[node name="KeyboardInput" parent="." index="3"]
+action_prefix = "p1"
+enabled = true

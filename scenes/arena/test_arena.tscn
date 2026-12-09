@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/arena.gd" id="1_arena"]
+[ext_resource type="PackedScene" path="res://scenes/characters/naruto.tscn" id="2_naruto"]
+[ext_resource type="PackedScene" path="res://scenes/characters/sasuke.tscn" id="3_sasuke"]
+[ext_resource type="Script" path="res://scripts/fx/arena_camera.gd" id="4_cam"]
+[ext_resource type="Script" path="res://scripts/clash/sprint_clash_detector.gd" id="5_detect"]
+[ext_resource type="Script" path="res://scripts/clash/clash_sequence.gd" id="6_seq"]
+[ext_resource type="Script" path="res://scripts/core/debug_overlay.gd" id="7_overlay"]
+[ext_resource type="PackedScene" path="res://scenes/arena/impact_flash.tscn" id="8_impact"]
+
+[node name="Arena" type="Node2D"]
+script = ExtResource("1_arena")
+perspective_y_scale = 0.62
+arena_size = Vector2(760, 420)
+
+[node name="YSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Naruto" parent="YSort" instance=ExtResource("2_naruto")]
+position = Vector2(-212, 0)
+
+[node name="Sasuke" parent="YSort" instance=ExtResource("3_sasuke")]
+position = Vector2(212, 0)
+
+[node name="ArenaCamera" type="Camera2D" parent="."]
+script = ExtResource("4_cam")
+targets = [NodePath("../YSort/Naruto"), NodePath("../YSort/Sasuke")]
+follow_lag = 6.0
+padding = Vector2(90, 70)
+min_zoom = 1.0
+max_zoom = 2.0
+zoom_lag = 3.5
+shake_decay = 9.0
+
+[node name="SprintClashDetector" type="Node" parent="." groups=["clash_detectors"]]
+script = ExtResource("5_detect")
+fighter_a_path = NodePath("../YSort/Naruto")
+fighter_b_path = NodePath("../YSort/Sasuke")
+trigger_distance = 46.0
+approach_cone_degrees = 38.0
+opposition_tolerance_degrees = 46.0
+max_lateral_offset = 26.0
+min_closing_speed = 60.0
+debug_logging = true
+
+[node name="ClashSequence" type="Node" parent="."]
+script = ExtResource("6_seq")
+detector_path = NodePath("../SprintClashDetector")
+camera_path = NodePath("../ArenaCamera")
+impact_fx_scene = ExtResource("8_impact")
+diagnostic_on_missing_frames = true
+clash_zoom = 1.9
+
+[node name="DebugOverlay" type="CanvasLayer" parent="."]
+script = ExtResource("7_overlay")
+detector_path = NodePath("../SprintClashDetector")
+sequence_path = NodePath("../ClashSequence")
+fighter_a_path = NodePath("../YSort/Naruto")
+fighter_b_path = NodePath("../YSort/Sasuke")

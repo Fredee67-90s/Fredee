@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/impact_flash.gd" id="1_fx"]
+
+[node name="ImpactFlash" type="Node2D"]
+script = ExtResource("1_fx")
+lifetime = 0.26
+max_radius = 44.0
+line_count = 9
+perspective_y_scale = 0.62

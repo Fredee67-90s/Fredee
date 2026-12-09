@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FighterSpriteSet" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/animation/fighter_sprite_set.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Sasuke"
+character_id = "sasuke"
+sprite_frames = null
+direction_mode = 0
+flip_h_for_left = true
+pivot_offset = Vector2(0, 0)
+scale_multiplier = 1.0
+animation_map = {}
+source_notes = "NO ARTWORK ASSIGNED YET.
+
+Sasuke has his OWN sprite set, deliberately separate from Naruto's, so his run
+can never be Naruto's run. Populate it the same way (see naruto_sprite_set.tres)
+but from Sasuke's own frames.
+
+Sasuke's \"run\" key must be an upright, conventional sprint - not the
+arms-back posture."

@@ -25,6 +25,11 @@ clean frames, which confirms it cannot be sliced.
 
 ## What is needed
 
+Images pasted inline into chat are always re-encoded: downscaled to a 2000px
+limit and flattened to RGB, which destroys both the pixel grid and the alpha
+channel. **Attach the sheets inside a .zip instead** - archives are not
+re-encoded, so the PNG bytes arrive intact.
+
 Download the original PNG from the source page yourself and place it in
 `assets/characters/naruto/` (and Sasuke's in his folder). It was not fetched
 automatically, per the project rule against downloading character assets on
@@ -58,6 +63,47 @@ boundaries — it does not assume a grid, and it does not invent animation names
 6. Record the licence terms in `source_notes`.
 
 Nothing else has to change. No gameplay code references a raw animation name.
+
+## Provisional inventory (read from a downscaled preview)
+
+The Naruto sheet's section labels were legible in a 347x2000 preview. This is
+PROVISIONAL and must be confirmed against the full-resolution PNG before any
+frame indices are trusted. No frame counts are recorded here because they
+cannot be counted reliably at that scale.
+
+Sections identified on the Naruto sheet:
+
+| Section label | Maps to |
+|---|---|
+| STANCE | `idle` |
+| RUN (two variants) | `run` |
+| DASH | sprint / burst |
+| GUARD | `clash_block` |
+| ATTACK COMBO (two rows) | `clash_strike`, `clash_counter` |
+| TAKING DAMAGE, TAKING HEAVY DAMAGE 1-3 | impact reactions |
+| KNOCKED DOWN | `knockback` |
+| WINNING POSE | `clash_win` |
+| LOOSE | `clash_lose` |
+| JUMP, KUNAI ATTACK, STRONG ATTACK, FROG MODE | not needed this milestone |
+
+Apparent gaps:
+
+- **No walk cycle.** STANCE, RUN and DASH are present; no distinct walk. The
+  milestone requires walk and run to read differently. Options: treat RUN as
+  the walk and DASH as the run, or source a walk separately. Scaling one cycle
+  by playback speed is not acceptable per the project rules.
+- **No clinch or deflect pose.** GUARD covers blocking. The locked-fists hold
+  from the reference footage is not on the sheet, so the exchange would be
+  strike / block / counter without a clinch beat unless those frames are
+  authored.
+
+The second supplied sheet is predominantly jutsu and transformation effects
+(Susanoo, Amaterasu, Chidori, seal circles), not locomotion.
+
+### Attribution
+
+The sheet carries the author's term "GIVE CREDITS IF USE" (PEDRONICK). Honour
+it with a visible credit line in the project.
 
 ## Animation inventory
 

@@ -55,6 +55,8 @@ var max_guard := 100.0
 var guard_meter := 100.0
 var guard_regen := 14.0            ## guard points regained per second
 var counter_window := 12           ## ticks after a block in which a counter fires
+var hitstop_scale := 1.0           ## freeze on the fighter being hit
+var attacker_hitstop_scale := 0.5  ## shorter freeze for the one landing it
 
 var attacks: Dictionary = {}
 var attack_id := ""
@@ -114,6 +116,8 @@ func _load_tuning() -> void:
 	max_guard = float(c.get("guard", max_guard))
 	guard_regen = float(c.get("guard_regen", guard_regen))
 	counter_window = int(c.get("counter_window", counter_window))
+	hitstop_scale = float(c.get("hitstop_scale", hitstop_scale))
+	attacker_hitstop_scale = float(c.get("attacker_hitstop_scale", attacker_hitstop_scale))
 
 
 # --------------------------------------------------------------------- input
@@ -289,6 +293,14 @@ func start_attack(id: String) -> bool:
 
 func _tick_attack(delta: float) -> void:
 	attack_tick += 1
+	if hit_consumed and attack_tick < attack_total:
+		# Landing a hit cancels the tail of the recovery, so a connected combo
+		# flows instead of pausing between every hit.
+		var startup := int(attack_data.get("startup", 4))
+		var active := int(attack_data.get("active", 3))
+		var cancel_at := startup + active + int(attack_data.get("hit_recovery", 4))
+		if attack_tick >= cancel_at:
+			attack_total = attack_tick
 	if is_on_floor():
 		velocity.x = move_toward(velocity.x, 0.0, decel * 0.7 * delta)
 
@@ -360,7 +372,7 @@ func receive_hit(attacker: Fighter, data: Dictionary) -> Dictionary:
 			result["broke_guard"] = true
 			_enter_guard_break()
 		else:
-			hitstop = int(data.get("hitstop", 5))
+			hitstop = int(round(float(data.get("hitstop", 3)) * hitstop_scale))
 			_flash = 3
 		took_hit.emit(chip, true)
 		return result
@@ -370,7 +382,7 @@ func receive_hit(attacker: Fighter, data: Dictionary) -> Dictionary:
 	var kb: Array = data.get("knockback", [150, -60])
 	velocity.x = dir * float(kb[0])
 	velocity.y = float(kb[1])
-	hitstop = int(data.get("hitstop", 6))
+	hitstop = int(round(float(data.get("hitstop", 3)) * hitstop_scale))
 	_flash = 6
 	result["damage"] = dmg
 

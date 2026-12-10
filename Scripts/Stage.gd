@@ -87,7 +87,8 @@ func _resolve_hits() -> void:
 			continue
 		attacker.hit_consumed = true
 		var res := defender.receive_hit(attacker, attacker.attack_data)
-		attacker.hitstop = int(attacker.attack_data.get("hitstop", 6))
+		attacker.hitstop = int(round(float(attacker.attack_data.get("hitstop", 3))
+			* attacker.hitstop_scale * attacker.attacker_hitstop_scale))
 		if _cam:
 			if res["knockdown"] or res["broke_guard"]:
 				_cam.shake(5.0, 0.22)

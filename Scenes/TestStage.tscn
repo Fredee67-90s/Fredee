@@ -68,7 +68,7 @@ repeat_times = 6
 [node name="Sprite" type="Sprite2D" parent="Parallax/Ground"]
 texture_filter = 1
 centered = false
-position = Vector2(0, 300)
+position = Vector2(0, 296)
 texture = ExtResource("t_4")
 
 [node name="Foreground" type="Parallax2D" parent="Parallax"]
@@ -79,7 +79,7 @@ repeat_times = 6
 [node name="Sprite" type="Sprite2D" parent="Parallax/Foreground"]
 texture_filter = 1
 centered = false
-position = Vector2(0, 286)
+position = Vector2(0, 282)
 texture = ExtResource("t_5")
 
 [node name="Floor" type="StaticBody2D" parent="."]

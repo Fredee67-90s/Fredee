@@ -76,8 +76,8 @@ var _hold_time := 0.0
 var _dash_dir := 1
 var _was_on_floor := true
 var _current_anim := ""
-var _flash := 0
 var _since_block := 999
+var _launched := false
 var _buffered_attack := 0          ## ticks left on a buffered attack press
 
 
@@ -139,10 +139,10 @@ func _physics_process(delta: float) -> void:
 	if hitstop > 0:
 		# Freeze during hit-stop: the input buffer and the counter window do not
 		# tick away while the game is held still.
+		# Freeze in place: skip movement and gravity for these ticks, but keep
+		# the velocity the hit imparted so a launcher still launches afterwards.
 		hitstop -= 1
 		_sprite.speed_scale = 0.0
-		velocity = Vector2.ZERO
-		_tick_flash()
 		return
 
 	_since_block += 1
@@ -153,7 +153,6 @@ func _physics_process(delta: float) -> void:
 
 	state_ticks += 1
 	_update_facing()
-	_tick_flash()
 	if state != S.GUARD and guard_meter < max_guard:
 		guard_meter = minf(max_guard, guard_meter + guard_regen * delta)
 
@@ -358,7 +357,8 @@ func receive_hit(attacker: Fighter, data: Dictionary) -> Dictionary:
 	var blocked := is_blocking_against(attacker)
 	var dmg := int(data.get("damage", 40))
 	var dir := 1.0 if global_position.x >= attacker.global_position.x else -1.0
-	var result := {"blocked": blocked, "damage": 0, "broke_guard": false, "knockdown": false}
+	var result := {"blocked": blocked, "damage": 0, "broke_guard": false,
+		"knockdown": false, "launched": false}
 
 	if blocked:
 		var chip := int(round(dmg * float(data.get("chip", 0.12))))
@@ -373,7 +373,6 @@ func receive_hit(attacker: Fighter, data: Dictionary) -> Dictionary:
 			_enter_guard_break()
 		else:
 			hitstop = int(round(float(data.get("hitstop", 3)) * hitstop_scale))
-			_flash = 3
 		took_hit.emit(chip, true)
 		return result
 
@@ -383,14 +382,19 @@ func receive_hit(attacker: Fighter, data: Dictionary) -> Dictionary:
 	velocity.x = dir * float(kb[0])
 	velocity.y = float(kb[1])
 	hitstop = int(round(float(data.get("hitstop", 3)) * hitstop_scale))
-	_flash = 6
 	result["damage"] = dmg
 
 	var reaction: String = String(data.get("reaction", "light"))
-	if reaction == "knockdown" or health <= 0:
+	if reaction == "launch":
+		# Sent into the air: tumble until the floor comes back, then go down.
+		result["launched"] = true
+		_launched = true
+		_enter_hurt("heavy", int(data.get("hitstun", 30)))
+	elif reaction == "knockdown" or health <= 0:
 		result["knockdown"] = true
 		_enter_knockdown()
 	else:
+		_launched = false
 		_enter_hurt(reaction, int(data.get("hitstun", 16)))
 	took_hit.emit(dmg, false)
 	return result
@@ -440,6 +444,8 @@ func _enter_knockdown() -> void:
 
 
 func _tick_hurt(delta: float) -> void:
+	if _launched and not is_on_floor():
+		return          # stay in the tumble for the whole arc
 	_timer -= delta
 	if is_on_floor():
 		velocity.x = move_toward(velocity.x, 0.0, decel * 0.6 * delta)
@@ -450,10 +456,11 @@ func _tick_hurt(delta: float) -> void:
 
 
 func _tick_knockdown(delta: float) -> void:
-	_timer -= delta
 	if is_on_floor():
+		_timer -= delta
 		velocity.x = move_toward(velocity.x, 0.0, decel * delta)
 	if _timer <= 0.0 and is_on_floor():
+		_launched = false
 		combo_hits = 0
 		_restore_speed()
 		_set_state(S.IDLE, true)
@@ -509,6 +516,10 @@ func _land() -> void:
 	_air_jumps = 0
 	_air_dashes = 0
 	_hold_time = 0.0
+	if state == S.HURT and _launched:
+		_launched = false
+		_enter_knockdown()
+		return
 	if state in [S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.ATTACK]:
 		return
 	if lib.has_state("land"):
@@ -519,14 +530,6 @@ func _land() -> void:
 
 
 # ------------------------------------------------------------------- visuals
-func _tick_flash() -> void:
-	if _flash > 0:
-		_flash -= 1
-		_sprite.modulate = Color(2.2, 2.2, 2.2) if (_flash % 2) == 0 else Color.WHITE
-		if _flash == 0:
-			_sprite.modulate = Color.WHITE
-
-
 func _restore_speed() -> void:
 	_sprite.speed_scale = 1.0
 

@@ -185,10 +185,19 @@ func run_tests() -> void:
 	await _steps(4)
 	var up := p1.attack_id
 	_check("up + attack is the launcher", up == "strong_up", "attack=%s" % up)
-	await _steps(16)
-	_check("launcher knocks the opponent off the floor",
-		not p2.is_on_floor() or p2.state == Fighter.S.KNOCKDOWN,
-		"p2 state=%s on_floor=%s" % [p2.state_name(), str(p2.is_on_floor())])
+	var y_floor := p2.global_position.y
+	await _steps(14)
+	var peak := p2.global_position.y
+	_check("uppercut launches the opponent upward",
+		not p2.is_on_floor() and peak < y_floor - 55.0,
+		"rose %.0f px, on_floor=%s" % [y_floor - peak, str(p2.is_on_floor())])
+	var guard2 := 0
+	while not p2.is_on_floor() and guard2 < 300:
+		await get_tree().physics_frame
+		guard2 += 1
+	await _steps(2)
+	_check("launched opponent is knocked down on landing",
+		p2.state == Fighter.S.KNOCKDOWN, "state=%s" % p2.state_name())
 	await _shot("c6_launcher")
 	_release_all()
 	await _steps(90)

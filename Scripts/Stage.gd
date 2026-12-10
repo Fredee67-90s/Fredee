@@ -89,6 +89,8 @@ func _resolve_hits() -> void:
 		var res := defender.receive_hit(attacker, attacker.attack_data)
 		attacker.hitstop = int(round(float(attacker.attack_data.get("hitstop", 3))
 			* attacker.hitstop_scale * attacker.attacker_hitstop_scale))
+		var centre := hb.intersection(defender.hurtbox()).get_center()
+		_spawn_spark(centre, res)
 		if _cam:
 			if res["knockdown"] or res["broke_guard"]:
 				_cam.shake(5.0, 0.22)
@@ -98,6 +100,19 @@ func _resolve_hits() -> void:
 				_cam.shake(2.6, 0.14)
 		if _hud and not res["blocked"]:
 			_hud.note_combo(pair[2], defender.combo_hits)
+
+
+func _spawn_spark(at: Vector2, res: Dictionary) -> void:
+	var spark := HitSpark.new()
+	spark.global_position = at
+	spark.z_index = 20
+	add_child(spark)
+	var strength := 0.35
+	if res["knockdown"] or res["broke_guard"] or res["launched"]:
+		strength = 1.0
+	elif not res["blocked"]:
+		strength = 0.6
+	spark.setup(strength, res["blocked"])
 
 
 func _resolve_pushboxes(lo: float, hi: float) -> void:

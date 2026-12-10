@@ -13,6 +13,9 @@ extends Node2D
 @export var push_width := 34.0      ## fighters' pushbox width
 @export var push_height := 58.0
 @export var clash_width := 42.0     ## how close a head-on sprint has to get
+## A sprint clash is a one-off moment, not a move: it can happen a single
+## time per match.  reset_clash() re-arms it when a new match starts.
+@export var clash_once_per_match := true
 
 const FIGHTER := preload("res://Scenes/Fighter.tscn")
 const HIT_SPARK := preload("res://Scripts/HitSpark.gd")
@@ -24,6 +27,8 @@ var _cam: FightCamera
 var _debug: Label
 var _hud: Hud
 var _hitstop := 0
+var _clash_tremble := 0
+var _clash_spent := false
 
 signal clashed(at: Vector2)
 
@@ -69,6 +74,10 @@ func _physics_process(_delta: float) -> void:
 	_resolve_hits()
 	if not _resolve_clash():
 		_resolve_pushboxes(lo, hi)
+	if _clash_tremble > 0:
+		_clash_tremble -= 1
+		if _cam and _clash_tremble % 4 == 0:
+			_cam.shake(1.1, 0.09)
 	for f in [p1, p2]:
 		if f:
 			f.global_position.x = clampf(f.global_position.x, lo, hi)
@@ -126,6 +135,8 @@ func _resolve_clash() -> bool:
 	## impact throws them apart, and neither one simply walks through.
 	if p1 == null or p2 == null:
 		return false
+	if clash_once_per_match and _clash_spent:
+		return false
 	if absf(p1.global_position.y - p2.global_position.y) >= push_height:
 		return false
 	var gap := p2.global_position.x - p1.global_position.x
@@ -145,14 +156,31 @@ func _resolve_clash() -> bool:
 		(p1.global_position.y + p2.global_position.y) * 0.5 - 30.0)
 	p1.enter_clash(-toward)
 	p2.enter_clash(toward)
+	_clash_spent = true
+	var hold := float(p1.clash_freeze) / 60.0
 	var burst := CLASH_BURST.new()
 	burst.global_position = mid
 	burst.z_index = 21
 	add_child(burst)
+	burst.setup(hold)
+	_clash_tremble = p1.clash_freeze
 	if _cam:
 		_cam.shake(7.0, 0.34)
 	clashed.emit(mid)
 	return true
+
+
+func reset_clash() -> void:
+	## Called when a new match starts, so the one clash is available again.
+	_clash_spent = false
+	if p1:
+		p1.clash_lock = 0
+	if p2:
+		p2.clash_lock = 0
+
+
+func has_clashed() -> bool:
+	return _clash_spent
 
 
 func _resolve_pushboxes(lo: float, hi: float) -> void:

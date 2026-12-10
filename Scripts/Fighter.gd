@@ -70,7 +70,7 @@ var hitstop := 0
 ## The brace pose is the character's own guard animation.
 var clash_push := 300.0            ## how hard each fighter is thrown back
 var clash_hold := 24               ## ticks spent braced
-var clash_freeze := 5              ## ticks of hitstop on contact
+var clash_freeze := 110            ## ticks locked still before breaking apart
 var clash_lock := 0                ## cooldown so one run-in clashes once
 var state_ticks := 0
 var combo_hits := 0                ## hits taken in the current combo

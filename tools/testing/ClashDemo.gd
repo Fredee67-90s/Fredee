@@ -4,6 +4,7 @@ extends "res://tools/testing/CombatDemo.gd"
 
 func run_in(gap_a: float, gap_b: float, frames: int) -> void:
 	place(gap_a, gap_b)
+	stage.reset_clash()      # each demo pass stands for its own match
 	await wait(10)
 	Input.action_press("p1_right")
 	Input.action_press("p2_left")
@@ -23,6 +24,7 @@ func routine() -> void:
 
 	# 3. one side only sprints: no clash, he just gets shoved
 	place(560.0, 880.0)
+	stage.reset_clash()
 	await wait(10)
 	Input.action_press("p1_right")
 	await wait(120)

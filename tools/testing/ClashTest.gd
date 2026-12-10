@@ -35,8 +35,10 @@ func _shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [SHOT_DIR, name])
 
-func _reset(a: float, b: float) -> void:
+func _reset(a: float, b: float, rearm := true) -> void:
 	_release_all()
+	if rearm:
+		stage.reset_clash()
 	var p1 := stage.p1
 	var p2 := stage.p2
 	p1.global_position = Vector2(a, stage.ground_y)
@@ -92,23 +94,47 @@ func run_tests() -> void:
 	_check("impact throws them in opposite directions",
 		p1.velocity.x < -40.0 and p2.velocity.x > 40.0,
 		"vx %.0f / %.0f" % [p1.velocity.x, p2.velocity.x])
-	await _steps(18)
+
+	# --- they stay locked for the hold before anything moves ----------------
+	var locked_x := p1.global_position.x
+	await _steps(int(p1.clash_freeze * 0.7))
+	_check("they stay locked together during the freeze",
+		absf(p1.global_position.x - locked_x) < 1.0
+			and p1.state == Fighter.S.CLASH and p2.state == Fighter.S.CLASH,
+		"drifted %.2f px in %d ticks" % [absf(p1.global_position.x - locked_x),
+			int(p1.clash_freeze * 0.7)])
+	await _shot("x1b_clash_hold")
+	await _steps(int(p1.clash_freeze * 0.3) + 18)
 	var gap_after: float = absf(p2.global_position.x - p1.global_position.x)
 	_check("they end further apart than they met",
 		gap_after > gap_at_impact + 45.0,
 		"%.0f -> %.0f px" % [gap_at_impact, gap_after])
 	await _shot("x2_clash_pushback")
 
-	await _steps(40)
+	await _steps(60)
 	_check("both recover to idle after the clash",
 		p1.state == Fighter.S.IDLE and p2.state == Fighter.S.IDLE,
 		"p1=%s p2=%s" % [p1.state_name(), p2.state_name()])
+
+	# --- the clash is a one-off: it does not happen twice in a match --------
+	await _reset(470.0, 980.0, false)
+	var again := await _charge(220)
+	_check("a second sprint in the same match does not clash", again < 0,
+		"clashed again at tick %d" % again if again >= 0 else "no second clash")
+	_check("the stage records the clash as spent", stage.has_clashed(), "spent")
+
+	# --- but a new match re-arms it -----------------------------------------
+	await _reset(470.0, 980.0)
+	_check("a new match re-arms the clash", not stage.has_clashed(), "re-armed")
+	var third := await _charge(220)
+	_check("it clashes again in the next match", third >= 0, "tick %d" % third)
+	await _steps(int(stage.p1.clash_freeze) + 40)
 
 	# --- one-sided run is a shove, not a clash ------------------------------
 	await _reset(560.0, 880.0)
 	Input.action_press("p1_right")
 	var clashed := false
-	for i in 200:
+	for i in 240:
 		await get_tree().physics_frame
 		if p1.state == Fighter.S.CLASH or p2.state == Fighter.S.CLASH:
 			clashed = true

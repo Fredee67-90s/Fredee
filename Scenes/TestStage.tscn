@@ -1,8 +1,9 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Stage.gd" id="s_stage"]
 [ext_resource type="Script" path="res://Scripts/FightCamera.gd" id="s_cam"]
 [ext_resource type="Script" path="res://Scripts/Hud.gd" id="s_hud"]
+[ext_resource type="Script" path="res://Scripts/TouchControls.gd" id="s_touch"]
 [ext_resource type="Texture2D" path="res://Stages/KonohaForest/00_sky.png" id="t_0"]
 [ext_resource type="Texture2D" path="res://Stages/KonohaForest/01_mountains.png" id="t_1"]
 [ext_resource type="Texture2D" path="res://Stages/KonohaForest/02_forest_far.png" id="t_2"]
@@ -114,3 +115,6 @@ offset_right = 632.0
 offset_bottom = 100.0
 theme_override_font_sizes/font_size = 10
 text = ""
+
+[node name="TouchControls" type="CanvasLayer" parent="."]
+script = ExtResource("s_touch")

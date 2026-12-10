@@ -1,0 +1,102 @@
+{
+  "character": "Sasuke",
+  "animation": "knockdown",
+  "sheet_label": "KNOCKED DOWN",
+  "source_band": [
+    863,
+    932
+  ],
+  "content_band": [
+    863,
+    932
+  ],
+  "loop": false,
+  "fps": 11,
+  "canvas": [
+    83,
+    73
+  ],
+  "ground_y": 71,
+  "frames": [
+    {
+      "file": "knockdown_00.png",
+      "src": {
+        "x": 6,
+        "y": 884,
+        "w": 72,
+        "h": 48
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "knockdown_01.png",
+      "src": {
+        "x": 84,
+        "y": 891,
+        "w": 75,
+        "h": 40
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "knockdown_02.png",
+      "src": {
+        "x": 165,
+        "y": 910,
+        "w": 76,
+        "h": 22
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "knockdown_03.png",
+      "src": {
+        "x": 261,
+        "y": 884,
+        "w": 37,
+        "h": 46
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "knockdown_04.png",
+      "src": {
+        "x": 322,
+        "y": 883,
+        "w": 79,
+        "h": 38
+      },
+      "foot_offset": 11
+    },
+    {
+      "file": "knockdown_05.png",
+      "src": {
+        "x": 419,
+        "y": 866,
+        "w": 74,
+        "h": 63
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "knockdown_06.png",
+      "src": {
+        "x": 506,
+        "y": 863,
+        "w": 62,
+        "h": 67
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "knockdown_07.png",
+      "src": {
+        "x": 584,
+        "y": 865,
+        "w": 51,
+        "h": 65
+      },
+      "foot_offset": 2
+    }
+  ]
+}

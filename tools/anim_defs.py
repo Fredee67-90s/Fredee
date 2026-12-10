@@ -27,6 +27,43 @@ NARUTO = {
     # --- Defence ----------------------------------------------------------
     "guard": dict(folder="Combat", label="GUARD", band=(944, 1015), loop=False, fps=10,
                   frames=[(327, 379)]),
+
+    # --- Combat (Stage 4) -------------------------------------------------
+    # ATTACK COMBO, read left to right across its four sheet rows.
+    "light1": dict(folder="Combat", label="ATTACK COMBO (hit 1)", band=(1537, 1607), loop=False, fps=18,
+                   align="feet", frames=[(7, 55), (61, 139), (145, 221)]),
+    "light2": dict(folder="Combat", label="ATTACK COMBO (hit 2)", band=(1537, 1607), loop=False, fps=18,
+                   align="feet", frames=[(255, 308), (314, 395), (401, 480), (485, 532)]),
+    "light3": dict(folder="Combat", label="ATTACK COMBO (hit 3)", band=(1706, 1775), loop=False, fps=18,
+                   align="feet", frames=[(9, 55), (61, 108), (113, 172), (178, 234), (240, 287)]),
+    "light4": dict(folder="Combat", label="ATTACK COMBO (hit 4)", band=(1786, 1851), loop=False, fps=18,
+                   align="feet", frames=[(10, 46), (57, 91), (98, 139), (154, 208), (214, 281)]),
+    "strong": dict(folder="Combat", label="STRONG ATTACK", band=(2052, 2144), loop=False, fps=15,
+                   align="feet", frames=[(5, 68), (83, 161), (168, 220), (228, 330), (347, 448), (468, 576), (582, 629)]),
+    "strong_forward": dict(folder="Combat", label="STRONG ATTACK (FORWARD)", band=(2176, 2244), loop=False, fps=15,
+                   align="feet", frames=[(5, 61), (70, 138), (145, 205), (221, 268)]),
+    "strong_up": dict(folder="Combat", label="STRONG ATTACK (UP)", band=(2262, 2346), loop=False, fps=15,
+                   align="feet", frames=[(6, 56), (62, 117), (130, 185), (202, 257), (276, 322)]),
+    "strong_down": dict(folder="Combat", label="STRONG ATTACK (DOWN)", band=(2381, 2458), loop=False, fps=15,
+                   align="feet", frames=[(9, 48), (55, 114), (127, 179), (196, 253)]),
+    # --- Air combat --------------------------------------------------------
+    "air_attack": dict(folder="AirCombat", label="ATTACK COMBO (AIR), first row", band=(1876, 1944), loop=False, fps=16,
+                   frames=[(11, 53), (59, 115), (121, 174), (221, 268), (273, 344), (350, 398), (404, 448)]),
+    "strong_air": dict(folder="AirCombat", label="STRONG ATTACK (AIR)", band=(2505, 2562), loop=False, fps=15,
+                   frames=[(7, 45), (55, 97), (115, 149), (205, 272), (280, 347), (357, 424)]),
+    # --- Hit reactions -----------------------------------------------------
+    "hurt": dict(folder="Combat", label="TAKING DAMAGE", band=(1048, 1117), loop=False, fps=14,
+                 align="feet", frames=[(7, 60), (66, 114)]),
+    "hurt_special": dict(folder="Combat", label="TAKING SPECIAL DAMAGE", band=(1048, 1117), loop=False, fps=14,
+                 align="feet", frames=[(188, 223), (229, 279), (285, 350)]),
+    "hurt_heavy": dict(folder="Combat", label="TAKING HEAVY DAMAGE 1", band=(1145, 1213), loop=False, fps=13,
+                 frames=[(7, 72), (78, 136)]),
+    "hurt_heavy2": dict(folder="Combat", label="TAKING HEAVY DAMAGE 2", band=(1145, 1213), loop=False, fps=13,
+                 frames=[(197, 246), (252, 287)]),
+    "hurt_heavy3": dict(folder="Combat", label="TAKING HEAVY DAMAGE 3", band=(1145, 1213), loop=False, fps=13,
+                 frames=[(387, 437)]),
+    "knockdown": dict(folder="Combat", label="KNOCKED DOWN", band=(1243, 1302), loop=False, fps=11,
+                 frames=[(7, 65), (71, 139), (145, 220), (232, 270), (274, 336), (346, 391)]),
 }
 
 SASUKE = {
@@ -40,6 +77,41 @@ SASUKE = {
                  frames=[(6, 54), (60, 105), (111, 162)]),
     "guard": dict(folder="Combat", label="GUARD", band=(555, 631), loop=False, fps=10,
                   frames=[(458, 508), (525, 572)]),
+
+    # --- Combat (Stage 4) -------------------------------------------------
+    # The blue sheet's ATTACK COMBO is three sword sequences, not four.
+    "light1": dict(folder="SwordCombat", label="ATTACK COMBO (hit 1)", band=(973, 1048), loop=False, fps=18,
+                   align="feet", frames=[(22, 68), (83, 171), (178, 267), (276, 325), (350, 396)]),
+    "light2": dict(folder="SwordCombat", label="ATTACK COMBO (hit 2)", band=(1077, 1150), loop=False, fps=18,
+                   align="feet", frames=[(19, 62), (80, 134), (161, 214), (235, 322), (335, 409), (423, 469)]),
+    "light3": dict(folder="SwordCombat", label="ATTACK COMBO (hit 3)", band=(1173, 1247), loop=False, fps=18,
+                   align="feet", frames=[(28, 75), (93, 148), (164, 227), (238, 325), (329, 435), (445, 516), (533, 596), (603, 649)]),
+    "strong": dict(folder="Combat", label="STRONG ATTACK", band=(1508, 1574), loop=False, fps=14,
+                   align="feet", frames=[(7, 55), (70, 131)]),
+    "strong_forward": dict(folder="SwordCombat", label="STRONG ATTACK (FORWARD)", band=(1625, 1698), loop=False, fps=15,
+                   align="feet", frames=[(15, 84), (100, 198), (206, 327), (337, 449), (459, 523), (549, 595)]),
+    "strong_up": dict(folder="Combat", label="STRONG ATTACK (UP)", band=(1733, 1809), loop=False, fps=15,
+                   align="feet", frames=[(17, 94), (112, 161), (167, 216), (222, 273), (279, 322), (328, 371)]),
+    "strong_down": dict(folder="SwordCombat", label="STRONG ATTACK (DOWN)", band=(1845, 1933), loop=False, fps=15,
+                   align="feet", frames=[(7, 62), (84, 142), (157, 223), (239, 341), (358, 447)]),
+    "strong_back": dict(folder="SwordCombat", label="STRONG ATTACK (BACK)", band=(1960, 2034), loop=False, fps=15,
+                   align="feet", frames=[(16, 63), (74, 145), (153, 234), (247, 328), (333, 387), (393, 445), (451, 497), (503, 545)]),
+    # --- Air combat --------------------------------------------------------
+    "air_attack": dict(folder="AirCombat", label="ATTACK COMBO (AIR), first row", band=(1290, 1362), loop=False, fps=16,
+                   frames=[(17, 68), (77, 160), (165, 246), (285, 347), (365, 465), (471, 569)]),
+    # --- Hit reactions -----------------------------------------------------
+    "hurt": dict(folder="Combat", label="TAKING DAMAGE", band=(656, 732), loop=False, fps=14,
+                 align="feet", frames=[(6, 55), (60, 105), (111, 162)]),
+    "hurt_special": dict(folder="Combat", label="TAKING SPECIAL DAMAGE", band=(656, 732), loop=False, fps=14,
+                 align="feet", frames=[(241, 269), (275, 313), (322, 356)]),
+    "hurt_heavy": dict(folder="Combat", label="TAKING HEAVY DAMAGE 1", band=(768, 843), loop=False, fps=13,
+                 frames=[(16, 56), (62, 131), (135, 202)]),
+    "hurt_heavy2": dict(folder="Combat", label="TAKING HEAVY DAMAGE 2", band=(768, 843), loop=False, fps=13,
+                 frames=[(269, 319), (325, 373)]),
+    "hurt_heavy3": dict(folder="Combat", label="TAKING HEAVY DAMAGE 3", band=(768, 843), loop=False, fps=13,
+                 frames=[(435, 495)]),
+    "knockdown": dict(folder="Combat", label="KNOCKED DOWN", band=(863, 932), loop=False, fps=11,
+                 frames=[(6, 78), (84, 159), (165, 241), (261, 298), (322, 401), (419, 493), (506, 568), (584, 635)]),
 }
 
 # Sasuke has no WALK animation on his sheet.  Not invented - raised with the designer.

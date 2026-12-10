@@ -1,0 +1,42 @@
+{
+  "character": "Naruto",
+  "animation": "hurt",
+  "sheet_label": "TAKING DAMAGE",
+  "source_band": [
+    1048,
+    1117
+  ],
+  "content_band": [
+    1048,
+    1117
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    57,
+    73
+  ],
+  "ground_y": 71,
+  "frames": [
+    {
+      "file": "hurt_00.png",
+      "src": {
+        "x": 7,
+        "y": 1048,
+        "w": 53,
+        "h": 69
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "hurt_01.png",
+      "src": {
+        "x": 66,
+        "y": 1054,
+        "w": 48,
+        "h": 63
+      },
+      "foot_offset": 0
+    }
+  ]
+}

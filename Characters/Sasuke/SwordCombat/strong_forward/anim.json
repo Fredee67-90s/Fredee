@@ -1,0 +1,82 @@
+{
+  "character": "Sasuke",
+  "animation": "strong_forward",
+  "sheet_label": "STRONG ATTACK (FORWARD)",
+  "source_band": [
+    1625,
+    1698
+  ],
+  "content_band": [
+    1625,
+    1698
+  ],
+  "loop": false,
+  "fps": 15,
+  "canvas": [
+    125,
+    77
+  ],
+  "ground_y": 75,
+  "frames": [
+    {
+      "file": "strong_forward_00.png",
+      "src": {
+        "x": 15,
+        "y": 1641,
+        "w": 69,
+        "h": 54
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "strong_forward_01.png",
+      "src": {
+        "x": 100,
+        "y": 1642,
+        "w": 98,
+        "h": 54
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "strong_forward_02.png",
+      "src": {
+        "x": 206,
+        "y": 1643,
+        "w": 121,
+        "h": 53
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "strong_forward_03.png",
+      "src": {
+        "x": 337,
+        "y": 1643,
+        "w": 112,
+        "h": 53
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "strong_forward_04.png",
+      "src": {
+        "x": 459,
+        "y": 1626,
+        "w": 64,
+        "h": 72
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_forward_05.png",
+      "src": {
+        "x": 549,
+        "y": 1625,
+        "w": 46,
+        "h": 73
+      },
+      "foot_offset": 0
+    }
+  ]
+}

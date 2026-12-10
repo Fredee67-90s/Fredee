@@ -19,6 +19,8 @@ var p1: Fighter
 var p2: Fighter
 var _cam: FightCamera
 var _debug: Label
+var _hud: Hud
+var _hitstop := 0
 
 
 func _ready() -> void:
@@ -36,6 +38,8 @@ func _ready() -> void:
 
 	_debug = $UI/Debug
 	_debug.visible = show_debug
+	_hud = $UI/Hud
+	_hud.bind(p1, p2)
 
 
 func _spawn(character: String, prefix: String, pos: Vector2, face: int) -> Fighter:
@@ -57,14 +61,42 @@ func _physics_process(_delta: float) -> void:
 	if hi < lo:
 		lo = stage_left
 		hi = stage_right
+	_resolve_hits()
 	_resolve_pushboxes(lo, hi)
 	for f in [p1, p2]:
 		if f:
 			f.global_position.x = clampf(f.global_position.x, lo, hi)
 	if _debug and _debug.visible:
-		_debug.text = "%s  %s  x=%d vx=%d  |  %s  %s  x=%d vx=%d" % [
-			p1.character_name, p1.state_name(), int(p1.global_position.x), int(p1.velocity.x),
-			p2.character_name, p2.state_name(), int(p2.global_position.x), int(p2.velocity.x)]
+		_debug.text = "%s  %s hp=%d gd=%d  |  %s  %s hp=%d gd=%d" % [
+			p1.character_name, p1.state_name(), p1.health, int(p1.guard_meter),
+			p2.character_name, p2.state_name(), p2.health, int(p2.guard_meter)]
+
+
+func _resolve_hits() -> void:
+	## One pass per physics tick: an active hitbox against the other fighter's
+	## hurtbox.  Each attack can only connect once.
+	for pair in [[p1, p2, "left"], [p2, p1, "right"]]:
+		var attacker: Fighter = pair[0]
+		var defender: Fighter = pair[1]
+		if attacker == null or defender == null:
+			continue
+		var hb := attacker.active_hitbox()
+		if hb.size == Vector2.ZERO:
+			continue
+		if not hb.intersects(defender.hurtbox()):
+			continue
+		attacker.hit_consumed = true
+		var res := defender.receive_hit(attacker, attacker.attack_data)
+		attacker.hitstop = int(attacker.attack_data.get("hitstop", 6))
+		if _cam:
+			if res["knockdown"] or res["broke_guard"]:
+				_cam.shake(5.0, 0.22)
+			elif res["blocked"]:
+				_cam.shake(1.2, 0.10)
+			else:
+				_cam.shake(2.6, 0.14)
+		if _hud and not res["blocked"]:
+			_hud.note_combo(pair[2], defender.combo_hits)
 
 
 func _resolve_pushboxes(lo: float, hi: float) -> void:

@@ -1,0 +1,72 @@
+{
+  "character": "Naruto",
+  "animation": "light3",
+  "sheet_label": "ATTACK COMBO (hit 3)",
+  "source_band": [
+    1706,
+    1775
+  ],
+  "content_band": [
+    1706,
+    1775
+  ],
+  "loop": false,
+  "fps": 18,
+  "canvas": [
+    63,
+    73
+  ],
+  "ground_y": 71,
+  "frames": [
+    {
+      "file": "light3_00.png",
+      "src": {
+        "x": 9,
+        "y": 1706,
+        "w": 46,
+        "h": 69
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light3_01.png",
+      "src": {
+        "x": 61,
+        "y": 1712,
+        "w": 47,
+        "h": 63
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light3_02.png",
+      "src": {
+        "x": 113,
+        "y": 1706,
+        "w": 59,
+        "h": 67
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "light3_03.png",
+      "src": {
+        "x": 178,
+        "y": 1706,
+        "w": 56,
+        "h": 69
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light3_04.png",
+      "src": {
+        "x": 240,
+        "y": 1706,
+        "w": 47,
+        "h": 67
+      },
+      "foot_offset": 2
+    }
+  ]
+}

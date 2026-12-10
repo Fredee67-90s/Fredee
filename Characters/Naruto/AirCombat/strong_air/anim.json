@@ -1,0 +1,82 @@
+{
+  "character": "Naruto",
+  "animation": "strong_air",
+  "sheet_label": "STRONG ATTACK (AIR)",
+  "source_band": [
+    2505,
+    2562
+  ],
+  "content_band": [
+    2505,
+    2562
+  ],
+  "loop": false,
+  "fps": 15,
+  "canvas": [
+    71,
+    61
+  ],
+  "ground_y": 59,
+  "frames": [
+    {
+      "file": "strong_air_00.png",
+      "src": {
+        "x": 7,
+        "y": 2505,
+        "w": 38,
+        "h": 57
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_air_01.png",
+      "src": {
+        "x": 55,
+        "y": 2505,
+        "w": 42,
+        "h": 57
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_air_02.png",
+      "src": {
+        "x": 115,
+        "y": 2505,
+        "w": 34,
+        "h": 57
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_air_03.png",
+      "src": {
+        "x": 205,
+        "y": 2513,
+        "w": 67,
+        "h": 44
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "strong_air_04.png",
+      "src": {
+        "x": 280,
+        "y": 2513,
+        "w": 67,
+        "h": 44
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "strong_air_05.png",
+      "src": {
+        "x": 357,
+        "y": 2513,
+        "w": 67,
+        "h": 44
+      },
+      "foot_offset": 5
+    }
+  ]
+}

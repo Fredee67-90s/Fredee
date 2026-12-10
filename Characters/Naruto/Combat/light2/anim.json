@@ -1,0 +1,62 @@
+{
+  "character": "Naruto",
+  "animation": "light2",
+  "sheet_label": "ATTACK COMBO (hit 2)",
+  "source_band": [
+    1537,
+    1607
+  ],
+  "content_band": [
+    1537,
+    1604
+  ],
+  "loop": false,
+  "fps": 18,
+  "canvas": [
+    85,
+    71
+  ],
+  "ground_y": 69,
+  "frames": [
+    {
+      "file": "light2_00.png",
+      "src": {
+        "x": 255,
+        "y": 1540,
+        "w": 53,
+        "h": 64
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light2_01.png",
+      "src": {
+        "x": 314,
+        "y": 1544,
+        "w": 81,
+        "h": 60
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light2_02.png",
+      "src": {
+        "x": 401,
+        "y": 1544,
+        "w": 79,
+        "h": 60
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light2_03.png",
+      "src": {
+        "x": 485,
+        "y": 1537,
+        "w": 47,
+        "h": 67
+      },
+      "foot_offset": 0
+    }
+  ]
+}

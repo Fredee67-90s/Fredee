@@ -1,0 +1,62 @@
+{
+  "character": "Naruto",
+  "animation": "strong_down",
+  "sheet_label": "STRONG ATTACK (DOWN)",
+  "source_band": [
+    2381,
+    2458
+  ],
+  "content_band": [
+    2381,
+    2458
+  ],
+  "loop": false,
+  "fps": 15,
+  "canvas": [
+    63,
+    81
+  ],
+  "ground_y": 79,
+  "frames": [
+    {
+      "file": "strong_down_00.png",
+      "src": {
+        "x": 9,
+        "y": 2381,
+        "w": 39,
+        "h": 76
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "strong_down_01.png",
+      "src": {
+        "x": 55,
+        "y": 2382,
+        "w": 59,
+        "h": 75
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "strong_down_02.png",
+      "src": {
+        "x": 127,
+        "y": 2383,
+        "w": 52,
+        "h": 74
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "strong_down_03.png",
+      "src": {
+        "x": 196,
+        "y": 2384,
+        "w": 57,
+        "h": 74
+      },
+      "foot_offset": 0
+    }
+  ]
+}

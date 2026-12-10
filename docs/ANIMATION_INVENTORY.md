@@ -144,3 +144,57 @@ Open points for the designer:
    separate sprint animation exists. Say the word if you would rather drop sprint
    or map it to something else.
 4. **Naruto's guard is a single frame**, Sasuke's is two. That is what the sheets have.
+
+---
+
+## 5. Stage 4 — combat system
+
+### Controls (no separate heavy-attack button, as specified)
+
+| Input | Result |
+|---|---|
+| Attack | light attack; press again to chain the next hit |
+| Forward + Attack | STRONG ATTACK (FORWARD) |
+| Up + Attack | STRONG ATTACK (UP) — launcher |
+| Down + Attack | STRONG ATTACK (DOWN) |
+| Back + Attack | STRONG ATTACK (BACK) — Sasuke only, it is the only sheet with it |
+| Attack in the air | ATTACK COMBO (AIR) |
+| Down + Attack in the air | STRONG ATTACK (AIR) — Naruto only |
+| Guard | block |
+| Attack while blocking (within 12 frames of a block) | defensive counter |
+
+### Animation mapping
+
+| Gameplay | Naruto | Sasuke |
+|---|---|---|
+| light combo | ATTACK COMBO, 4 hits across its 4 sheet rows (3+4+5+5 frames) | ATTACK COMBO, **3** sword hits (5+6+8 frames) — the blue sheet has three sequences, not four |
+| air attack | ATTACK COMBO (AIR), first row, 7 frames | ATTACK COMBO (AIR), first row, 6 frames |
+| strong | STRONG ATTACK, 7 frames with the red chakra FX | STRONG ATTACK, 2 frames |
+| strong fwd / up / down | 4 / 5 / 4 frames | 6 / 6 / 5 frames |
+| strong back | — (no such animation on the green sheet) | STRONG ATTACK (BACK), 8 frames |
+| strong air | STRONG ATTACK (AIR), 6 frames | — |
+| hit reaction | TAKING DAMAGE, 2 frames | TAKING DAMAGE, 3 frames |
+| heavy reaction | TAKING HEAVY DAMAGE 1, 2 frames | TAKING HEAVY DAMAGE 1, 3 frames |
+| guard break | TAKING HEAVY DAMAGE 3, 1 frame | TAKING HEAVY DAMAGE 3, 1 frame |
+| knockdown + get-up | KNOCKED DOWN, 6 frames | KNOCKED DOWN, 8 frames |
+
+TAKING SPECIAL DAMAGE and TAKING HEAVY DAMAGE 2 are extracted and loaded but
+not yet assigned to a gameplay state; they are reserved for the special moves
+in Stages 6 and 7.
+
+### Alignment note
+
+Attack frames are anchored on the character's contact with the floor rather
+than on the sprite's bounding box, so a lunging punch extends its arm instead
+of sliding the whole body sideways. Air animations keep bounding-box centring.
+
+### Still open for the designer
+
+1. **Sasuke's light combo is 3 hits, not 4.** His third sequence (8 frames) could
+   be split into two hits if you want a fourth, but it reads as one continuous
+   spin on the sheet, so I left it whole.
+2. **Naruto's ATTACK COMBO row 2 holds an extra 6-frame overhead swing with a
+   white arc FX** (sheet y1618-1706, frames 5-10) that does not obviously belong
+   to the four-hit chain. Not assigned to anything. What is it?
+3. **Sasuke's STRONG ATTACK is only 2 frames** on the sheet, so it is a very
+   short lunge compared with Naruto's 7-frame version.

@@ -1,0 +1,82 @@
+{
+  "character": "Sasuke",
+  "animation": "strong_up",
+  "sheet_label": "STRONG ATTACK (UP)",
+  "source_band": [
+    1733,
+    1809
+  ],
+  "content_band": [
+    1733,
+    1809
+  ],
+  "loop": false,
+  "fps": 15,
+  "canvas": [
+    81,
+    80
+  ],
+  "ground_y": 78,
+  "frames": [
+    {
+      "file": "strong_up_00.png",
+      "src": {
+        "x": 17,
+        "y": 1764,
+        "w": 77,
+        "h": 45
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_up_01.png",
+      "src": {
+        "x": 112,
+        "y": 1750,
+        "w": 49,
+        "h": 59
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_up_02.png",
+      "src": {
+        "x": 167,
+        "y": 1733,
+        "w": 49,
+        "h": 76
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_up_03.png",
+      "src": {
+        "x": 222,
+        "y": 1737,
+        "w": 51,
+        "h": 72
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_up_04.png",
+      "src": {
+        "x": 279,
+        "y": 1740,
+        "w": 43,
+        "h": 69
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_up_05.png",
+      "src": {
+        "x": 328,
+        "y": 1765,
+        "w": 43,
+        "h": 44
+      },
+      "foot_offset": 0
+    }
+  ]
+}

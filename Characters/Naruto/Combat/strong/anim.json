@@ -1,0 +1,92 @@
+{
+  "character": "Naruto",
+  "animation": "strong",
+  "sheet_label": "STRONG ATTACK",
+  "source_band": [
+    2052,
+    2144
+  ],
+  "content_band": [
+    2052,
+    2144
+  ],
+  "loop": false,
+  "fps": 15,
+  "canvas": [
+    112,
+    96
+  ],
+  "ground_y": 94,
+  "frames": [
+    {
+      "file": "strong_00.png",
+      "src": {
+        "x": 5,
+        "y": 2087,
+        "w": 63,
+        "h": 54
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "strong_01.png",
+      "src": {
+        "x": 83,
+        "y": 2077,
+        "w": 78,
+        "h": 62
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "strong_02.png",
+      "src": {
+        "x": 168,
+        "y": 2052,
+        "w": 52,
+        "h": 89
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "strong_03.png",
+      "src": {
+        "x": 228,
+        "y": 2073,
+        "w": 102,
+        "h": 69
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "strong_04.png",
+      "src": {
+        "x": 347,
+        "y": 2086,
+        "w": 101,
+        "h": 56
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "strong_05.png",
+      "src": {
+        "x": 468,
+        "y": 2083,
+        "w": 108,
+        "h": 61
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_06.png",
+      "src": {
+        "x": 582,
+        "y": 2077,
+        "w": 47,
+        "h": 67
+      },
+      "foot_offset": 0
+    }
+  ]
+}

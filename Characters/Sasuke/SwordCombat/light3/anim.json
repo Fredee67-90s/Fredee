@@ -1,0 +1,102 @@
+{
+  "character": "Sasuke",
+  "animation": "light3",
+  "sheet_label": "ATTACK COMBO (hit 3)",
+  "source_band": [
+    1173,
+    1247
+  ],
+  "content_band": [
+    1173,
+    1247
+  ],
+  "loop": false,
+  "fps": 18,
+  "canvas": [
+    110,
+    78
+  ],
+  "ground_y": 76,
+  "frames": [
+    {
+      "file": "light3_00.png",
+      "src": {
+        "x": 28,
+        "y": 1173,
+        "w": 47,
+        "h": 72
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "light3_01.png",
+      "src": {
+        "x": 93,
+        "y": 1175,
+        "w": 55,
+        "h": 70
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "light3_02.png",
+      "src": {
+        "x": 164,
+        "y": 1173,
+        "w": 63,
+        "h": 72
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "light3_03.png",
+      "src": {
+        "x": 238,
+        "y": 1175,
+        "w": 87,
+        "h": 70
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "light3_04.png",
+      "src": {
+        "x": 329,
+        "y": 1178,
+        "w": 106,
+        "h": 67
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "light3_05.png",
+      "src": {
+        "x": 445,
+        "y": 1189,
+        "w": 71,
+        "h": 57
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "light3_06.png",
+      "src": {
+        "x": 533,
+        "y": 1175,
+        "w": 63,
+        "h": 72
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light3_07.png",
+      "src": {
+        "x": 603,
+        "y": 1174,
+        "w": 46,
+        "h": 73
+      },
+      "foot_offset": 0
+    }
+  ]
+}

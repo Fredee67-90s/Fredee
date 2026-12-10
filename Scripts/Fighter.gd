@@ -1,12 +1,16 @@
 class_name Fighter
 extends CharacterBody2D
-## Data-driven fighter body.  All animation names and tuning come from the
-## character's own character.json, so two fighters never share a moveset by
-## accident and a third can be added without touching this script.
+## Data-driven fighter body and state machine.
+##
+## Everything a character can do comes from its own character.json, so two
+## fighters never share a moveset by accident and a third can be added without
+## touching this script.
 
 signal state_changed(new_state: String)
+signal took_hit(damage: int, blocked: bool)
+signal attack_started(attack_id: String)
 
-enum S { IDLE, WALK, RUN, JUMP, FALL, LAND, DASH, AIR_DASH, GUARD }
+enum S { IDLE, WALK, RUN, JUMP, FALL, LAND, DASH, AIR_DASH, GUARD, ATTACK, HURT, KNOCKDOWN, GUARD_BREAK }
 
 const STATE_ANIM := {
 	S.IDLE: "idle", S.WALK: "walk", S.RUN: "run",
@@ -26,7 +30,7 @@ var state: int = S.IDLE
 var facing: int = 1
 var opponent: Fighter = null
 
-# tuning (filled from character.json)
+# movement tuning (from character.json)
 var walk_speed := 90.0
 var run_speed := 190.0
 var accel := 1400.0
@@ -42,7 +46,25 @@ var dash_time := 0.18
 var air_dash_speed := 400.0
 var air_dash_time := 0.16
 var max_air_dashes := 1
-var run_hold := 0.18          ## seconds of held direction before walking becomes running
+var run_hold := 0.18
+
+# combat
+var max_health := 1000
+var health := 1000
+var max_guard := 100.0
+var guard_meter := 100.0
+var guard_regen := 14.0            ## guard points regained per second
+var counter_window := 12           ## ticks after a block in which a counter fires
+
+var attacks: Dictionary = {}
+var attack_id := ""
+var attack_data: Dictionary = {}
+var attack_tick := 0
+var attack_total := 0
+var hit_consumed := false
+var hitstop := 0
+var state_ticks := 0
+var combo_hits := 0                ## hits taken in the current combo
 
 var _sprite: AnimatedSprite2D
 var _air_jumps := 0
@@ -52,6 +74,9 @@ var _hold_time := 0.0
 var _dash_dir := 1
 var _was_on_floor := true
 var _current_anim := ""
+var _flash := 0
+var _since_block := 999
+var _buffered_attack := 0          ## ticks left on a buffered attack press
 
 
 func _ready() -> void:
@@ -61,6 +86,9 @@ func _ready() -> void:
 	if lib.sprite_frames:
 		_sprite.sprite_frames = lib.sprite_frames
 	_load_tuning()
+	attacks = lib.config.get("attacks", {})
+	health = max_health
+	guard_meter = max_guard
 	_set_state(S.IDLE, true)
 
 
@@ -81,6 +109,11 @@ func _load_tuning() -> void:
 	air_dash_time = lib.move_cfg("air_dash_time", air_dash_time)
 	max_air_dashes = int(lib.move_cfg("max_air_dashes", max_air_dashes))
 	run_hold = lib.move_cfg("run_hold", run_hold)
+	var c: Dictionary = lib.config.get("combat", {})
+	max_health = int(c.get("health", max_health))
+	max_guard = float(c.get("guard", max_guard))
+	guard_regen = float(c.get("guard_regen", guard_regen))
+	counter_window = int(c.get("counter_window", counter_window))
 
 
 # --------------------------------------------------------------------- input
@@ -96,7 +129,29 @@ func _held(action: String) -> bool:
 
 # ------------------------------------------------------------------- physics
 func _physics_process(delta: float) -> void:
+	if _pressed("attack"):
+		_buffered_attack = 8
+
+	if hitstop > 0:
+		# Freeze during hit-stop: the input buffer and the counter window do not
+		# tick away while the game is held still.
+		hitstop -= 1
+		_sprite.speed_scale = 0.0
+		velocity = Vector2.ZERO
+		_tick_flash()
+		return
+
+	_since_block += 1
+	if _buffered_attack > 0:
+		_buffered_attack -= 1
+	if _sprite.speed_scale == 0.0:
+		_restore_speed()
+
+	state_ticks += 1
 	_update_facing()
+	_tick_flash()
+	if state != S.GUARD and guard_meter < max_guard:
+		guard_meter = minf(max_guard, guard_meter + guard_regen * delta)
 
 	match state:
 		S.DASH, S.AIR_DASH:
@@ -105,6 +160,12 @@ func _physics_process(delta: float) -> void:
 			_tick_land(delta)
 		S.GUARD:
 			_tick_guard(delta)
+		S.ATTACK:
+			_tick_attack(delta)
+		S.HURT, S.GUARD_BREAK:
+			_tick_hurt(delta)
+		S.KNOCKDOWN:
+			_tick_knockdown(delta)
 		_:
 			_tick_free(delta)
 
@@ -124,7 +185,12 @@ func _tick_free(delta: float) -> void:
 	var dir := _axis()
 	var on_floor := is_on_floor()
 
-	if _pressed("guard") and on_floor:
+	if _buffered_attack > 0:
+		_buffered_attack = 0
+		if _try_attack(dir, on_floor):
+			return
+
+	if _held("guard") and on_floor:
 		_set_state(S.GUARD)
 		velocity.x = 0.0
 		return
@@ -145,7 +211,6 @@ func _tick_free(delta: float) -> void:
 			_set_state(S.JUMP, true)
 		return
 
-	# horizontal movement with acceleration / deceleration
 	if is_zero_approx(dir):
 		_hold_time = 0.0
 		velocity.x = move_toward(velocity.x, 0.0, decel * delta)
@@ -163,6 +228,237 @@ func _tick_free(delta: float) -> void:
 		_set_state(S.RUN)
 	else:
 		_set_state(S.WALK if lib.has_state("walk") else S.RUN)
+
+
+# -------------------------------------------------------------------- attacks
+func _try_attack(dir: float, on_floor: bool) -> bool:
+	var want := _pick_attack(dir, on_floor)
+	if want == "":
+		return false
+	return start_attack(want)
+
+
+func _pick_attack(dir: float, on_floor: bool) -> String:
+	## No separate heavy button: direction + attack selects the strong variants.
+	if not on_floor:
+		if _held("down") and attacks.has("strong_air"):
+			return "strong_air"
+		return "air_attack" if attacks.has("air_attack") else ""
+	if _held("up") and attacks.has("strong_up"):
+		return "strong_up"
+	if _held("down") and attacks.has("strong_down"):
+		return "strong_down"
+	if not is_zero_approx(dir):
+		var forward := int(signf(dir)) == facing
+		if forward and attacks.has("strong_forward"):
+			return "strong_forward"
+		if not forward and attacks.has("strong_back"):
+			return "strong_back"
+		if attacks.has("strong"):
+			return "strong"
+	return "light1" if attacks.has("light1") else ""
+
+
+func start_attack(id: String) -> bool:
+	if not attacks.has(id):
+		return false
+	var data: Dictionary = attacks[id]
+	var anim: String = data.get("anim", id)
+	if not lib.has_state(anim):
+		push_warning("%s: attack '%s' has no animation '%s'" % [character_name, id, anim])
+		return false
+	attack_id = id
+	attack_data = data
+	attack_tick = 0
+	attack_total = int(data.get("startup", 4)) + int(data.get("active", 3)) + int(data.get("recovery", 10))
+	hit_consumed = false
+	state = S.ATTACK
+	state_ticks = 0
+	_current_anim = anim
+	_sprite.play(anim)
+	_apply_offset(anim)
+	_fit_animation_to(anim, attack_total)
+	var adv := float(data.get("advance", 0.0))
+	velocity.x = facing * adv
+	if not is_on_floor():
+		velocity.y = minf(velocity.y, float(data.get("air_rise", velocity.y)))
+	attack_started.emit(id)
+	state_changed.emit(anim)
+	return true
+
+
+func _tick_attack(delta: float) -> void:
+	attack_tick += 1
+	if is_on_floor():
+		velocity.x = move_toward(velocity.x, 0.0, decel * 0.7 * delta)
+
+	var chain_from := int(attack_data.get("startup", 4))
+	if _buffered_attack > 0 and attack_tick >= chain_from:
+		var next: String = String(attack_data.get("chain", ""))
+		if next != "" and attacks.has(next):
+			_buffered_attack = 0
+			start_attack(next)
+			return
+
+	if attack_tick >= attack_total:
+		_end_attack()
+
+
+func _end_attack() -> void:
+	attack_id = ""
+	attack_data = {}
+	_restore_speed()
+	_set_state(S.IDLE if is_on_floor() else S.FALL, true)
+
+
+func active_hitbox() -> Rect2:
+	## Empty rect means nothing can connect this tick.
+	if state != S.ATTACK or hit_consumed:
+		return Rect2()
+	var startup := int(attack_data.get("startup", 4))
+	var active := int(attack_data.get("active", 3))
+	if attack_tick < startup or attack_tick >= startup + active:
+		return Rect2()
+	var hb: Array = attack_data.get("hitbox", [40, -40, 44, 30])
+	var cx := global_position.x + facing * float(hb[0])
+	var cy := global_position.y + float(hb[1])
+	return Rect2(cx - float(hb[2]) * 0.5, cy - float(hb[3]) * 0.5, float(hb[2]), float(hb[3]))
+
+
+func hurtbox() -> Rect2:
+	var w := 30.0
+	var h := 62.0
+	if state == S.KNOCKDOWN:
+		w = 60.0
+		h = 26.0
+	return Rect2(global_position.x - w * 0.5, global_position.y - h, w, h)
+
+
+func is_blocking_against(attacker: Fighter) -> bool:
+	if state != S.GUARD:
+		return false
+	var attacker_side := 1 if attacker.global_position.x >= global_position.x else -1
+	return attacker_side == facing
+
+
+# ---------------------------------------------------------------- taking hits
+func receive_hit(attacker: Fighter, data: Dictionary) -> Dictionary:
+	var blocked := is_blocking_against(attacker)
+	var dmg := int(data.get("damage", 40))
+	var dir := 1.0 if global_position.x >= attacker.global_position.x else -1.0
+	var result := {"blocked": blocked, "damage": 0, "broke_guard": false, "knockdown": false}
+
+	if blocked:
+		var chip := int(round(dmg * float(data.get("chip", 0.12))))
+		health = maxi(0, health - chip)
+		guard_meter -= float(data.get("guard_damage", 18.0))
+		velocity.x = dir * float(data.get("block_push", 120.0))
+		result["damage"] = chip
+		_since_block = 0
+		if guard_meter <= 0.0:
+			guard_meter = max_guard
+			result["broke_guard"] = true
+			_enter_guard_break()
+		else:
+			hitstop = int(data.get("hitstop", 5))
+			_flash = 3
+		took_hit.emit(chip, true)
+		return result
+
+	health = maxi(0, health - dmg)
+	combo_hits += 1
+	var kb: Array = data.get("knockback", [150, -60])
+	velocity.x = dir * float(kb[0])
+	velocity.y = float(kb[1])
+	hitstop = int(data.get("hitstop", 6))
+	_flash = 6
+	result["damage"] = dmg
+
+	var reaction: String = String(data.get("reaction", "light"))
+	if reaction == "knockdown" or health <= 0:
+		result["knockdown"] = true
+		_enter_knockdown()
+	else:
+		_enter_hurt(reaction, int(data.get("hitstun", 16)))
+	took_hit.emit(dmg, false)
+	return result
+
+
+func _enter_hurt(reaction: String, hitstun: int) -> void:
+	var anim := "hurt"
+	match reaction:
+		"heavy": anim = "hurt_heavy" if lib.has_state("hurt_heavy") else "hurt"
+		"special": anim = "hurt_special" if lib.has_state("hurt_special") else "hurt"
+		_: anim = "hurt"
+	attack_id = ""
+	state = S.HURT
+	state_ticks = 0
+	_timer = float(hitstun) / 60.0
+	_current_anim = anim
+	_sprite.play(anim)
+	_apply_offset(anim)
+	_fit_animation_to(anim, hitstun)
+	state_changed.emit(anim)
+
+
+func _enter_guard_break() -> void:
+	var anim := "hurt_heavy3" if lib.has_state("hurt_heavy3") else "hurt"
+	attack_id = ""
+	state = S.GUARD_BREAK
+	state_ticks = 0
+	_timer = 0.55
+	_current_anim = anim
+	_sprite.play(anim)
+	_apply_offset(anim)
+	_fit_animation_to(anim, 33)
+	state_changed.emit(anim)
+
+
+func _enter_knockdown() -> void:
+	var anim := "knockdown" if lib.has_state("knockdown") else "hurt"
+	attack_id = ""
+	state = S.KNOCKDOWN
+	state_ticks = 0
+	_timer = float(lib.move_cfg("knockdown_time", 1.1))
+	_current_anim = anim
+	_sprite.play(anim)
+	_apply_offset(anim)
+	_fit_animation_to(anim, int(_timer * 60.0))
+	state_changed.emit(anim)
+
+
+func _tick_hurt(delta: float) -> void:
+	_timer -= delta
+	if is_on_floor():
+		velocity.x = move_toward(velocity.x, 0.0, decel * 0.6 * delta)
+	if _timer <= 0.0:
+		combo_hits = 0
+		_restore_speed()
+		_set_state(S.IDLE if is_on_floor() else S.FALL, true)
+
+
+func _tick_knockdown(delta: float) -> void:
+	_timer -= delta
+	if is_on_floor():
+		velocity.x = move_toward(velocity.x, 0.0, decel * delta)
+	if _timer <= 0.0 and is_on_floor():
+		combo_hits = 0
+		_restore_speed()
+		_set_state(S.IDLE, true)
+
+
+# ------------------------------------------------------------------ defensive
+func _tick_guard(delta: float) -> void:
+	velocity.x = move_toward(velocity.x, 0.0, decel * delta)
+	guard_meter = maxf(0.0, guard_meter - 2.0 * delta)
+	if _buffered_attack > 0 and _since_block <= counter_window:
+		# Defensive counter: answer a block inside the counter window.
+		_buffered_attack = 0
+		var id := "counter" if attacks.has("counter") else "strong"
+		if start_attack(id):
+			return
+	if not _held("guard"):
+		_set_state(S.IDLE)
 
 
 func _start_dash(dir: float) -> void:
@@ -197,16 +493,12 @@ func _tick_land(delta: float) -> void:
 		_set_state(S.IDLE)
 
 
-func _tick_guard(delta: float) -> void:
-	velocity.x = move_toward(velocity.x, 0.0, decel * delta)
-	if not _held("guard"):
-		_set_state(S.IDLE)
-
-
 func _land() -> void:
 	_air_jumps = 0
 	_air_dashes = 0
 	_hold_time = 0.0
+	if state in [S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.ATTACK]:
+		return
 	if lib.has_state("land"):
 		_timer = lib.move_cfg("land_recovery", 0.10)
 		_set_state(S.LAND, true)
@@ -215,20 +507,46 @@ func _land() -> void:
 
 
 # ------------------------------------------------------------------- visuals
+func _tick_flash() -> void:
+	if _flash > 0:
+		_flash -= 1
+		_sprite.modulate = Color(2.2, 2.2, 2.2) if (_flash % 2) == 0 else Color.WHITE
+		if _flash == 0:
+			_sprite.modulate = Color.WHITE
+
+
+func _restore_speed() -> void:
+	_sprite.speed_scale = 1.0
+
+
+func _fit_animation_to(anim: String, ticks: int) -> void:
+	## Make the animation last exactly as long as its gameplay timing.
+	var count := lib.sprite_frames.get_frame_count(anim)
+	var fps := lib.sprite_frames.get_animation_speed(anim)
+	if count <= 0 or fps <= 0.0 or ticks <= 0:
+		return
+	var natural := float(count) / fps
+	var wanted := float(ticks) / 60.0
+	_sprite.speed_scale = clampf(natural / wanted, 0.1, 8.0)
+
+
 func _update_facing() -> void:
+	if state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK]:
+		_sprite.flip_h = facing < 0
+		return
 	var want := facing
 	var dir := _axis()
 
 	match facing_mode:
-		0:  # MOVEMENT - the sprite always turns the way the fighter travels
+		0:
 			if not is_zero_approx(dir):
 				want = int(signf(dir))
 			elif state in [S.DASH, S.AIR_DASH]:
 				want = _dash_dir
-		1:  # OPPONENT - classic fighting-game squaring up
+		1:
 			if opponent != null:
 				want = 1 if opponent.global_position.x >= global_position.x else -1
-		_:  # HYBRID - turn while moving, square up when standing
+		_:
 			if state in [S.DASH, S.AIR_DASH]:
 				want = _dash_dir
 			elif not is_zero_approx(dir):
@@ -244,13 +562,15 @@ func _set_state(new_state: int, restart := false) -> void:
 	if state == new_state and not restart:
 		return
 	state = new_state
-	var anim: String = STATE_ANIM[new_state]
+	state_ticks = 0
+	var anim: String = STATE_ANIM.get(new_state, "idle")
 	if not lib.has_state(anim):
 		anim = _fallback_for(new_state)
 	if anim == "":
 		return
 	if anim != _current_anim or restart:
 		_current_anim = anim
+		_restore_speed()
 		_sprite.play(anim)
 		_apply_offset(anim)
 	state_changed.emit(anim)
@@ -280,3 +600,7 @@ func _apply_offset(anim: String) -> void:
 
 func state_name() -> String:
 	return _current_anim
+
+
+func is_busy() -> bool:
+	return state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK]

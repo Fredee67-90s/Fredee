@@ -1,0 +1,82 @@
+{
+  "character": "Naruto",
+  "animation": "knockdown",
+  "sheet_label": "KNOCKED DOWN",
+  "source_band": [
+    1243,
+    1302
+  ],
+  "content_band": [
+    1243,
+    1302
+  ],
+  "loop": false,
+  "fps": 11,
+  "canvas": [
+    79,
+    63
+  ],
+  "ground_y": 61,
+  "frames": [
+    {
+      "file": "knockdown_00.png",
+      "src": {
+        "x": 7,
+        "y": 1254,
+        "w": 58,
+        "h": 41
+      },
+      "foot_offset": 7
+    },
+    {
+      "file": "knockdown_01.png",
+      "src": {
+        "x": 71,
+        "y": 1267,
+        "w": 68,
+        "h": 35
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "knockdown_02.png",
+      "src": {
+        "x": 145,
+        "y": 1273,
+        "w": 75,
+        "h": 28
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "knockdown_03.png",
+      "src": {
+        "x": 232,
+        "y": 1253,
+        "w": 38,
+        "h": 48
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "knockdown_04.png",
+      "src": {
+        "x": 274,
+        "y": 1247,
+        "w": 62,
+        "h": 51
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "knockdown_05.png",
+      "src": {
+        "x": 346,
+        "y": 1243,
+        "w": 45,
+        "h": 58
+      },
+      "foot_offset": 1
+    }
+  ]
+}

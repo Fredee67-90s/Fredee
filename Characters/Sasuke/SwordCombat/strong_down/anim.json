@@ -1,0 +1,72 @@
+{
+  "character": "Sasuke",
+  "animation": "strong_down",
+  "sheet_label": "STRONG ATTACK (DOWN)",
+  "source_band": [
+    1845,
+    1933
+  ],
+  "content_band": [
+    1845,
+    1933
+  ],
+  "loop": false,
+  "fps": 15,
+  "canvas": [
+    106,
+    92
+  ],
+  "ground_y": 90,
+  "frames": [
+    {
+      "file": "strong_down_00.png",
+      "src": {
+        "x": 7,
+        "y": 1862,
+        "w": 55,
+        "h": 70
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "strong_down_01.png",
+      "src": {
+        "x": 84,
+        "y": 1884,
+        "w": 58,
+        "h": 48
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "strong_down_02.png",
+      "src": {
+        "x": 157,
+        "y": 1882,
+        "w": 66,
+        "h": 51
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_down_03.png",
+      "src": {
+        "x": 239,
+        "y": 1849,
+        "w": 102,
+        "h": 84
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_down_04.png",
+      "src": {
+        "x": 358,
+        "y": 1845,
+        "w": 89,
+        "h": 88
+      },
+      "foot_offset": 0
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "character": "Sasuke",
+  "animation": "air_attack",
+  "sheet_label": "ATTACK COMBO (AIR), first row",
+  "source_band": [
+    1290,
+    1362
+  ],
+  "content_band": [
+    1290,
+    1362
+  ],
+  "loop": false,
+  "fps": 16,
+  "canvas": [
+    104,
+    76
+  ],
+  "ground_y": 74,
+  "frames": [
+    {
+      "file": "air_attack_00.png",
+      "src": {
+        "x": 17,
+        "y": 1290,
+        "w": 51,
+        "h": 68
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "air_attack_01.png",
+      "src": {
+        "x": 77,
+        "y": 1292,
+        "w": 83,
+        "h": 61
+      },
+      "foot_offset": 9
+    },
+    {
+      "file": "air_attack_02.png",
+      "src": {
+        "x": 165,
+        "y": 1292,
+        "w": 81,
+        "h": 61
+      },
+      "foot_offset": 9
+    },
+    {
+      "file": "air_attack_03.png",
+      "src": {
+        "x": 285,
+        "y": 1292,
+        "w": 62,
+        "h": 60
+      },
+      "foot_offset": 10
+    },
+    {
+      "file": "air_attack_04.png",
+      "src": {
+        "x": 365,
+        "y": 1291,
+        "w": 100,
+        "h": 71
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "air_attack_05.png",
+      "src": {
+        "x": 471,
+        "y": 1291,
+        "w": 98,
+        "h": 71
+      },
+      "foot_offset": 0
+    }
+  ]
+}

@@ -1,7 +1,14 @@
 {
   "display_name": "Naruto",
   "source_sheet": "AssetsSource/SpriteSheets/naruto_sheet_ORIGINAL.png",
-  "categories": ["Idle", "Movement", "Jump", "Dash", "Combat"],
+  "categories": [
+    "Idle",
+    "Movement",
+    "Jump",
+    "Dash",
+    "Combat",
+    "AirCombat"
+  ],
   "movement": {
     "walk_speed": 85,
     "run_speed": 195,
@@ -19,16 +26,346 @@
     "air_dash_time": 0.16,
     "max_air_dashes": 1,
     "run_hold": 0.16,
-    "land_recovery": 0.12
+    "land_recovery": 0.12,
+    "knockdown_time": 1.15
   },
   "states": {
-    "idle":      { "anim": "idle",  "fps": 8,  "loop": true },
-    "walk":      { "anim": "walk",  "fps": 10, "loop": true },
-    "run":       { "anim": "run",   "fps": 14, "loop": true },
-    "jump_rise": { "anim": "jump",  "fps": 10, "loop": false, "frames": [1] },
-    "jump_fall": { "anim": "jump",  "fps": 10, "loop": false, "frames": [2] },
-    "land":      { "anim": "jump",  "fps": 16, "loop": false, "frames": [4, 3] },
-    "dash":      { "anim": "dash",  "fps": 16, "loop": false },
-    "guard":     { "anim": "guard", "fps": 10, "loop": false }
+    "idle": {
+      "anim": "idle",
+      "fps": 8,
+      "loop": true
+    },
+    "walk": {
+      "anim": "walk",
+      "fps": 10,
+      "loop": true
+    },
+    "run": {
+      "anim": "run",
+      "fps": 14,
+      "loop": true
+    },
+    "jump_rise": {
+      "anim": "jump",
+      "fps": 10,
+      "loop": false,
+      "frames": [
+        1
+      ]
+    },
+    "jump_fall": {
+      "anim": "jump",
+      "fps": 10,
+      "loop": false,
+      "frames": [
+        2
+      ]
+    },
+    "land": {
+      "anim": "jump",
+      "fps": 16,
+      "loop": false,
+      "frames": [
+        4,
+        3
+      ]
+    },
+    "dash": {
+      "anim": "dash",
+      "fps": 16,
+      "loop": false
+    },
+    "guard": {
+      "anim": "guard",
+      "fps": 10,
+      "loop": false
+    },
+    "light1": {
+      "anim": "light1",
+      "loop": false
+    },
+    "light2": {
+      "anim": "light2",
+      "loop": false
+    },
+    "light3": {
+      "anim": "light3",
+      "loop": false
+    },
+    "light4": {
+      "anim": "light4",
+      "loop": false
+    },
+    "strong": {
+      "anim": "strong",
+      "loop": false
+    },
+    "strong_forward": {
+      "anim": "strong_forward",
+      "loop": false
+    },
+    "strong_up": {
+      "anim": "strong_up",
+      "loop": false
+    },
+    "strong_down": {
+      "anim": "strong_down",
+      "loop": false
+    },
+    "air_attack": {
+      "anim": "air_attack",
+      "loop": false
+    },
+    "strong_air": {
+      "anim": "strong_air",
+      "loop": false
+    },
+    "hurt": {
+      "anim": "hurt",
+      "loop": false
+    },
+    "hurt_special": {
+      "anim": "hurt_special",
+      "loop": false
+    },
+    "hurt_heavy": {
+      "anim": "hurt_heavy",
+      "loop": false
+    },
+    "hurt_heavy2": {
+      "anim": "hurt_heavy2",
+      "loop": false
+    },
+    "hurt_heavy3": {
+      "anim": "hurt_heavy3",
+      "loop": false
+    },
+    "knockdown": {
+      "anim": "knockdown",
+      "loop": false
+    }
+  },
+  "combat": {
+    "health": 1000,
+    "guard": 100,
+    "guard_regen": 14,
+    "counter_window": 12,
+    "knockdown_time": 1.15
+  },
+  "attacks": {
+    "light1": {
+      "anim": "light1",
+      "startup": 5,
+      "active": 3,
+      "recovery": 8,
+      "damage": 35,
+      "hitstun": 14,
+      "knockback": [
+        120,
+        0
+      ],
+      "hitbox": [
+        34,
+        -44,
+        44,
+        26
+      ],
+      "chain": "light2",
+      "advance": 45,
+      "guard_damage": 12,
+      "hitstop": 5
+    },
+    "light2": {
+      "anim": "light2",
+      "startup": 5,
+      "active": 3,
+      "recovery": 10,
+      "damage": 40,
+      "hitstun": 15,
+      "knockback": [
+        150,
+        0
+      ],
+      "hitbox": [
+        40,
+        -42,
+        48,
+        26
+      ],
+      "chain": "light3",
+      "advance": 65,
+      "guard_damage": 13,
+      "hitstop": 5
+    },
+    "light3": {
+      "anim": "light3",
+      "startup": 6,
+      "active": 4,
+      "recovery": 12,
+      "damage": 45,
+      "hitstun": 17,
+      "knockback": [
+        170,
+        -60
+      ],
+      "hitbox": [
+        38,
+        -52,
+        48,
+        36
+      ],
+      "chain": "light4",
+      "advance": 45,
+      "guard_damage": 15,
+      "hitstop": 6
+    },
+    "light4": {
+      "anim": "light4",
+      "startup": 7,
+      "active": 4,
+      "recovery": 18,
+      "damage": 60,
+      "reaction": "knockdown",
+      "knockback": [
+        240,
+        -160
+      ],
+      "hitbox": [
+        42,
+        -30,
+        54,
+        32
+      ],
+      "advance": 55,
+      "guard_damage": 20,
+      "hitstop": 9
+    },
+    "strong": {
+      "anim": "strong",
+      "startup": 12,
+      "active": 5,
+      "recovery": 22,
+      "damage": 95,
+      "reaction": "heavy",
+      "hitstun": 26,
+      "knockback": [
+        270,
+        -130
+      ],
+      "hitbox": [
+        48,
+        -44,
+        64,
+        40
+      ],
+      "advance": 80,
+      "guard_damage": 32,
+      "hitstop": 10
+    },
+    "strong_forward": {
+      "anim": "strong_forward",
+      "startup": 10,
+      "active": 4,
+      "recovery": 16,
+      "damage": 70,
+      "reaction": "heavy",
+      "hitstun": 22,
+      "knockback": [
+        240,
+        -70
+      ],
+      "hitbox": [
+        46,
+        -44,
+        58,
+        32
+      ],
+      "advance": 230,
+      "guard_damage": 24,
+      "hitstop": 8
+    },
+    "strong_up": {
+      "anim": "strong_up",
+      "startup": 8,
+      "active": 5,
+      "recovery": 20,
+      "damage": 65,
+      "reaction": "knockdown",
+      "knockback": [
+        90,
+        -340
+      ],
+      "hitbox": [
+        26,
+        -60,
+        46,
+        58
+      ],
+      "advance": 10,
+      "guard_damage": 22,
+      "hitstop": 8
+    },
+    "strong_down": {
+      "anim": "strong_down",
+      "startup": 10,
+      "active": 4,
+      "recovery": 20,
+      "damage": 70,
+      "reaction": "heavy",
+      "hitstun": 22,
+      "knockback": [
+        150,
+        -40
+      ],
+      "hitbox": [
+        34,
+        -24,
+        50,
+        32
+      ],
+      "advance": 30,
+      "guard_damage": 22,
+      "hitstop": 8
+    },
+    "air_attack": {
+      "anim": "air_attack",
+      "startup": 5,
+      "active": 5,
+      "recovery": 12,
+      "damage": 45,
+      "hitstun": 16,
+      "knockback": [
+        150,
+        -50
+      ],
+      "hitbox": [
+        34,
+        -40,
+        48,
+        36
+      ],
+      "guard_damage": 15,
+      "hitstop": 6
+    },
+    "strong_air": {
+      "anim": "strong_air",
+      "startup": 7,
+      "active": 8,
+      "recovery": 14,
+      "damage": 75,
+      "reaction": "knockdown",
+      "knockback": [
+        180,
+        140
+      ],
+      "hitbox": [
+        30,
+        -26,
+        50,
+        42
+      ],
+      "guard_damage": 24,
+      "hitstop": 9
+    }
   }
 }

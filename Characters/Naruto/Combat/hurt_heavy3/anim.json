@@ -1,0 +1,32 @@
+{
+  "character": "Naruto",
+  "animation": "hurt_heavy3",
+  "sheet_label": "TAKING HEAVY DAMAGE 3",
+  "source_band": [
+    1145,
+    1213
+  ],
+  "content_band": [
+    1164,
+    1213
+  ],
+  "loop": false,
+  "fps": 13,
+  "canvas": [
+    54,
+    53
+  ],
+  "ground_y": 51,
+  "frames": [
+    {
+      "file": "hurt_heavy3_00.png",
+      "src": {
+        "x": 387,
+        "y": 1164,
+        "w": 50,
+        "h": 49
+      },
+      "foot_offset": 0
+    }
+  ]
+}

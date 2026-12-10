@@ -1,0 +1,42 @@
+{
+  "character": "Sasuke",
+  "animation": "strong",
+  "sheet_label": "STRONG ATTACK",
+  "source_band": [
+    1508,
+    1574
+  ],
+  "content_band": [
+    1508,
+    1574
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    65,
+    70
+  ],
+  "ground_y": 68,
+  "frames": [
+    {
+      "file": "strong_00.png",
+      "src": {
+        "x": 7,
+        "y": 1508,
+        "w": 48,
+        "h": 66
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_01.png",
+      "src": {
+        "x": 70,
+        "y": 1515,
+        "w": 61,
+        "h": 57
+      },
+      "foot_offset": 2
+    }
+  ]
+}

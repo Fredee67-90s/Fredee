@@ -1,7 +1,15 @@
 {
   "display_name": "Sasuke",
   "source_sheet": "AssetsSource/SpriteSheets/sasuke_sheet_ORIGINAL.png",
-  "categories": ["Idle", "Movement", "Jump", "Dash", "Combat"],
+  "categories": [
+    "Idle",
+    "Movement",
+    "Jump",
+    "Dash",
+    "Combat",
+    "AirCombat",
+    "SwordCombat"
+  ],
   "note": "The blue sheet carries no WALK animation. No walk is invented here: slow movement falls back to RUN until the designer decides.",
   "movement": {
     "walk_speed": 80,
@@ -20,15 +28,318 @@
     "air_dash_time": 0.15,
     "max_air_dashes": 1,
     "run_hold": 0.16,
-    "land_recovery": 0.10
+    "land_recovery": 0.1,
+    "knockdown_time": 1.15
   },
   "states": {
-    "idle":      { "anim": "idle",  "fps": 7,  "loop": true },
-    "run":       { "anim": "run",   "fps": 14, "loop": true },
-    "jump_rise": { "anim": "jump",  "fps": 10, "loop": false, "frames": [1, 2] },
-    "jump_fall": { "anim": "jump",  "fps": 10, "loop": false, "frames": [3, 4] },
-    "land":      { "anim": "jump",  "fps": 16, "loop": false, "frames": [0] },
-    "dash":      { "anim": "dash",  "fps": 16, "loop": false },
-    "guard":     { "anim": "guard", "fps": 10, "loop": false }
+    "idle": {
+      "anim": "idle",
+      "fps": 7,
+      "loop": true
+    },
+    "run": {
+      "anim": "run",
+      "fps": 14,
+      "loop": true
+    },
+    "jump_rise": {
+      "anim": "jump",
+      "fps": 10,
+      "loop": false,
+      "frames": [
+        1,
+        2
+      ]
+    },
+    "jump_fall": {
+      "anim": "jump",
+      "fps": 10,
+      "loop": false,
+      "frames": [
+        3,
+        4
+      ]
+    },
+    "land": {
+      "anim": "jump",
+      "fps": 16,
+      "loop": false,
+      "frames": [
+        0
+      ]
+    },
+    "dash": {
+      "anim": "dash",
+      "fps": 16,
+      "loop": false
+    },
+    "guard": {
+      "anim": "guard",
+      "fps": 10,
+      "loop": false
+    },
+    "light1": {
+      "anim": "light1",
+      "loop": false
+    },
+    "light2": {
+      "anim": "light2",
+      "loop": false
+    },
+    "light3": {
+      "anim": "light3",
+      "loop": false
+    },
+    "strong": {
+      "anim": "strong",
+      "loop": false
+    },
+    "strong_forward": {
+      "anim": "strong_forward",
+      "loop": false
+    },
+    "strong_up": {
+      "anim": "strong_up",
+      "loop": false
+    },
+    "strong_down": {
+      "anim": "strong_down",
+      "loop": false
+    },
+    "strong_back": {
+      "anim": "strong_back",
+      "loop": false
+    },
+    "air_attack": {
+      "anim": "air_attack",
+      "loop": false
+    },
+    "hurt": {
+      "anim": "hurt",
+      "loop": false
+    },
+    "hurt_special": {
+      "anim": "hurt_special",
+      "loop": false
+    },
+    "hurt_heavy": {
+      "anim": "hurt_heavy",
+      "loop": false
+    },
+    "hurt_heavy2": {
+      "anim": "hurt_heavy2",
+      "loop": false
+    },
+    "hurt_heavy3": {
+      "anim": "hurt_heavy3",
+      "loop": false
+    },
+    "knockdown": {
+      "anim": "knockdown",
+      "loop": false
+    }
+  },
+  "combat": {
+    "health": 1000,
+    "guard": 100,
+    "guard_regen": 15,
+    "counter_window": 12,
+    "knockdown_time": 1.15
+  },
+  "attacks": {
+    "light1": {
+      "anim": "light1",
+      "startup": 6,
+      "active": 4,
+      "recovery": 9,
+      "damage": 38,
+      "hitstun": 14,
+      "knockback": [
+        120,
+        0
+      ],
+      "hitbox": [
+        48,
+        -44,
+        66,
+        28
+      ],
+      "chain": "light2",
+      "advance": 45,
+      "guard_damage": 12,
+      "hitstop": 5
+    },
+    "light2": {
+      "anim": "light2",
+      "startup": 6,
+      "active": 4,
+      "recovery": 11,
+      "damage": 44,
+      "hitstun": 16,
+      "knockback": [
+        160,
+        -30
+      ],
+      "hitbox": [
+        52,
+        -44,
+        72,
+        32
+      ],
+      "chain": "light3",
+      "advance": 55,
+      "guard_damage": 14,
+      "hitstop": 6
+    },
+    "light3": {
+      "anim": "light3",
+      "startup": 8,
+      "active": 6,
+      "recovery": 18,
+      "damage": 70,
+      "reaction": "knockdown",
+      "knockback": [
+        250,
+        -150
+      ],
+      "hitbox": [
+        50,
+        -44,
+        82,
+        56
+      ],
+      "advance": 60,
+      "guard_damage": 22,
+      "hitstop": 9
+    },
+    "strong": {
+      "anim": "strong",
+      "startup": 10,
+      "active": 5,
+      "recovery": 18,
+      "damage": 85,
+      "reaction": "heavy",
+      "hitstun": 24,
+      "knockback": [
+        250,
+        -110
+      ],
+      "hitbox": [
+        46,
+        -30,
+        62,
+        32
+      ],
+      "advance": 250,
+      "guard_damage": 30,
+      "hitstop": 10
+    },
+    "strong_forward": {
+      "anim": "strong_forward",
+      "startup": 11,
+      "active": 5,
+      "recovery": 18,
+      "damage": 90,
+      "reaction": "heavy",
+      "hitstun": 24,
+      "knockback": [
+        250,
+        -90
+      ],
+      "hitbox": [
+        58,
+        -42,
+        78,
+        34
+      ],
+      "advance": 130,
+      "guard_damage": 28,
+      "hitstop": 9
+    },
+    "strong_up": {
+      "anim": "strong_up",
+      "startup": 8,
+      "active": 6,
+      "recovery": 20,
+      "damage": 70,
+      "reaction": "knockdown",
+      "knockback": [
+        80,
+        -350
+      ],
+      "hitbox": [
+        28,
+        -62,
+        50,
+        62
+      ],
+      "advance": 10,
+      "guard_damage": 22,
+      "hitstop": 8
+    },
+    "strong_down": {
+      "anim": "strong_down",
+      "startup": 10,
+      "active": 5,
+      "recovery": 20,
+      "damage": 80,
+      "reaction": "heavy",
+      "hitstun": 22,
+      "knockback": [
+        170,
+        -50
+      ],
+      "hitbox": [
+        50,
+        -34,
+        72,
+        42
+      ],
+      "advance": 90,
+      "guard_damage": 24,
+      "hitstop": 9
+    },
+    "strong_back": {
+      "anim": "strong_back",
+      "startup": 12,
+      "active": 5,
+      "recovery": 20,
+      "damage": 85,
+      "reaction": "heavy",
+      "hitstun": 24,
+      "knockback": [
+        230,
+        -80
+      ],
+      "hitbox": [
+        46,
+        -42,
+        66,
+        32
+      ],
+      "advance": 0,
+      "guard_damage": 26,
+      "hitstop": 9
+    },
+    "air_attack": {
+      "anim": "air_attack",
+      "startup": 5,
+      "active": 6,
+      "recovery": 12,
+      "damage": 48,
+      "hitstun": 16,
+      "knockback": [
+        160,
+        -50
+      ],
+      "hitbox": [
+        48,
+        -40,
+        66,
+        36
+      ],
+      "guard_damage": 16,
+      "hitstop": 6
+    }
   }
 }

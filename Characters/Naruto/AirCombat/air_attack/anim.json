@@ -1,0 +1,92 @@
+{
+  "character": "Naruto",
+  "animation": "air_attack",
+  "sheet_label": "ATTACK COMBO (AIR), first row",
+  "source_band": [
+    1876,
+    1944
+  ],
+  "content_band": [
+    1876,
+    1944
+  ],
+  "loop": false,
+  "fps": 16,
+  "canvas": [
+    75,
+    72
+  ],
+  "ground_y": 70,
+  "frames": [
+    {
+      "file": "air_attack_00.png",
+      "src": {
+        "x": 11,
+        "y": 1879,
+        "w": 42,
+        "h": 58
+      },
+      "foot_offset": 7
+    },
+    {
+      "file": "air_attack_01.png",
+      "src": {
+        "x": 59,
+        "y": 1879,
+        "w": 56,
+        "h": 58
+      },
+      "foot_offset": 7
+    },
+    {
+      "file": "air_attack_02.png",
+      "src": {
+        "x": 121,
+        "y": 1877,
+        "w": 53,
+        "h": 60
+      },
+      "foot_offset": 7
+    },
+    {
+      "file": "air_attack_03.png",
+      "src": {
+        "x": 221,
+        "y": 1876,
+        "w": 47,
+        "h": 61
+      },
+      "foot_offset": 7
+    },
+    {
+      "file": "air_attack_04.png",
+      "src": {
+        "x": 273,
+        "y": 1884,
+        "w": 71,
+        "h": 48
+      },
+      "foot_offset": 12
+    },
+    {
+      "file": "air_attack_05.png",
+      "src": {
+        "x": 350,
+        "y": 1884,
+        "w": 48,
+        "h": 51
+      },
+      "foot_offset": 9
+    },
+    {
+      "file": "air_attack_06.png",
+      "src": {
+        "x": 404,
+        "y": 1881,
+        "w": 44,
+        "h": 63
+      },
+      "foot_offset": 0
+    }
+  ]
+}

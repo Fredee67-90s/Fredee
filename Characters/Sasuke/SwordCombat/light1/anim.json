@@ -1,0 +1,72 @@
+{
+  "character": "Sasuke",
+  "animation": "light1",
+  "sheet_label": "ATTACK COMBO (hit 1)",
+  "source_band": [
+    973,
+    1048
+  ],
+  "content_band": [
+    973,
+    1048
+  ],
+  "loop": false,
+  "fps": 18,
+  "canvas": [
+    93,
+    79
+  ],
+  "ground_y": 77,
+  "frames": [
+    {
+      "file": "light1_00.png",
+      "src": {
+        "x": 22,
+        "y": 973,
+        "w": 46,
+        "h": 75
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light1_01.png",
+      "src": {
+        "x": 83,
+        "y": 975,
+        "w": 88,
+        "h": 73
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light1_02.png",
+      "src": {
+        "x": 178,
+        "y": 975,
+        "w": 89,
+        "h": 73
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light1_03.png",
+      "src": {
+        "x": 276,
+        "y": 975,
+        "w": 49,
+        "h": 73
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light1_04.png",
+      "src": {
+        "x": 350,
+        "y": 975,
+        "w": 46,
+        "h": 73
+      },
+      "foot_offset": 0
+    }
+  ]
+}

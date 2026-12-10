@@ -1,0 +1,52 @@
+{
+  "character": "Naruto",
+  "animation": "hurt_special",
+  "sheet_label": "TAKING SPECIAL DAMAGE",
+  "source_band": [
+    1048,
+    1117
+  ],
+  "content_band": [
+    1049,
+    1117
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    69,
+    72
+  ],
+  "ground_y": 70,
+  "frames": [
+    {
+      "file": "hurt_special_00.png",
+      "src": {
+        "x": 188,
+        "y": 1049,
+        "w": 35,
+        "h": 68
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "hurt_special_01.png",
+      "src": {
+        "x": 229,
+        "y": 1061,
+        "w": 50,
+        "h": 56
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "hurt_special_02.png",
+      "src": {
+        "x": 285,
+        "y": 1066,
+        "w": 65,
+        "h": 51
+      },
+      "foot_offset": 0
+    }
+  ]
+}

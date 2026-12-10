@@ -1,0 +1,42 @@
+{
+  "character": "Naruto",
+  "animation": "hurt_heavy",
+  "sheet_label": "TAKING HEAVY DAMAGE 1",
+  "source_band": [
+    1145,
+    1213
+  ],
+  "content_band": [
+    1155,
+    1213
+  ],
+  "loop": false,
+  "fps": 13,
+  "canvas": [
+    69,
+    62
+  ],
+  "ground_y": 60,
+  "frames": [
+    {
+      "file": "hurt_heavy_00.png",
+      "src": {
+        "x": 7,
+        "y": 1155,
+        "w": 65,
+        "h": 58
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "hurt_heavy_01.png",
+      "src": {
+        "x": 78,
+        "y": 1157,
+        "w": 58,
+        "h": 56
+      },
+      "foot_offset": 0
+    }
+  ]
+}

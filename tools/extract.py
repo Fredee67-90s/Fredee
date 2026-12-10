@@ -46,6 +46,7 @@ def cut(character, name, spec, im, mask):
         shutil.rmtree(out_dir)
     os.makedirs(out_dir)
 
+    align = spec.get("align", "center")
     frames = []
     for i, (fx0, fx1, fy0, fy1) in enumerate(boxes):
         crop = im.crop((fx0, fy0, fx1, fy1)).convert("RGBA")
@@ -56,7 +57,16 @@ def cut(character, name, spec, im, mask):
         crop = Image.fromarray(arr, "RGBA")
 
         canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-        px = (cw - crop.width) // 2
+        if align == "feet":
+            # Anchor on where the character meets the floor, so a lunging punch
+            # extends its arm instead of sliding the whole body sideways.
+            sub = mask[max(fy1 - 10, fy0):fy1, fx0:fx1]
+            cols = np.nonzero(sub.sum(axis=0))[0]
+            anchor = (float(cols.mean()) if len(cols) else crop.width * 0.5)
+            px = int(round(cw * 0.5 - anchor))
+            px = max(0, min(cw - crop.width, px))
+        else:
+            px = (cw - crop.width) // 2
         py = PAD + (fy0 - top)
         canvas.paste(crop, (px, py), crop)
         fn = f"{name}_{i:02d}.png"

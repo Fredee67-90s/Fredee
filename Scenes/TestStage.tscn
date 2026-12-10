@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Stage.gd" id="s_stage"]
 [ext_resource type="Script" path="res://Scripts/FightCamera.gd" id="s_cam"]
+[ext_resource type="Script" path="res://Scripts/Hud.gd" id="s_hud"]
 [ext_resource type="Texture2D" path="res://Stages/KonohaForest/00_sky.png" id="t_0"]
 [ext_resource type="Texture2D" path="res://Stages/KonohaForest/01_mountains.png" id="t_1"]
 [ext_resource type="Texture2D" path="res://Stages/KonohaForest/02_forest_far.png" id="t_2"]
@@ -99,10 +100,17 @@ max_zoom = 2.0
 
 [node name="UI" type="CanvasLayer" parent="."]
 
+[node name="Hud" type="Control" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("s_hud")
+
 [node name="Debug" type="Label" parent="UI"]
 offset_left = 8.0
-offset_top = 6.0
+offset_top = 78.0
 offset_right = 632.0
-offset_bottom = 30.0
+offset_bottom = 100.0
 theme_override_font_sizes/font_size = 10
 text = ""

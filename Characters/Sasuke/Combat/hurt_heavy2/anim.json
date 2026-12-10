@@ -1,0 +1,42 @@
+{
+  "character": "Sasuke",
+  "animation": "hurt_heavy2",
+  "sheet_label": "TAKING HEAVY DAMAGE 2",
+  "source_band": [
+    768,
+    843
+  ],
+  "content_band": [
+    771,
+    843
+  ],
+  "loop": false,
+  "fps": 13,
+  "canvas": [
+    54,
+    76
+  ],
+  "ground_y": 74,
+  "frames": [
+    {
+      "file": "hurt_heavy2_00.png",
+      "src": {
+        "x": 269,
+        "y": 783,
+        "w": 50,
+        "h": 60
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "hurt_heavy2_01.png",
+      "src": {
+        "x": 325,
+        "y": 771,
+        "w": 48,
+        "h": 72
+      },
+      "foot_offset": 0
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "character": "Sasuke",
+  "animation": "run",
+  "sheet_label": "RUN",
+  "source_band": [
+    371,
+    439
+  ],
+  "content_band": [
+    381,
+    437
+  ],
+  "loop": true,
+  "fps": 14,
+  "canvas": [
+    70,
+    60
+  ],
+  "ground_y": 58,
+  "frames": [
+    {
+      "file": "run_00.png",
+      "src": {
+        "x": 6,
+        "y": 381,
+        "w": 66,
+        "h": 56
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "run_01.png",
+      "src": {
+        "x": 77,
+        "y": 383,
+        "w": 62,
+        "h": 54
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "run_02.png",
+      "src": {
+        "x": 144,
+        "y": 384,
+        "w": 59,
+        "h": 53
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "run_03.png",
+      "src": {
+        "x": 208,
+        "y": 381,
+        "w": 65,
+        "h": 56
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "run_04.png",
+      "src": {
+        "x": 278,
+        "y": 382,
+        "w": 61,
+        "h": 54
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "run_05.png",
+      "src": {
+        "x": 344,
+        "y": 384,
+        "w": 59,
+        "h": 53
+      },
+      "foot_offset": 0
+    }
+  ]
+}

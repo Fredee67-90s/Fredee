@@ -1,0 +1,34 @@
+{
+  "display_name": "Naruto",
+  "source_sheet": "AssetsSource/SpriteSheets/naruto_sheet_ORIGINAL.png",
+  "categories": ["Idle", "Movement", "Jump", "Dash", "Combat"],
+  "movement": {
+    "walk_speed": 85,
+    "run_speed": 195,
+    "accel": 1500,
+    "decel": 2100,
+    "air_accel": 750,
+    "gravity": 1500,
+    "max_fall": 620,
+    "jump_velocity": -470,
+    "double_jump_velocity": -415,
+    "max_air_jumps": 1,
+    "dash_speed": 430,
+    "dash_time": 0.18,
+    "air_dash_speed": 400,
+    "air_dash_time": 0.16,
+    "max_air_dashes": 1,
+    "run_hold": 0.16,
+    "land_recovery": 0.12
+  },
+  "states": {
+    "idle":      { "anim": "idle",  "fps": 8,  "loop": true },
+    "walk":      { "anim": "walk",  "fps": 10, "loop": true },
+    "run":       { "anim": "run",   "fps": 14, "loop": true },
+    "jump_rise": { "anim": "jump",  "fps": 10, "loop": false, "frames": [1] },
+    "jump_fall": { "anim": "jump",  "fps": 10, "loop": false, "frames": [2] },
+    "land":      { "anim": "jump",  "fps": 16, "loop": false, "frames": [4, 3] },
+    "dash":      { "anim": "dash",  "fps": 16, "loop": false },
+    "guard":     { "anim": "guard", "fps": 10, "loop": false }
+  }
+}

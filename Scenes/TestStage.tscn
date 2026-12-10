@@ -1,0 +1,108 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Stage.gd" id="s_stage"]
+[ext_resource type="Script" path="res://Scripts/FightCamera.gd" id="s_cam"]
+[ext_resource type="Texture2D" path="res://Stages/KonohaForest/00_sky.png" id="t_0"]
+[ext_resource type="Texture2D" path="res://Stages/KonohaForest/01_mountains.png" id="t_1"]
+[ext_resource type="Texture2D" path="res://Stages/KonohaForest/02_forest_far.png" id="t_2"]
+[ext_resource type="Texture2D" path="res://Stages/KonohaForest/03_forest_mid.png" id="t_3"]
+[ext_resource type="Texture2D" path="res://Stages/KonohaForest/04_ground.png" id="t_4"]
+[ext_resource type="Texture2D" path="res://Stages/KonohaForest/05_foreground.png" id="t_5"]
+
+[sub_resource type="WorldBoundaryShape2D" id="floor_shape"]
+
+[node name="TestStage" type="Node2D"]
+script = ExtResource("s_stage")
+
+[node name="Parallax" type="Node2D" parent="."]
+
+[node name="Sky" type="Parallax2D" parent="Parallax"]
+scroll_scale = Vector2(0.06, 0.02)
+repeat_size = Vector2(960, 0)
+repeat_times = 6
+
+[node name="Sprite" type="Sprite2D" parent="Parallax/Sky"]
+texture_filter = 1
+centered = false
+position = Vector2(0, 0)
+texture = ExtResource("t_0")
+
+[node name="Mountains" type="Parallax2D" parent="Parallax"]
+scroll_scale = Vector2(0.22, 0.06)
+repeat_size = Vector2(960, 0)
+repeat_times = 6
+
+[node name="Sprite" type="Sprite2D" parent="Parallax/Mountains"]
+texture_filter = 1
+centered = false
+position = Vector2(0, 110)
+texture = ExtResource("t_1")
+
+[node name="ForestFar" type="Parallax2D" parent="Parallax"]
+scroll_scale = Vector2(0.42, 0.12)
+repeat_size = Vector2(960, 0)
+repeat_times = 6
+
+[node name="Sprite" type="Sprite2D" parent="Parallax/ForestFar"]
+texture_filter = 1
+centered = false
+position = Vector2(0, 192)
+texture = ExtResource("t_2")
+
+[node name="ForestMid" type="Parallax2D" parent="Parallax"]
+scroll_scale = Vector2(0.64, 0.22)
+repeat_size = Vector2(960, 0)
+repeat_times = 6
+
+[node name="Sprite" type="Sprite2D" parent="Parallax/ForestMid"]
+texture_filter = 1
+centered = false
+position = Vector2(0, 174)
+texture = ExtResource("t_3")
+
+[node name="Ground" type="Parallax2D" parent="Parallax"]
+scroll_scale = Vector2(1.0, 1.0)
+repeat_size = Vector2(960, 0)
+repeat_times = 6
+
+[node name="Sprite" type="Sprite2D" parent="Parallax/Ground"]
+texture_filter = 1
+centered = false
+position = Vector2(0, 300)
+texture = ExtResource("t_4")
+
+[node name="Foreground" type="Parallax2D" parent="Parallax"]
+scroll_scale = Vector2(1.26, 1.1)
+repeat_size = Vector2(960, 0)
+repeat_times = 6
+
+[node name="Sprite" type="Sprite2D" parent="Parallax/Foreground"]
+texture_filter = 1
+centered = false
+position = Vector2(0, 286)
+texture = ExtResource("t_5")
+
+[node name="Floor" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+position = Vector2(0, 300)
+
+[node name="Shape" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("floor_shape")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(720, 240)
+zoom = Vector2(1.6, 1.6)
+script = ExtResource("s_cam")
+min_zoom = 0.9
+max_zoom = 2.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Debug" type="Label" parent="UI"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 632.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 10
+text = ""

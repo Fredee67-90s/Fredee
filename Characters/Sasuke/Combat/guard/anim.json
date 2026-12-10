@@ -1,0 +1,42 @@
+{
+  "character": "Sasuke",
+  "animation": "guard",
+  "sheet_label": "GUARD",
+  "source_band": [
+    555,
+    631
+  ],
+  "content_band": [
+    555,
+    631
+  ],
+  "loop": false,
+  "fps": 10,
+  "canvas": [
+    54,
+    80
+  ],
+  "ground_y": 78,
+  "frames": [
+    {
+      "file": "guard_00.png",
+      "src": {
+        "x": 458,
+        "y": 563,
+        "w": 50,
+        "h": 67
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "guard_01.png",
+      "src": {
+        "x": 525,
+        "y": 555,
+        "w": 47,
+        "h": 76
+      },
+      "foot_offset": 0
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "character": "Naruto",
+  "animation": "run",
+  "sheet_label": "RUN",
+  "source_band": [
+    669,
+    722
+  ],
+  "content_band": [
+    669,
+    722
+  ],
+  "loop": true,
+  "fps": 14,
+  "canvas": [
+    72,
+    57
+  ],
+  "ground_y": 55,
+  "frames": [
+    {
+      "file": "run_00.png",
+      "src": {
+        "x": 7,
+        "y": 671,
+        "w": 68,
+        "h": 51
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "run_01.png",
+      "src": {
+        "x": 80,
+        "y": 669,
+        "w": 66,
+        "h": 53
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "run_02.png",
+      "src": {
+        "x": 152,
+        "y": 673,
+        "w": 53,
+        "h": 49
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "run_03.png",
+      "src": {
+        "x": 211,
+        "y": 670,
+        "w": 68,
+        "h": 52
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "run_04.png",
+      "src": {
+        "x": 284,
+        "y": 669,
+        "w": 66,
+        "h": 53
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "run_05.png",
+      "src": {
+        "x": 356,
+        "y": 673,
+        "w": 53,
+        "h": 49
+      },
+      "foot_offset": 0
+    }
+  ]
+}

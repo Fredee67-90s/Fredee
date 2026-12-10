@@ -1,0 +1,72 @@
+{
+  "character": "Naruto",
+  "animation": "jump",
+  "sheet_label": "JUMP",
+  "source_band": [
+    944,
+    1015
+  ],
+  "content_band": [
+    944,
+    1014
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    63,
+    74
+  ],
+  "ground_y": 72,
+  "frames": [
+    {
+      "file": "jump_00.png",
+      "src": {
+        "x": 8,
+        "y": 956,
+        "w": 45,
+        "h": 58
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "jump_01.png",
+      "src": {
+        "x": 59,
+        "y": 944,
+        "w": 51,
+        "h": 70
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "jump_02.png",
+      "src": {
+        "x": 116,
+        "y": 944,
+        "w": 59,
+        "h": 70
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "jump_03.png",
+      "src": {
+        "x": 183,
+        "y": 956,
+        "w": 45,
+        "h": 58
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "jump_04.png",
+      "src": {
+        "x": 240,
+        "y": 962,
+        "w": 36,
+        "h": 52
+      },
+      "foot_offset": 0
+    }
+  ]
+}

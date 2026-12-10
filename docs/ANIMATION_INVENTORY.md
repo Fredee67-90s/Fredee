@@ -115,3 +115,32 @@ overlaps the character are marked and need hand-verification during extraction.
 5. **CHAKRA CHARGE (Naruto, y1347-1415)** is one unbroken 245px cluster — the frames touch,
    so the automatic splitter cannot divide them. Manual split required.
 
+
+---
+
+## 4. Decisions made while building Stage 2 and 3 (movement + dash)
+
+These use only frames that exist on the sheets. Nothing was drawn or invented.
+
+| Gameplay state | Naruto | Sasuke |
+|---|---|---|
+| idle | STANCE, 6 frames | STANCE, 4 frames |
+| walk | WALK, 6 frames | **no walk exists on the blue sheet** — slow movement falls back to RUN |
+| run | RUN, 6 frames | RUN, 6 frames |
+| jump rise | JUMP frame 1 | JUMP frames 1-2 |
+| jump fall | JUMP frame 2 | JUMP frames 3-4 |
+| land | JUMP frames 4 then 3 (crouch, then stand) | JUMP frame 0 (crouch) |
+| dash | DASH, 3 frames (start, speed-line FX, end) | DASH, 3 frames |
+| guard | GUARD, 1 frame (right-hand frame of the JUMP line) | GUARD, 2 frames |
+
+Open points for the designer:
+
+1. **Sasuke has no walk animation.** Right now his slow movement plays RUN. The
+   alternatives are: accept it, drop his walk speed so he only ever runs, or reuse
+   four of his idle/step frames. Your call — nothing will be invented.
+2. **Double jump** reuses the jump frames, since neither sheet has a second-jump
+   animation. Same for **air dash**, which reuses the dash frames.
+3. **Sprinting** is currently the same RUN animation at a higher speed, because no
+   separate sprint animation exists. Say the word if you would rather drop sprint
+   or map it to something else.
+4. **Naruto's guard is a single frame**, Sasuke's is two. That is what the sheets have.

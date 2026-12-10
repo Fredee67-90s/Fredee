@@ -1,0 +1,62 @@
+{
+  "character": "Sasuke",
+  "animation": "idle",
+  "sheet_label": "STANCE",
+  "source_band": [
+    270,
+    359
+  ],
+  "content_band": [
+    277,
+    352
+  ],
+  "loop": true,
+  "fps": 8,
+  "canvas": [
+    46,
+    79
+  ],
+  "ground_y": 77,
+  "frames": [
+    {
+      "file": "idle_00.png",
+      "src": {
+        "x": 9,
+        "y": 277,
+        "w": 42,
+        "h": 75
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "idle_01.png",
+      "src": {
+        "x": 63,
+        "y": 277,
+        "w": 42,
+        "h": 75
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "idle_02.png",
+      "src": {
+        "x": 117,
+        "y": 277,
+        "w": 42,
+        "h": 75
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "idle_03.png",
+      "src": {
+        "x": 172,
+        "y": 277,
+        "w": 42,
+        "h": 75
+      },
+      "foot_offset": 0
+    }
+  ]
+}

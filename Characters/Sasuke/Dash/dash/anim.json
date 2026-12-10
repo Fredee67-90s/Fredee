@@ -1,0 +1,52 @@
+{
+  "character": "Sasuke",
+  "animation": "dash",
+  "sheet_label": "DASH",
+  "source_band": [
+    465,
+    531
+  ],
+  "content_band": [
+    465,
+    531
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    55,
+    70
+  ],
+  "ground_y": 68,
+  "frames": [
+    {
+      "file": "dash_00.png",
+      "src": {
+        "x": 6,
+        "y": 466,
+        "w": 48,
+        "h": 65
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "dash_01.png",
+      "src": {
+        "x": 60,
+        "y": 466,
+        "w": 45,
+        "h": 65
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "dash_02.png",
+      "src": {
+        "x": 111,
+        "y": 465,
+        "w": 51,
+        "h": 66
+      },
+      "foot_offset": 0
+    }
+  ]
+}

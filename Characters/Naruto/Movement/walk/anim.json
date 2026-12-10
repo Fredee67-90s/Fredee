@@ -1,0 +1,82 @@
+{
+  "character": "Naruto",
+  "animation": "walk",
+  "sheet_label": "WALK",
+  "source_band": [
+    755,
+    825
+  ],
+  "content_band": [
+    755,
+    825
+  ],
+  "loop": true,
+  "fps": 10,
+  "canvas": [
+    56,
+    74
+  ],
+  "ground_y": 72,
+  "frames": [
+    {
+      "file": "walk_00.png",
+      "src": {
+        "x": 8,
+        "y": 755,
+        "w": 46,
+        "h": 70
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "walk_01.png",
+      "src": {
+        "x": 62,
+        "y": 755,
+        "w": 52,
+        "h": 70
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "walk_02.png",
+      "src": {
+        "x": 126,
+        "y": 756,
+        "w": 48,
+        "h": 69
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "walk_03.png",
+      "src": {
+        "x": 183,
+        "y": 756,
+        "w": 45,
+        "h": 69
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "walk_04.png",
+      "src": {
+        "x": 243,
+        "y": 755,
+        "w": 52,
+        "h": 70
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "walk_05.png",
+      "src": {
+        "x": 307,
+        "y": 755,
+        "w": 42,
+        "h": 70
+      },
+      "foot_offset": 0
+    }
+  ]
+}

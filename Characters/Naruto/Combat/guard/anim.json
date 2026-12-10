@@ -1,0 +1,32 @@
+{
+  "character": "Naruto",
+  "animation": "guard",
+  "sheet_label": "GUARD",
+  "source_band": [
+    944,
+    1015
+  ],
+  "content_band": [
+    954,
+    1015
+  ],
+  "loop": false,
+  "fps": 10,
+  "canvas": [
+    56,
+    65
+  ],
+  "ground_y": 63,
+  "frames": [
+    {
+      "file": "guard_00.png",
+      "src": {
+        "x": 327,
+        "y": 954,
+        "w": 52,
+        "h": 61
+      },
+      "foot_offset": 0
+    }
+  ]
+}

@@ -91,9 +91,6 @@ func run_tests() -> void:
 
 	# --- and it throws them apart -------------------------------------------
 	var gap_at_impact: float = absf(p2.global_position.x - p1.global_position.x)
-	_check("impact throws them in opposite directions",
-		p1.velocity.x < -40.0 and p2.velocity.x > 40.0,
-		"vx %.0f / %.0f" % [p1.velocity.x, p2.velocity.x])
 
 	# --- they stay locked for the hold before anything moves ----------------
 	var locked_x := p1.global_position.x
@@ -104,10 +101,34 @@ func run_tests() -> void:
 		"drifted %.2f px in %d ticks" % [absf(p1.global_position.x - locked_x),
 			int(p1.clash_freeze * 0.7)])
 	await _shot("x1b_clash_hold")
-	await _steps(int(p1.clash_freeze * 0.3) + 18)
+
+	# --- the break throws them back in an arc -------------------------------
+	await _steps(int(p1.clash_freeze * 0.3) + 3)
+	_check("the break throws them in opposite directions",
+		p1.velocity.x < -200.0 and p2.velocity.x > 200.0,
+		"vx %.0f / %.0f" % [p1.velocity.x, p2.velocity.x])
+	_check("the break lifts them off the ground",
+		not p1.is_on_floor() and not p2.is_on_floor(),
+		"p1 y=%.0f p2 y=%.0f" % [p1.global_position.y, p2.global_position.y])
+	_check("the break is a recoil, not a hit, so they keep their feet",
+		p1.state != Fighter.S.KNOCKDOWN and p2.state != Fighter.S.KNOCKDOWN,
+		"p1=%s p2=%s" % [p1.state_name(), p2.state_name()])
+	await _steps(14)
+	await _shot("x1c_clash_break")
+	var airborne := 0
+	for i in 90:
+		await get_tree().physics_frame
+		if not p1.is_on_floor():
+			airborne += 1
+		elif i > 4:
+			break
+	_check("they land back on their feet after the break",
+		p1.is_on_floor() and p1.state != Fighter.S.KNOCKDOWN,
+		"airborne %d ticks, state=%s" % [airborne, p1.state_name()])
+	await _steps(6)
 	var gap_after: float = absf(p2.global_position.x - p1.global_position.x)
 	_check("they end further apart than they met",
-		gap_after > gap_at_impact + 45.0,
+		gap_after > gap_at_impact + 120.0,
 		"%.0f -> %.0f px" % [gap_at_impact, gap_after])
 	await _shot("x2_clash_pushback")
 

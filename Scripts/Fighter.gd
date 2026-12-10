@@ -6,6 +6,7 @@ extends CharacterBody2D
 ## fighters never share a moveset by accident and a third can be added without
 ## touching this script.
 
+signal clash_broke(dir: float)
 signal state_changed(new_state: String)
 signal took_hit(damage: int, blocked: bool)
 signal attack_started(attack_id: String)
@@ -68,10 +69,12 @@ var hit_consumed := false
 var hitstop := 0
 ## Sprint clash: two fighters sprinting into each other brace and bounce off.
 ## The brace pose is the character's own guard animation.
-var clash_push := 300.0            ## how hard each fighter is thrown back
-var clash_hold := 24               ## ticks spent braced
+var clash_push := 430.0            ## how hard each fighter is thrown back
+var clash_lift := 250.0            ## and how far up, so the break is an arc
+var clash_recoil := 26             ## ticks of recoil before they can act
 var clash_freeze := 110            ## ticks locked still before breaking apart
 var clash_lock := 0                ## cooldown so one run-in clashes once
+var _clash_dir := 0.0              ## which way this fighter gets thrown
 var state_ticks := 0
 var combo_hits := 0                ## hits taken in the current combo
 
@@ -498,12 +501,13 @@ func enter_clash(push: float) -> void:
 	attack_id = ""
 	state = S.CLASH
 	state_ticks = 0
-	_timer = float(clash_hold) / 60.0
 	_hold_time = 0.0
 	clash_lock = 40
 	hitstop = clash_freeze
-	velocity.x = push * clash_push
-	velocity.y = 0.0
+	_clash_dir = push
+	# Dead still for the lock.  The throw is applied when it ends, not now,
+	# so nothing drifts while the two are braced against each other.
+	velocity = Vector2.ZERO
 	facing = int(-push)             # square up to whoever you just ran into
 	_sprite.flip_h = facing < 0
 	_current_anim = anim
@@ -513,12 +517,15 @@ func enter_clash(push: float) -> void:
 	state_changed.emit(anim)
 
 
-func _tick_clash(delta: float) -> void:
-	_timer -= delta
-	velocity.x = move_toward(velocity.x, 0.0, decel * 0.55 * delta)
-	if _timer <= 0.0:
-		_restore_speed()
-		_set_state(S.IDLE if is_on_floor() else S.FALL, true)
+func _tick_clash(_delta: float) -> void:
+	## The lock has ended: the impact throws this fighter back in an arc.
+	## It is a recoil, not a hit - no damage, and they land on their feet.
+	_launched = false
+	velocity.x = _clash_dir * clash_push
+	velocity.y = -clash_lift
+	_restore_speed()
+	_enter_hurt("heavy", clash_recoil)
+	clash_broke.emit(_clash_dir)
 
 
 # ------------------------------------------------------------------ defensive

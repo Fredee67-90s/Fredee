@@ -38,6 +38,7 @@ func _ready() -> void:
 	p2 = _spawn(right_character, "p2", Vector2(820.0, ground_y), -1)
 	p1.opponent = p2
 	p2.opponent = p1
+	p1.clash_broke.connect(_on_clash_broke)
 
 	_cam = $Camera
 	_cam.stage_left = stage_left
@@ -168,6 +169,21 @@ func _resolve_clash() -> bool:
 		_cam.shake(7.0, 0.34)
 	clashed.emit(mid)
 	return true
+
+
+func _on_clash_broke(_dir: float) -> void:
+	## The lock snaps: mark the break with its own burst and a hard shake,
+	## so the two are thrown apart on a beat rather than drifting out of it.
+	var mid := Vector2((p1.global_position.x + p2.global_position.x) * 0.5,
+		(p1.global_position.y + p2.global_position.y) * 0.5 - 30.0)
+	var burst := CLASH_BURST.new()
+	burst.global_position = mid
+	burst.z_index = 21
+	add_child(burst)
+	burst.setup(0.0)
+	_clash_tremble = 0
+	if _cam:
+		_cam.shake(9.0, 0.3)
 
 
 func reset_clash() -> void:

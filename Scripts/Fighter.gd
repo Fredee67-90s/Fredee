@@ -10,12 +10,13 @@ signal state_changed(new_state: String)
 signal took_hit(damage: int, blocked: bool)
 signal attack_started(attack_id: String)
 
-enum S { IDLE, WALK, RUN, JUMP, FALL, LAND, DASH, AIR_DASH, GUARD, ATTACK, HURT, KNOCKDOWN, GUARD_BREAK }
+enum S { IDLE, WALK, RUN, JUMP, FALL, LAND, DASH, AIR_DASH, GUARD, ATTACK, HURT, KNOCKDOWN, GUARD_BREAK, CLASH }
 
 const STATE_ANIM := {
 	S.IDLE: "idle", S.WALK: "walk", S.RUN: "run",
 	S.JUMP: "jump_rise", S.FALL: "jump_fall", S.LAND: "land",
 	S.DASH: "dash", S.AIR_DASH: "air_dash", S.GUARD: "guard",
+	S.CLASH: "guard",
 }
 
 @export var character_name: String = "Naruto"
@@ -65,6 +66,12 @@ var attack_tick := 0
 var attack_total := 0
 var hit_consumed := false
 var hitstop := 0
+## Sprint clash: two fighters sprinting into each other brace and bounce off.
+## The brace pose is the character's own guard animation.
+var clash_push := 300.0            ## how hard each fighter is thrown back
+var clash_hold := 24               ## ticks spent braced
+var clash_freeze := 5              ## ticks of hitstop on contact
+var clash_lock := 0                ## cooldown so one run-in clashes once
 var state_ticks := 0
 var combo_hits := 0                ## hits taken in the current combo
 
@@ -148,6 +155,8 @@ func _physics_process(delta: float) -> void:
 	_since_block += 1
 	if _buffered_attack > 0:
 		_buffered_attack -= 1
+	if clash_lock > 0:
+		clash_lock -= 1
 	if _sprite.speed_scale == 0.0:
 		_restore_speed()
 
@@ -169,6 +178,8 @@ func _physics_process(delta: float) -> void:
 			_tick_hurt(delta)
 		S.KNOCKDOWN:
 			_tick_knockdown(delta)
+		S.CLASH:
+			_tick_clash(delta)
 		_:
 			_tick_free(delta)
 
@@ -466,6 +477,50 @@ func _tick_knockdown(delta: float) -> void:
 		_set_state(S.IDLE, true)
 
 
+# --------------------------------------------------------------- sprint clash
+func sprint_dir() -> float:
+	## Which way this fighter is sprinting, or 0 if it is not a sprint.
+	## Only a committed run on the ground counts - walking in does nothing.
+	if state != S.RUN or not is_on_floor():
+		return 0.0
+	if absf(velocity.x) < run_speed * 0.8:
+		return 0.0
+	return signf(velocity.x)
+
+
+func can_clash() -> bool:
+	return clash_lock == 0 and not is_busy() and state != S.CLASH
+
+
+func enter_clash(push: float) -> void:
+	## Brace on impact, then get thrown back.  The pose is the guard animation.
+	var anim := "guard" if lib.has_state("guard") else "idle"
+	attack_id = ""
+	state = S.CLASH
+	state_ticks = 0
+	_timer = float(clash_hold) / 60.0
+	_hold_time = 0.0
+	clash_lock = 40
+	hitstop = clash_freeze
+	velocity.x = push * clash_push
+	velocity.y = 0.0
+	facing = int(-push)             # square up to whoever you just ran into
+	_sprite.flip_h = facing < 0
+	_current_anim = anim
+	_restore_speed()
+	_sprite.play(anim)
+	_apply_offset(anim)
+	state_changed.emit(anim)
+
+
+func _tick_clash(delta: float) -> void:
+	_timer -= delta
+	velocity.x = move_toward(velocity.x, 0.0, decel * 0.55 * delta)
+	if _timer <= 0.0:
+		_restore_speed()
+		_set_state(S.IDLE if is_on_floor() else S.FALL, true)
+
+
 # ------------------------------------------------------------------ defensive
 func _tick_guard(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0.0, decel * delta)
@@ -546,7 +601,7 @@ func _fit_animation_to(anim: String, ticks: int) -> void:
 
 
 func _update_facing() -> void:
-	if state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK]:
+	if state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH]:
 		_sprite.flip_h = facing < 0
 		return
 	var want := facing
@@ -618,4 +673,4 @@ func state_name() -> String:
 
 
 func is_busy() -> bool:
-	return state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK]
+	return state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH]

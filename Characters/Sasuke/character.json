@@ -201,8 +201,8 @@
       "damage": 70,
       "reaction": "launch",
       "knockback": [
-        250,
-        -150
+        210,
+        -420
       ],
       "hitbox": [
         50,
@@ -213,7 +213,7 @@
       "advance": 60,
       "guard_damage": 22,
       "hitstop": 5,
-      "hitstun": 34
+      "hitstun": 38
     },
     "strong": {
       "anim": "strong",
@@ -267,8 +267,8 @@
       "damage": 70,
       "reaction": "launch",
       "knockback": [
-        70,
-        -430
+        55,
+        -600
       ],
       "hitbox": [
         28,
@@ -279,7 +279,7 @@
       "advance": 10,
       "guard_damage": 22,
       "hitstop": 4,
-      "hitstun": 34
+      "hitstun": 42
     },
     "strong_down": {
       "anim": "strong_down",

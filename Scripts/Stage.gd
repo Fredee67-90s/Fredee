@@ -12,8 +12,11 @@ extends Node2D
 @export var screen_edge_margin := 26.0
 @export var push_width := 34.0      ## fighters' pushbox width
 @export var push_height := 58.0
+@export var clash_width := 42.0     ## how close a head-on sprint has to get
 
 const FIGHTER := preload("res://Scenes/Fighter.tscn")
+const HIT_SPARK := preload("res://Scripts/HitSpark.gd")
+const CLASH_BURST := preload("res://Scripts/ClashBurst.gd")
 
 var p1: Fighter
 var p2: Fighter
@@ -21,6 +24,8 @@ var _cam: FightCamera
 var _debug: Label
 var _hud: Hud
 var _hitstop := 0
+
+signal clashed(at: Vector2)
 
 
 func _ready() -> void:
@@ -62,7 +67,8 @@ func _physics_process(_delta: float) -> void:
 		lo = stage_left
 		hi = stage_right
 	_resolve_hits()
-	_resolve_pushboxes(lo, hi)
+	if not _resolve_clash():
+		_resolve_pushboxes(lo, hi)
 	for f in [p1, p2]:
 		if f:
 			f.global_position.x = clampf(f.global_position.x, lo, hi)
@@ -103,7 +109,7 @@ func _resolve_hits() -> void:
 
 
 func _spawn_spark(at: Vector2, res: Dictionary) -> void:
-	var spark := HitSpark.new()
+	var spark := HIT_SPARK.new()
 	spark.global_position = at
 	spark.z_index = 20
 	add_child(spark)
@@ -113,6 +119,40 @@ func _spawn_spark(at: Vector2, res: Dictionary) -> void:
 	elif not res["blocked"]:
 		strength = 0.6
 	spark.setup(strength, res["blocked"])
+
+
+func _resolve_clash() -> bool:
+	## Both fighters sprinting straight into each other: they brace, the
+	## impact throws them apart, and neither one simply walks through.
+	if p1 == null or p2 == null:
+		return false
+	if absf(p1.global_position.y - p2.global_position.y) >= push_height:
+		return false
+	var gap := p2.global_position.x - p1.global_position.x
+	if absf(gap) > clash_width:
+		return false
+	var toward := signf(gap)            # from p1 towards p2
+	if is_zero_approx(toward):
+		return false
+	# Each has to be sprinting at the other - a walk-in or a one-sided run
+	# is just a shove, handled by the pushboxes.
+	if p1.sprint_dir() != toward or p2.sprint_dir() != -toward:
+		return false
+	if not (p1.can_clash() and p2.can_clash()):
+		return false
+
+	var mid := Vector2((p1.global_position.x + p2.global_position.x) * 0.5,
+		(p1.global_position.y + p2.global_position.y) * 0.5 - 30.0)
+	p1.enter_clash(-toward)
+	p2.enter_clash(toward)
+	var burst := CLASH_BURST.new()
+	burst.global_position = mid
+	burst.z_index = 21
+	add_child(burst)
+	if _cam:
+		_cam.shake(7.0, 0.34)
+	clashed.emit(mid)
+	return true
 
 
 func _resolve_pushboxes(lo: float, hi: float) -> void:

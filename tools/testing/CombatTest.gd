@@ -186,15 +186,18 @@ func run_tests() -> void:
 	var up := p1.attack_id
 	_check("up + attack is the launcher", up == "strong_up", "attack=%s" % up)
 	var y_floor := p2.global_position.y
-	await _steps(14)
-	var peak := p2.global_position.y
-	_check("uppercut launches the opponent upward",
-		not p2.is_on_floor() and peak < y_floor - 55.0,
-		"rose %.0f px, on_floor=%s" % [y_floor - peak, str(p2.is_on_floor())])
+	# Follow the whole arc and keep the highest point, instead of sampling one
+	# frame: hit-stop freezes the first few ticks, so a fixed sample lands early.
+	var peak := y_floor
 	var guard2 := 0
-	while not p2.is_on_floor() and guard2 < 300:
-		await get_tree().physics_frame
+	while guard2 < 200:
+		await _steps(1)
 		guard2 += 1
+		peak = minf(peak, p2.global_position.y)
+		if guard2 > 10 and p2.is_on_floor():
+			break
+	_check("uppercut launches the opponent upward", peak < y_floor - 95.0,
+		"rose %.0f px (a jump is 74)" % (y_floor - peak))
 	await _steps(2)
 	_check("launched opponent is knocked down on landing",
 		p2.state == Fighter.S.KNOCKDOWN, "state=%s" % p2.state_name())

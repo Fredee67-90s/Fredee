@@ -17,6 +17,9 @@ const STATE_ANIM := {
 @export var character_name: String = "Naruto"
 @export var input_prefix: String = "p1"
 @export var start_facing: int = 1
+## MOVEMENT: always turn the way you move.  OPPONENT: always square up to the
+## other fighter.  HYBRID: turn the way you move, and square up once you stop.
+@export_enum("MOVEMENT", "OPPONENT", "HYBRID") var facing_mode: int = 2
 
 var lib: CharacterLibrary
 var state: int = S.IDLE
@@ -214,12 +217,26 @@ func _land() -> void:
 # ------------------------------------------------------------------- visuals
 func _update_facing() -> void:
 	var want := facing
-	if opponent != null:
-		want = 1 if opponent.global_position.x >= global_position.x else -1
-	elif not is_zero_approx(_axis()):
-		want = int(signf(_axis()))
-	if want != facing:
-		facing = want
+	var dir := _axis()
+
+	match facing_mode:
+		0:  # MOVEMENT - the sprite always turns the way the fighter travels
+			if not is_zero_approx(dir):
+				want = int(signf(dir))
+			elif state in [S.DASH, S.AIR_DASH]:
+				want = _dash_dir
+		1:  # OPPONENT - classic fighting-game squaring up
+			if opponent != null:
+				want = 1 if opponent.global_position.x >= global_position.x else -1
+		_:  # HYBRID - turn while moving, square up when standing
+			if state in [S.DASH, S.AIR_DASH]:
+				want = _dash_dir
+			elif not is_zero_approx(dir):
+				want = int(signf(dir))
+			elif state in [S.IDLE, S.GUARD, S.LAND] and opponent != null:
+				want = 1 if opponent.global_position.x >= global_position.x else -1
+
+	facing = want
 	_sprite.flip_h = facing < 0
 
 

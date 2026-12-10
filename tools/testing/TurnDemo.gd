@@ -1,0 +1,25 @@
+extends "res://tools/testing/DemoRecorder.gd"
+## Short clip focused on turning: run right, turn, run left, dash both ways.
+
+func routine() -> void:
+	await wait(20)
+	await hold("p1_right", 55)
+	await wait(10)
+	await hold("p1_left", 70)
+	await wait(12)
+	Input.action_press("p1_left")
+	await wait(2)
+	await press("p1_dash")
+	await wait(24)
+	Input.action_release("p1_left")
+	await wait(10)
+	Input.action_press("p1_right")
+	await wait(2)
+	await press("p1_dash")
+	await wait(24)
+	Input.action_release("p1_right")
+	await wait(16)
+	await hold("p2_right", 50)
+	await wait(10)
+	await hold("p2_left", 40)
+	await wait(25)

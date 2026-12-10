@@ -75,16 +75,30 @@ func run_tests() -> void:
 	_check("decelerates to idle", p1.state_name() == "idle" and absf(p1.velocity.x) < 1.0,
 		"state=%s vx=%.2f" % [p1.state_name(), p1.velocity.x])
 
-	# --- facing flips toward the opponent -------------------------------
-	var face_before := p1.facing
+	# --- facing follows movement ----------------------------------------
+	_press("p1_left")
+	await _steps(8)
+	var face_moving_left := p1.facing
+	var flipped_left: bool = p1.get_node("Sprite").flip_h
+	_release_all()
+	_check("turns left when running left", face_moving_left == -1 and flipped_left,
+		"facing=%d flip_h=%s" % [face_moving_left, str(flipped_left)])
+	await _shot("02b_run_left")
+	_press("p1_right")
+	await _steps(8)
+	_check("turns right when running right", p1.facing == 1 and not p1.get_node("Sprite").flip_h,
+		"facing=%d" % p1.facing)
+	_release_all()
+	await _steps(30)
+
+	# --- squares up to the opponent once standing still -------------------
 	var keep := p2.global_position.x
 	p2.global_position.x = p1.global_position.x - 150.0
-	await _steps(3)
-	var face_after := p1.facing
+	await _steps(6)
+	var face_idle := p1.facing
 	p2.global_position.x = keep
-	await _steps(3)
-	_check("faces opponent", face_before == 1 and face_after == -1,
-		"before=%d after=%d" % [face_before, face_after])
+	await _steps(6)
+	_check("squares up when idle", face_idle == -1, "facing=%d" % face_idle)
 
 	# --- jump -----------------------------------------------------------
 	var y_ground := p1.global_position.y

@@ -264,6 +264,81 @@ func run_tests() -> void:
 		"Naruto hp=%d" % stage.p1.health)
 	await _shot("c9_sasuke_attack")
 
+	# --- cancels: one string flowing into another ---------------------------
+	await _reset(52.0)
+	await _press("p1_attack")
+	await _steps(8)                       # let light1 connect
+	var connected := stage.p1.hit_consumed
+	Input.action_press("p1_right")
+	await _steps(2)
+	await _press("p1_attack")
+	await _steps(3)
+	_check("a connected light cancels into a strong",
+		connected and p1.attack_id == "strong_forward",
+		"hit=%s then %s" % [str(connected), p1.attack_id])
+	_release_all()
+	await _steps(40)
+
+	# whiffing must not hand out the same route
+	await _reset(240.0)
+	await _press("p1_attack")
+	await _steps(8)
+	Input.action_press("p1_right")
+	await _steps(2)
+	await _press("p1_attack")
+	await _steps(3)
+	_check("a whiffed light does not cancel into a strong",
+		not p1.hit_consumed and p1.attack_id == "light2",
+		"hit=%s then %s" % [str(p1.hit_consumed), p1.attack_id])
+	_release_all()
+	await _steps(40)
+
+	# --- a hit lets you leave the ground ------------------------------------
+	await _reset(52.0)
+	await _press("p1_attack")
+	await _steps(8)
+	await _press("p1_jump")
+	await _steps(3)
+	_check("a connected hit can be cancelled into a jump",
+		p1.state == Fighter.S.JUMP and not p1.is_on_floor(),
+		"state=%s floor=%s" % [p1.state_name(), str(p1.is_on_floor())])
+	_release_all()
+	await _steps(70)
+
+	# --- launcher, jump cancel, air hit: one continuous combo ---------------
+	await _reset(52.0)
+	Input.action_press("p1_up")
+	await _steps(2)
+	await _press("p1_attack")
+	await _steps(12)                      # launcher connects
+	var launched: bool = p2.combo_hits >= 1
+	Input.action_release("p1_up")
+	await _press("p1_jump")
+	await _steps(6)
+	await _press("p1_attack")
+	await _steps(10)
+	_check("a launcher carries into an air combo",
+		launched and p2.combo_hits >= 2,
+		"combo=%d after launcher + air hit" % p2.combo_hits)
+	await _shot("c10_air_combo")
+	_release_all()
+	await _steps(80)
+
+	# --- the air string itself continues ------------------------------------
+	await _reset(52.0)
+	await _press("p1_jump")
+	await _steps(8)
+	await _press("p1_attack")
+	await _steps(4)
+	var first_air := p1.attack_id
+	await _press("p1_attack")
+	await _steps(4)
+	_check("Naruto's air string continues into his air strong",
+		first_air == "air_attack" and p1.attack_id == "strong_air",
+		"%s -> %s" % [first_air, p1.attack_id])
+	_release_all()
+	await _steps(50)
+
 	print("\n==== COMBAT TEST ====")
 	for r in results:
 		print(r)

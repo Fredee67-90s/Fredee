@@ -144,7 +144,7 @@ func _held(action: String) -> bool:
 # ------------------------------------------------------------------- physics
 func _physics_process(delta: float) -> void:
 	if _pressed("attack"):
-		_buffered_attack = 8
+		_buffered_attack = 12
 
 	if hitstop > 0:
 		# Freeze during hit-stop: the input buffer and the counter window do not
@@ -317,16 +317,55 @@ func _tick_attack(delta: float) -> void:
 	if is_on_floor():
 		velocity.x = move_toward(velocity.x, 0.0, decel * 0.7 * delta)
 
+	# Landing a hit also lets you leave the ground, so a launcher carries
+	# straight into an air combo instead of ending the exchange.
+	if hit_consumed and is_on_floor() and _pressed("jump") \
+			and bool(attack_data.get("jump_cancel", true)):
+		_restore_speed()
+		attack_id = ""
+		attack_data = {}
+		velocity.y = jump_velocity
+		_air_jumps = 0
+		_air_dashes = 0
+		_set_state(S.JUMP, true)
+		return
+
 	var chain_from := int(attack_data.get("startup", 4))
 	if _buffered_attack > 0 and attack_tick >= chain_from:
-		var next: String = String(attack_data.get("chain", ""))
-		if next != "" and attacks.has(next):
+		var next := _next_attack()
+		if next != "":
 			_buffered_attack = 0
 			start_attack(next)
 			return
 
 	if attack_tick >= attack_total:
 		_end_attack()
+
+
+func _cancel_level(id: String) -> int:
+	## Attacks cancel upwards only: a light can become a strong, never the
+	## other way round.  A character.json entry may set its own level.
+	if attacks.has(id) and attacks[id].has("cancel_level"):
+		return int(attacks[id]["cancel_level"])
+	if id.begins_with("strong"):
+		return 1
+	return 0
+
+
+func _next_attack() -> String:
+	## What the attack button does while an attack is already running.
+	## The string link always works.  Branching into a different, stronger
+	## attack needs the current one to have connected, so whiffing does not
+	## hand out free routes.
+	if hit_consumed:
+		var want := _pick_attack(_axis(), is_on_floor())
+		if want != "" and want != attack_id \
+				and _cancel_level(want) > _cancel_level(attack_id):
+			return want
+	var link := String(attack_data.get("chain", ""))
+	if link != "" and attacks.has(link):
+		return link
+	return ""
 
 
 func _end_attack() -> void:

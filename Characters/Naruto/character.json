@@ -349,7 +349,8 @@
         36
       ],
       "guard_damage": 15,
-      "hitstop": 3
+      "hitstop": 3,
+      "chain": "strong_air"
     },
     "strong_air": {
       "anim": "strong_air",

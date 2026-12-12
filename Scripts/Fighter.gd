@@ -11,13 +11,13 @@ signal state_changed(new_state: String)
 signal took_hit(damage: int, blocked: bool)
 signal attack_started(attack_id: String)
 
-enum S { IDLE, WALK, RUN, JUMP, FALL, LAND, DASH, AIR_DASH, GUARD, ATTACK, HURT, KNOCKDOWN, GUARD_BREAK, CLASH, TRADE, STAGGER }
+enum S { IDLE, WALK, RUN, JUMP, FALL, LAND, DASH, AIR_DASH, GUARD, ATTACK, HURT, KNOCKDOWN, GUARD_BREAK, CLASH, RAPID, STAGGER }
 
 const STATE_ANIM := {
 	S.IDLE: "idle", S.WALK: "walk", S.RUN: "run",
 	S.JUMP: "jump_rise", S.FALL: "jump_fall", S.LAND: "land",
 	S.DASH: "dash", S.AIR_DASH: "air_dash", S.GUARD: "guard",
-	S.CLASH: "guard", S.TRADE: "guard",
+	S.CLASH: "guard",
 }
 
 @export var character_name: String = "Naruto"
@@ -78,9 +78,14 @@ var _clash_dir := 0.0              ## which way this fighter gets thrown
 ## Attack trade: two identical attacks meeting in the air between the pair.
 ## Short, repeatable, and cancellable straight back into another attack, so
 ## two players trading the same move keep trading it.
-var trade_push := 110.0            ## a nudge apart, not a throw
+## Rapid attack clash.  Nothing here is shared with the sprint clash above:
+## its own state, its own push, and it holds the character's own attack
+## animation rather than any brace pose.
+var rapid_push := 90.0             ## the small shove as blades intercept
+var rapid_swing_speed := 2.4       ## how fast the swing replays per beat
 var stagger_time := 48             ## ticks the player who lost the beat is open
-var clash_press := false           ## attack pressed - read and cleared by Stage
+var rapid_press := false           ## attack pressed - read and cleared by Stage
+var _rapid_anim := ""              ## the attack being exchanged
 var state_ticks := 0
 var combo_hits := 0                ## hits taken in the current combo
 
@@ -151,7 +156,7 @@ func _held(action: String) -> bool:
 func _physics_process(delta: float) -> void:
 	if _pressed("attack"):
 		_buffered_attack = 12
-		clash_press = true
+		rapid_press = true
 
 	if hitstop > 0:
 		# Freeze during hit-stop: the input buffer and the counter window do not
@@ -190,8 +195,8 @@ func _physics_process(delta: float) -> void:
 			_tick_knockdown(delta)
 		S.CLASH:
 			_tick_clash(delta)
-		S.TRADE:
-			_tick_trade(delta)
+		S.RAPID:
+			_tick_rapid(delta)
 		S.STAGGER:
 			_tick_stagger(delta)
 		_:
@@ -531,42 +536,48 @@ func _tick_knockdown(delta: float) -> void:
 
 
 # ---------------------------------------------------------------- attack trade
-func enter_clash_lock(push: float) -> void:
-	## Locked blade to blade.  The stage holds this state and decides who
-	## kept the rhythm; nothing here releases it on its own.
+func enter_rapid_clash(push: float) -> void:
+	## Blades caught against each other.  The pose is this character's own
+	## attack - the move being intercepted - not a block and not the sprint
+	## clash brace.  The stage holds the state and judges the rhythm.
 	hit_consumed = true
+	_rapid_anim = _current_anim if _current_anim != "" else "idle"
 	attack_id = ""
 	attack_data = {}
-	var anim := "guard" if lib.has_state("guard") else "idle"
-	state = S.TRADE
+	state = S.RAPID
 	state_ticks = 0
-	clash_press = false
-	velocity.x = push * trade_push
+	rapid_press = false
+	velocity.x = push * rapid_push
 	if is_on_floor():
 		velocity.y = 0.0
-	_current_anim = anim
-	_restore_speed()
-	_sprite.play(anim)
-	_apply_offset(anim)
-	state_changed.emit(anim)
+	_swing_again()
+	state_changed.emit(_rapid_anim)
 
 
-func clash_beat_again(push: float) -> void:
-	## Another exchange in the same lock: shove again and restate the brace.
-	state_ticks = 0
-	clash_press = false
-	velocity.x = push * trade_push * 0.7
-	_sprite.play(_current_anim)
+func _swing_again() -> void:
+	## Replay the swing fast: the pair are trading blows, not posing.
+	_current_anim = _rapid_anim
+	_sprite.play(_rapid_anim)
 	_sprite.frame = 0
+	_sprite.speed_scale = rapid_swing_speed
+	_apply_offset(_rapid_anim)
 
 
-func clash_win() -> void:
-	## Free, and facing someone who is not.
+func rapid_beat_again(push: float) -> void:
+	## Another exchange: shove again and swing again.
+	state_ticks = 0
+	rapid_press = false
+	velocity.x = push * rapid_push * 0.8
+	_swing_again()
+
+
+func rapid_win() -> void:
+	## Free, against someone who is not.
 	_restore_speed()
 	_set_state(S.IDLE if is_on_floor() else S.FALL, true)
 
 
-func clash_lose() -> void:
+func rapid_lose() -> void:
 	## Missed the beat: wide open until the stagger runs out.
 	var anim := "hurt_heavy2"
 	if not lib.has_state(anim):
@@ -583,7 +594,7 @@ func clash_lose() -> void:
 	state_changed.emit(anim)
 
 
-func _tick_trade(delta: float) -> void:
+func _tick_rapid(delta: float) -> void:
 	## Held by the stage for the length of the beat.
 	velocity.x = move_toward(velocity.x, 0.0, decel * 1.2 * delta)
 
@@ -725,7 +736,7 @@ func _fit_animation_to(anim: String, ticks: int) -> void:
 
 
 func _update_facing() -> void:
-	if state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH, S.TRADE, S.STAGGER]:
+	if state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH, S.RAPID, S.STAGGER]:
 		_sprite.flip_h = facing < 0
 		return
 	var want := facing
@@ -797,4 +808,4 @@ func state_name() -> String:
 
 
 func is_busy() -> bool:
-	return state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH, S.TRADE, S.STAGGER]
+	return state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH, S.RAPID, S.STAGGER]

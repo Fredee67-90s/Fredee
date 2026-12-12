@@ -30,12 +30,12 @@ func note_combo(side: String, hits: int) -> void:
 	_combo_timer[side] = 1.4
 
 
-func note_trade(streak: int) -> void:
+func note_rapid(streak: int) -> void:
 	_trade = streak
 	_trade_timer = 0.9
 
 
-func note_clash_won(name: String) -> void:
+func note_rapid_won(name: String) -> void:
 	_won = name
 	_won_timer = 1.1
 
@@ -113,7 +113,7 @@ func _draw_trade() -> void:
 	if _trade < 1:
 		return
 	var font := ThemeDB.fallback_font
-	var txt := "CLASH" if _trade < 2 else "CLASH x%d" % _trade
+	var txt := "RAPID CLASH" if _trade < 2 else "RAPID CLASH x%d" % _trade
 	var grow: float = minf(float(_trade), 6.0) / 6.0
 	var size := int(16 + 10 * grow)
 	var fade: float = clampf(_trade_timer / 0.9, 0.0, 1.0)

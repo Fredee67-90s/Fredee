@@ -67,7 +67,7 @@ func _mash(times: int, gap_ticks: int) -> int:
 		Input.action_release("p2_attack")
 		for j in gap_ticks:
 			await get_tree().physics_frame
-			var now: bool = stage.p1.state == Fighter.S.TRADE
+			var now: bool = stage.p1.state == Fighter.S.RAPID
 			if now and not was:
 				seen += 1
 			was = now
@@ -116,7 +116,7 @@ func run_tests() -> void:
 	_check("matching attacks lock into a clash", locked,
 		"p1=%s p2=%s" % [p1.state_name(), p2.state_name()])
 	_check("both are held in the lock",
-		p1.state == Fighter.S.TRADE and p2.state == Fighter.S.TRADE,
+		p1.state == Fighter.S.RAPID and p2.state == Fighter.S.RAPID,
 		"p1=%s p2=%s" % [p1.state_name(), p2.state_name()])
 	_check("nobody takes damage in the lock",
 		p1.health == p1.max_health and p2.health == p2.max_health,
@@ -128,9 +128,9 @@ func run_tests() -> void:
 	for i in 4:
 		await _keep_beat(["p1", "p2"])
 	_check("both keeping the rhythm continue the clash", stage.beat_active(),
-		"streak %d, still locked" % stage.trade_streak())
-	_check("the clash counts up as it runs", stage.trade_streak() >= 4,
-		"streak %d" % stage.trade_streak())
+		"streak %d, still locked" % stage.rapid_streak())
+	_check("the clash counts up as it runs", stage.rapid_streak() >= 4,
+		"streak %d" % stage.rapid_streak())
 	_check("each exchange is tighter than the last",
 		stage.beat_len() < first_len,
 		"beat %d -> %d ticks" % [first_len, stage.beat_len()])
@@ -146,7 +146,7 @@ func run_tests() -> void:
 	_check("the player who missed is staggered",
 		p2.state == Fighter.S.STAGGER, "Sasuke=%s" % p2.state_name())
 	_check("the player who kept it is free to act",
-		p1.state != Fighter.S.STAGGER and p1.state != Fighter.S.TRADE,
+		p1.state != Fighter.S.STAGGER and p1.state != Fighter.S.RAPID,
 		"Naruto=%s" % p1.state_name())
 	await _shot("t3_stagger")
 

@@ -37,6 +37,18 @@ func shake(power: float, time: float) -> void:
 	_shake = maxf(_shake, time)
 
 
+func kick(dir: Vector2, power: float) -> void:
+	## A sharp directional shove, not a tremble: the camera snaps one way and
+	## springs back.  Used by the rapid clash so each exchange reads as a
+	## distinct impact rather than a rumble.
+	_kick = dir.normalized() * power
+	_kick_life = 1.0
+
+
+var _kick := Vector2.ZERO
+var _kick_life := 0.0
+
+
 func _process(delta: float) -> void:
 	if _targets.is_empty():
 		return
@@ -64,10 +76,15 @@ func _process(delta: float) -> void:
 	global_position = global_position.lerp(target, clampf(follow_speed * delta, 0.0, 1.0))
 	zoom = zoom.lerp(Vector2(want_zoom, want_zoom), clampf(follow_speed * delta, 0.0, 1.0))
 
+	var off := Vector2.ZERO
 	if _shake > 0.0:
 		_shake -= delta
 		var amp := _shake_power * (_shake / 0.25)
-		offset = Vector2(randf_range(-amp, amp), randf_range(-amp, amp))
+		off += Vector2(randf_range(-amp, amp), randf_range(-amp, amp))
 		if _shake <= 0.0:
-			offset = Vector2.ZERO
 			_shake_power = 0.0
+	if _kick_life > 0.0:
+		_kick_life = maxf(0.0, _kick_life - delta * 9.0)
+		# snap out, spring back
+		off += _kick * sin(_kick_life * PI) * _kick_life
+	offset = off

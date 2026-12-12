@@ -151,8 +151,8 @@ func _resolve_rapid_clash() -> bool:
 	var toward := signf(p2.global_position.x - p1.global_position.x)
 	if is_zero_approx(toward):
 		toward = 1.0
-	p1.enter_rapid_clash(-toward)
-	p2.enter_rapid_clash(toward)
+	p1.enter_rapid_clash(-toward, _beat_len)
+	p2.enter_rapid_clash(toward, _beat_len)
 	_mark_rapid_beat()
 	return true
 
@@ -185,8 +185,8 @@ func _tick_rapid_beat() -> void:
 		var toward2 := signf(p2.global_position.x - p1.global_position.x)
 		if is_zero_approx(toward2):
 			toward2 = 1.0
-		p1.rapid_beat_again(-toward2)
-		p2.rapid_beat_again(toward2)
+		p1.rapid_beat_again(-toward2, _beat_len)
+		p2.rapid_beat_again(toward2, _beat_len)
 		_mark_rapid_beat()
 		return
 

@@ -121,6 +121,22 @@ func run_tests() -> void:
 	_check("nobody takes damage in the lock",
 		p1.health == p1.max_health and p2.health == p2.max_health,
 		"hp %d / %d" % [p1.health, p2.health])
+	_check("the clash holds the attack animation, not a block pose",
+		p1.state_name() != "guard" and p2.state_name() != "guard",
+		"p1=%s p2=%s" % [p1.state_name(), p2.state_name()])
+
+	# The swing has to keep running for the whole exchange: a short attack
+	# animation would otherwise finish early and freeze mid-clash.
+	var seen_frames := {}
+	var stalled := 0
+	for i in 20:
+		await get_tree().physics_frame
+		seen_frames[p1.anim_frame()] = true
+		if not p1.anim_playing():
+			stalled += 1
+	_check("the attack animation keeps running through the clash",
+		stalled == 0 and seen_frames.size() >= 2,
+		"%d frames seen, stalled on %d ticks" % [seen_frames.size(), stalled])
 	await _shot("t1_lock")
 
 	# --- holding the rhythm keeps it going, and it speeds up ----------------

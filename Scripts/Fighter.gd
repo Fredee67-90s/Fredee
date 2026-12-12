@@ -82,7 +82,6 @@ var _clash_dir := 0.0              ## which way this fighter gets thrown
 ## its own state, its own push, and it holds the character's own attack
 ## animation rather than any brace pose.
 var rapid_push := 90.0             ## the small shove as blades intercept
-var rapid_swing_speed := 2.4       ## how fast the swing replays per beat
 var stagger_time := 48             ## ticks the player who lost the beat is open
 var rapid_press := false           ## attack pressed - read and cleared by Stage
 var _rapid_anim := ""              ## the attack being exchanged
@@ -536,7 +535,7 @@ func _tick_knockdown(delta: float) -> void:
 
 
 # ---------------------------------------------------------------- attack trade
-func enter_rapid_clash(push: float) -> void:
+func enter_rapid_clash(push: float, beat_ticks: int) -> void:
 	## Blades caught against each other.  The pose is this character's own
 	## attack - the move being intercepted - not a block and not the sprint
 	## clash brace.  The stage holds the state and judges the rhythm.
@@ -550,25 +549,28 @@ func enter_rapid_clash(push: float) -> void:
 	velocity.x = push * rapid_push
 	if is_on_floor():
 		velocity.y = 0.0
-	_swing_again()
+	_swing_again(beat_ticks)
 	state_changed.emit(_rapid_anim)
 
 
-func _swing_again() -> void:
-	## Replay the swing fast: the pair are trading blows, not posing.
+func _swing_again(beat_ticks: int) -> void:
+	## One complete swing per beat.  Fitting the animation to the beat means
+	## it never stalls on its last frame waiting for the exchange, and it
+	## speeds up on its own as the beat tightens.
 	_current_anim = _rapid_anim
 	_sprite.play(_rapid_anim)
 	_sprite.frame = 0
-	_sprite.speed_scale = rapid_swing_speed
+	_sprite.frame_progress = 0.0
 	_apply_offset(_rapid_anim)
+	_fit_animation_to(_rapid_anim, maxi(beat_ticks, 1))
 
 
-func rapid_beat_again(push: float) -> void:
-	## Another exchange: shove again and swing again.
+func rapid_beat_again(push: float, beat_ticks: int) -> void:
+	## Another exchange: shove again and keep swinging.
 	state_ticks = 0
 	rapid_press = false
 	velocity.x = push * rapid_push * 0.8
-	_swing_again()
+	_swing_again(beat_ticks)
 
 
 func rapid_win() -> void:
@@ -595,8 +597,14 @@ func rapid_lose() -> void:
 
 
 func _tick_rapid(delta: float) -> void:
-	## Held by the stage for the length of the beat.
+	## Held by the stage for the length of the beat.  The swing must never
+	## stop while the clash is up: a short attack animation would otherwise
+	## finish early and leave the character frozen mid-exchange.
 	velocity.x = move_toward(velocity.x, 0.0, decel * 1.2 * delta)
+	if not _sprite.is_playing():
+		_sprite.play(_rapid_anim)
+		_sprite.frame = 0
+		_sprite.frame_progress = 0.0
 
 
 func _tick_stagger(delta: float) -> void:
@@ -801,6 +809,14 @@ func _apply_offset(anim: String) -> void:
 	var below_floor: int = lib.ground_offsets.get(anim, 2)
 	_sprite.centered = false
 	_sprite.offset = Vector2(-size.x * 0.5, -(size.y - below_floor))
+
+
+func anim_playing() -> bool:
+	return _sprite.is_playing()
+
+
+func anim_frame() -> int:
+	return _sprite.frame
 
 
 func state_name() -> String:

@@ -9,6 +9,8 @@ var _combo := {"left": 0, "right": 0}
 var _combo_timer := {"left": 0.0, "right": 0.0}
 var _trade := 0
 var _trade_timer := 0.0
+var _won := ""
+var _won_timer := 0.0
 
 const BAR_W := 248.0
 const BAR_H := 12.0
@@ -33,7 +35,16 @@ func note_trade(streak: int) -> void:
 	_trade_timer = 0.9
 
 
+func note_clash_won(name: String) -> void:
+	_won = name
+	_won_timer = 1.1
+
+
 func _process(delta: float) -> void:
+	if _won_timer > 0.0:
+		_won_timer -= delta
+		if _won_timer <= 0.0:
+			_won = ""
 	if _trade_timer > 0.0:
 		_trade_timer -= delta
 		if _trade_timer <= 0.0:
@@ -54,6 +65,7 @@ func _draw() -> void:
 	_draw_combo("left", Vector2(24, 54), false)
 	_draw_combo("right", Vector2(616, 54), true)
 	_draw_trade()
+	_draw_clash_won()
 
 
 func _draw_side(f: Fighter, pos: Vector2, mirror: bool) -> void:
@@ -111,3 +123,17 @@ func _draw_trade() -> void:
 		Color(0, 0, 0, 0.65 * fade))
 	draw_string(font, p, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, size,
 		Color(1.0, 0.97, 0.75, fade))
+
+
+func _draw_clash_won() -> void:
+	if _won == "":
+		return
+	var font := ThemeDB.fallback_font
+	var txt := "%s BREAKS THROUGH" % _won.to_upper()
+	var fade: float = clampf(_won_timer / 1.1, 0.0, 1.0)
+	var w := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+	var p := Vector2(320 - w * 0.5, 50)
+	draw_string(font, p + Vector2(1, 1), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 15,
+		Color(0, 0, 0, 0.7 * fade))
+	draw_string(font, p, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 15,
+		Color(1.0, 0.55, 0.35, fade))

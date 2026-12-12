@@ -20,6 +20,13 @@ extends Node2D
 ## sprint clash this has no limit - it repeats for as long as the two keep
 ## throwing the same move at each other.
 @export var trades_enabled := true
+## The clash is a rhythm contest.  Each beat both players have to hit the
+## attack button inside the window; the beat then shortens, so an exchange
+## gets harder the longer it runs and someone eventually slips.
+@export var beat_start := 26        ## ticks in the first beat
+@export var beat_min := 13          ## it never gets tighter than this
+@export var beat_step := 2          ## ticks removed per exchange
+@export var beat_open := 0.40       ## pressing before this fraction is early
 
 const FIGHTER := preload("res://Scenes/Fighter.tscn")
 const HIT_SPARK := preload("res://Scripts/HitSpark.gd")
@@ -35,9 +42,15 @@ var _clash_tremble := 0
 var _clash_spent := false
 var _trade_streak := 0
 var _trade_cool := 0
+var _beat_on := false
+var _beat_len := 0
+var _beat_tick := 0
+var _hit_beat := {1: false, 2: false}
+var _missed_beat := {1: false, 2: false}
 
 signal clashed(at: Vector2)
 signal traded(at: Vector2, streak: int)
+signal clash_broken(winner: Fighter)
 
 
 func _ready() -> void:
@@ -79,7 +92,9 @@ func _physics_process(_delta: float) -> void:
 	if hi < lo:
 		lo = stage_left
 		hi = stage_right
-	if not _resolve_trade():
+	if _beat_on:
+		_tick_beat()
+	elif not _resolve_trade():
 		_resolve_hits()
 	if not _resolve_clash():
 		_resolve_pushboxes(lo, hi)
@@ -124,15 +139,75 @@ func _resolve_trade() -> bool:
 	if not reaches:
 		return false
 
-	_trade_streak = _trade_streak + 1 if _trade_cool > 0 else 1
-	_trade_cool = 40
+	_trade_streak = 1
+	_beat_on = true
+	_beat_len = beat_start
+	_beat_tick = 0
+	_hit_beat = {1: false, 2: false}
+	_missed_beat = {1: false, 2: false}
 	var toward := signf(p2.global_position.x - p1.global_position.x)
 	if is_zero_approx(toward):
 		toward = 1.0
-	p1.attack_trade(-toward)
-	p2.attack_trade(toward)
+	p1.enter_clash_lock(-toward)
+	p2.enter_clash_lock(toward)
+	_mark_beat()
+	return true
 
-	# Each exchange in a row reads a little louder than the last.
+
+func _tick_beat() -> void:
+	## One exchange of the lock.  Each player has to press attack inside the
+	## window; pressing early counts against them just as missing does.
+	_beat_tick += 1
+	var opens := int(float(_beat_len) * beat_open)
+	for who in [1, 2]:
+		var f: Fighter = p1 if who == 1 else p2
+		if f.clash_press:
+			f.clash_press = false
+			if _beat_tick >= opens:
+				_hit_beat[who] = true
+			else:
+				_missed_beat[who] = true
+	if _beat_tick < _beat_len:
+		return
+
+	var p1_kept: bool = _hit_beat[1] and not _missed_beat[1]
+	var p2_kept: bool = _hit_beat[2] and not _missed_beat[2]
+	if p1_kept and p2_kept:
+		# Both held the rhythm: clash again, a little faster this time.
+		_trade_streak += 1
+		_beat_len = maxi(beat_min, _beat_len - beat_step)
+		_beat_tick = 0
+		_hit_beat = {1: false, 2: false}
+		_missed_beat = {1: false, 2: false}
+		var toward2 := signf(p2.global_position.x - p1.global_position.x)
+		if is_zero_approx(toward2):
+			toward2 = 1.0
+		p1.clash_beat_again(-toward2)
+		p2.clash_beat_again(toward2)
+		_mark_beat()
+		return
+
+	_beat_on = false
+	_trade_cool = 40
+	if p1_kept == p2_kept:
+		# Neither of them kept it: the lock just breaks, nobody punished.
+		p1.clash_win()
+		p2.clash_win()
+		clash_broken.emit(null)
+		return
+	var winner: Fighter = p1 if p1_kept else p2
+	var loser: Fighter = p2 if p1_kept else p1
+	winner.clash_win()
+	loser.clash_lose()
+	if _cam:
+		_cam.shake(4.0, 0.2)
+	if _hud:
+		_hud.note_clash_won(winner.character_name)
+	clash_broken.emit(winner)
+
+
+func _mark_beat() -> void:
+	## The marker for one exchange: it reads louder the longer the run goes.
 	var step: float = minf(float(_trade_streak), 6.0) / 6.0
 	var mid := Vector2((p1.global_position.x + p2.global_position.x) * 0.5,
 		(p1.global_position.y + p2.global_position.y) * 0.5 - 34.0)
@@ -146,7 +221,22 @@ func _resolve_trade() -> bool:
 	if _hud:
 		_hud.note_trade(_trade_streak)
 	traded.emit(mid, _trade_streak)
-	return true
+
+
+func beat_active() -> bool:
+	return _beat_on
+
+
+func beat_tick() -> int:
+	return _beat_tick
+
+
+func beat_len() -> int:
+	return _beat_len
+
+
+func beat_opens_at() -> int:
+	return int(float(_beat_len) * beat_open)
 
 
 func trade_streak() -> int:

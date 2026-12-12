@@ -11,7 +11,7 @@ signal state_changed(new_state: String)
 signal took_hit(damage: int, blocked: bool)
 signal attack_started(attack_id: String)
 
-enum S { IDLE, WALK, RUN, JUMP, FALL, LAND, DASH, AIR_DASH, GUARD, ATTACK, HURT, KNOCKDOWN, GUARD_BREAK, CLASH, TRADE }
+enum S { IDLE, WALK, RUN, JUMP, FALL, LAND, DASH, AIR_DASH, GUARD, ATTACK, HURT, KNOCKDOWN, GUARD_BREAK, CLASH, TRADE, STAGGER }
 
 const STATE_ANIM := {
 	S.IDLE: "idle", S.WALK: "walk", S.RUN: "run",
@@ -78,10 +78,9 @@ var _clash_dir := 0.0              ## which way this fighter gets thrown
 ## Attack trade: two identical attacks meeting in the air between the pair.
 ## Short, repeatable, and cancellable straight back into another attack, so
 ## two players trading the same move keep trading it.
-var trade_freeze := 7              ## ticks held on the clash itself
 var trade_push := 110.0            ## a nudge apart, not a throw
-var trade_hold := 13               ## ticks of brace before acting again
-var trade_cancel := 4              ## ticks into the brace you may swing again
+var stagger_time := 48             ## ticks the player who lost the beat is open
+var clash_press := false           ## attack pressed - read and cleared by Stage
 var state_ticks := 0
 var combo_hits := 0                ## hits taken in the current combo
 
@@ -152,6 +151,7 @@ func _held(action: String) -> bool:
 func _physics_process(delta: float) -> void:
 	if _pressed("attack"):
 		_buffered_attack = 12
+		clash_press = true
 
 	if hitstop > 0:
 		# Freeze during hit-stop: the input buffer and the counter window do not
@@ -192,6 +192,8 @@ func _physics_process(delta: float) -> void:
 			_tick_clash(delta)
 		S.TRADE:
 			_tick_trade(delta)
+		S.STAGGER:
+			_tick_stagger(delta)
 		_:
 			_tick_free(delta)
 
@@ -529,17 +531,16 @@ func _tick_knockdown(delta: float) -> void:
 
 
 # ---------------------------------------------------------------- attack trade
-func attack_trade(push: float) -> void:
-	## Two matching attacks met.  Neither lands: both are knocked back a
-	## little and can swing again almost at once.
+func enter_clash_lock(push: float) -> void:
+	## Locked blade to blade.  The stage holds this state and decides who
+	## kept the rhythm; nothing here releases it on its own.
 	hit_consumed = true
 	attack_id = ""
 	attack_data = {}
 	var anim := "guard" if lib.has_state("guard") else "idle"
 	state = S.TRADE
 	state_ticks = 0
-	_timer = float(trade_hold) / 60.0
-	hitstop = trade_freeze
+	clash_press = false
 	velocity.x = push * trade_push
 	if is_on_floor():
 		velocity.y = 0.0
@@ -550,14 +551,47 @@ func attack_trade(push: float) -> void:
 	state_changed.emit(anim)
 
 
+func clash_beat_again(push: float) -> void:
+	## Another exchange in the same lock: shove again and restate the brace.
+	state_ticks = 0
+	clash_press = false
+	velocity.x = push * trade_push * 0.7
+	_sprite.play(_current_anim)
+	_sprite.frame = 0
+
+
+func clash_win() -> void:
+	## Free, and facing someone who is not.
+	_restore_speed()
+	_set_state(S.IDLE if is_on_floor() else S.FALL, true)
+
+
+func clash_lose() -> void:
+	## Missed the beat: wide open until the stagger runs out.
+	var anim := "hurt_heavy2"
+	if not lib.has_state(anim):
+		anim = "hurt_heavy" if lib.has_state("hurt_heavy") else "hurt"
+	attack_id = ""
+	state = S.STAGGER
+	state_ticks = 0
+	_timer = float(stagger_time) / 60.0
+	_current_anim = anim
+	_restore_speed()
+	_sprite.play(anim)
+	_apply_offset(anim)
+	_fit_animation_to(anim, stagger_time)
+	state_changed.emit(anim)
+
+
 func _tick_trade(delta: float) -> void:
+	## Held by the stage for the length of the beat.
+	velocity.x = move_toward(velocity.x, 0.0, decel * 1.2 * delta)
+
+
+func _tick_stagger(delta: float) -> void:
 	_timer -= delta
-	velocity.x = move_toward(velocity.x, 0.0, decel * 0.8 * delta)
-	# Swing again out of the brace: this is what keeps a trade going.
-	if _buffered_attack > 0 and state_ticks >= trade_cancel:
-		_buffered_attack = 0
-		if _try_attack(_axis(), is_on_floor()):
-			return
+	if is_on_floor():
+		velocity.x = move_toward(velocity.x, 0.0, decel * 0.5 * delta)
 	if _timer <= 0.0:
 		_restore_speed()
 		_set_state(S.IDLE if is_on_floor() else S.FALL, true)
@@ -691,7 +725,7 @@ func _fit_animation_to(anim: String, ticks: int) -> void:
 
 
 func _update_facing() -> void:
-	if state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH, S.TRADE]:
+	if state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH, S.TRADE, S.STAGGER]:
 		_sprite.flip_h = facing < 0
 		return
 	var want := facing
@@ -763,4 +797,4 @@ func state_name() -> String:
 
 
 func is_busy() -> bool:
-	return state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH, S.TRADE]
+	return state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH, S.TRADE, S.STAGGER]

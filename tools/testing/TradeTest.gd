@@ -1,6 +1,7 @@
 extends Node
-## Attack trades: two players throwing the same move at each other clash
-## instead of trading damage, over and over for as long as they keep it up.
+## Attack clash: two players throwing the same move lock blades, and the
+## lock becomes a rhythm contest.  Keep hitting the beat and it continues;
+## miss it and you are staggered while the other player is free to punish.
 
 const SHOT_DIR := "/tmp/claude-0/s/911959872998/scratchpad/shots"
 
@@ -73,68 +74,122 @@ func _mash(times: int, gap_ticks: int) -> int:
 	return seen
 
 
-func run_tests() -> void:
-	var p1 := stage.p1
-	var p2 := stage.p2
+## Hold the rhythm for one beat.  Waits for the window to open, taps, then
+## rides out the rest of the beat.
+func _keep_beat(who: Array) -> void:
+	while stage.beat_active() and stage.beat_tick() < stage.beat_opens_at():
+		await get_tree().physics_frame
+	if not stage.beat_active():
+		return
+	for p in who:
+		Input.action_press("%s_attack" % p)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	for p in who:
+		Input.action_release("%s_attack" % p)
+	var guard := 0
+	var was := stage.beat_tick()
+	while stage.beat_active() and stage.beat_tick() >= was and guard < 60:
+		await get_tree().physics_frame
+		guard += 1
 
-	# --- the same attack from both sides clashes ----------------------------
-	await _reset(50.0)
+
+func _start_clash() -> bool:
 	Input.action_press("p1_attack")
 	Input.action_press("p2_attack")
 	await _steps(2)
 	_release_all()
-	var traded := false
-	for i in 24:
+	for i in 26:
 		await get_tree().physics_frame
-		if p1.state == Fighter.S.TRADE or p2.state == Fighter.S.TRADE:
-			traded = true
-			break
-	_check("matching attacks clash instead of landing", traded,
+		if stage.beat_active():
+			return true
+	return false
+
+
+func run_tests() -> void:
+	var p1 := stage.p1
+	var p2 := stage.p2
+
+	# --- matching attacks lock, they do not trade damage --------------------
+	await _reset(50.0)
+	var locked := await _start_clash()
+	_check("matching attacks lock into a clash", locked,
 		"p1=%s p2=%s" % [p1.state_name(), p2.state_name()])
-	_check("both fighters are thrown into the clash",
+	_check("both are held in the lock",
 		p1.state == Fighter.S.TRADE and p2.state == Fighter.S.TRADE,
 		"p1=%s p2=%s" % [p1.state_name(), p2.state_name()])
-	_check("a clash costs neither of them health",
+	_check("nobody takes damage in the lock",
 		p1.health == p1.max_health and p2.health == p2.max_health,
 		"hp %d / %d" % [p1.health, p2.health])
-	_check("a clash does not build a combo",
-		p1.combo_hits == 0 and p2.combo_hits == 0,
-		"combo %d / %d" % [p1.combo_hits, p2.combo_hits])
-	_check("the clash shows on the HUD", stage.trade_streak() >= 1,
+	await _shot("t1_lock")
+
+	# --- holding the rhythm keeps it going, and it speeds up ----------------
+	var first_len := stage.beat_len()
+	for i in 4:
+		await _keep_beat(["p1", "p2"])
+	_check("both keeping the rhythm continue the clash", stage.beat_active(),
+		"streak %d, still locked" % stage.trade_streak())
+	_check("the clash counts up as it runs", stage.trade_streak() >= 4,
 		"streak %d" % stage.trade_streak())
-	await _shot("t1_trade")
-
-	# --- and it nudges them apart, without throwing them ---------------------
-	var gap_before: float = absf(p2.global_position.x - p1.global_position.x)
-	await _steps(10)
-	var gap_after: float = absf(p2.global_position.x - p1.global_position.x)
-	_check("a clash nudges them apart",
-		gap_after > gap_before and gap_after < gap_before + 70.0,
-		"%.0f -> %.0f px" % [gap_before, gap_after])
-
-	# --- they can swing again straight out of it ----------------------------
-	_check("they recover fast enough to swing again",
-		p1.state != Fighter.S.TRADE or p1.state_ticks >= p1.trade_cancel,
-		"state=%s" % p1.state_name())
-	await _steps(30)
-
-	# --- keeping it up keeps it clashing ------------------------------------
-	await _reset(50.0)
-	var count := await _mash(5, 16)
-	_check("spamming the same attack clashes again and again", count >= 3,
-		"%d clashes in 5 exchanges" % count)
-	_check("a run of clashes still costs no health",
+	_check("each exchange is tighter than the last",
+		stage.beat_len() < first_len,
+		"beat %d -> %d ticks" % [first_len, stage.beat_len()])
+	_check("still no damage after a long exchange",
 		p1.health == p1.max_health and p2.health == p2.max_health,
 		"hp %d / %d" % [p1.health, p2.health])
-	_check("the streak counts the run up", stage.trade_streak() >= 3,
-		"streak %d" % stage.trade_streak())
-	await _shot("t2_trade_streak")
+	await _shot("t2_rhythm")
+
+	# --- one of them misses the beat ----------------------------------------
+	await _keep_beat(["p1"])             # Naruto keeps it, Sasuke does nothing
+	_check("missing the beat ends the clash", not stage.beat_active(),
+		"beat_active=%s" % str(stage.beat_active()))
+	_check("the player who missed is staggered",
+		p2.state == Fighter.S.STAGGER, "Sasuke=%s" % p2.state_name())
+	_check("the player who kept it is free to act",
+		p1.state != Fighter.S.STAGGER and p1.state != Fighter.S.TRADE,
+		"Naruto=%s" % p1.state_name())
+	await _shot("t3_stagger")
+
+	# --- and that is a real opening -----------------------------------------
+	var hp_before := p2.health
+	Input.action_press("p1_attack")
+	await _steps(2)
+	Input.action_release("p1_attack")
+	await _steps(16)
+	_check("the winner can punish the stagger", p2.health < hp_before,
+		"Sasuke hp %d -> %d" % [hp_before, p2.health])
 	_release_all()
-	await _steps(40)
+	await _steps(70)
+
+	# --- mashing early is not rhythm ----------------------------------------
+	await _reset(50.0)
+	locked = await _start_clash()
+	if locked:
+		Input.action_press("p1_attack")   # Naruto mashes immediately
+		await _steps(2)
+		Input.action_release("p1_attack")
+		await _keep_beat(["p2"])          # Sasuke waits for the window
+	_check("pressing too early counts as missing the beat",
+		locked and p1.state == Fighter.S.STAGGER,
+		"Naruto=%s Sasuke=%s" % [p1.state_name(), p2.state_name()])
+	_release_all()
+	await _steps(80)
+
+	# --- if neither keeps it, nobody is punished ----------------------------
+	await _reset(50.0)
+	locked = await _start_clash()
+	var guard := 0
+	while stage.beat_active() and guard < 80:
+		await get_tree().physics_frame
+		guard += 1
+	_check("if neither keeps the rhythm the lock just breaks",
+		locked and p1.state != Fighter.S.STAGGER and p2.state != Fighter.S.STAGGER,
+		"p1=%s p2=%s" % [p1.state_name(), p2.state_name()])
+	await _steps(30)
 
 	# --- different attacks are not a clash ----------------------------------
 	await _reset(50.0)
-	Input.action_press("p2_up")          # Sasuke throws his launcher instead
+	Input.action_press("p2_up")
 	await _steps(2)
 	Input.action_press("p1_attack")
 	Input.action_press("p2_attack")
@@ -144,7 +199,7 @@ func run_tests() -> void:
 	var clashed := false
 	for i in 30:
 		await get_tree().physics_frame
-		if p1.state == Fighter.S.TRADE or p2.state == Fighter.S.TRADE:
+		if stage.beat_active():
 			clashed = true
 			break
 	_release_all()
@@ -164,7 +219,7 @@ func run_tests() -> void:
 	_check("an unanswered attack still lands", p2.health < p2.max_health,
 		"Sasuke hp=%d" % p2.health)
 
-	print("\n==== TRADE TEST ====")
+	print("\n==== CLASH RHYTHM TEST ====")
 	for r in results:
 		print(r)
 	print("==== %d checks, %d failed ====" % [results.size(), failures])

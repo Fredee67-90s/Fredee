@@ -11,13 +11,13 @@ signal state_changed(new_state: String)
 signal took_hit(damage: int, blocked: bool)
 signal attack_started(attack_id: String)
 
-enum S { IDLE, WALK, RUN, JUMP, FALL, LAND, DASH, AIR_DASH, GUARD, ATTACK, HURT, KNOCKDOWN, GUARD_BREAK, CLASH }
+enum S { IDLE, WALK, RUN, JUMP, FALL, LAND, DASH, AIR_DASH, GUARD, ATTACK, HURT, KNOCKDOWN, GUARD_BREAK, CLASH, TRADE }
 
 const STATE_ANIM := {
 	S.IDLE: "idle", S.WALK: "walk", S.RUN: "run",
 	S.JUMP: "jump_rise", S.FALL: "jump_fall", S.LAND: "land",
 	S.DASH: "dash", S.AIR_DASH: "air_dash", S.GUARD: "guard",
-	S.CLASH: "guard",
+	S.CLASH: "guard", S.TRADE: "guard",
 }
 
 @export var character_name: String = "Naruto"
@@ -75,6 +75,13 @@ var clash_recoil := 26             ## ticks of recoil before they can act
 var clash_freeze := 110            ## ticks locked still before breaking apart
 var clash_lock := 0                ## cooldown so one run-in clashes once
 var _clash_dir := 0.0              ## which way this fighter gets thrown
+## Attack trade: two identical attacks meeting in the air between the pair.
+## Short, repeatable, and cancellable straight back into another attack, so
+## two players trading the same move keep trading it.
+var trade_freeze := 7              ## ticks held on the clash itself
+var trade_push := 110.0            ## a nudge apart, not a throw
+var trade_hold := 13               ## ticks of brace before acting again
+var trade_cancel := 4              ## ticks into the brace you may swing again
 var state_ticks := 0
 var combo_hits := 0                ## hits taken in the current combo
 
@@ -183,6 +190,8 @@ func _physics_process(delta: float) -> void:
 			_tick_knockdown(delta)
 		S.CLASH:
 			_tick_clash(delta)
+		S.TRADE:
+			_tick_trade(delta)
 		_:
 			_tick_free(delta)
 
@@ -519,6 +528,41 @@ func _tick_knockdown(delta: float) -> void:
 		_set_state(S.IDLE, true)
 
 
+# ---------------------------------------------------------------- attack trade
+func attack_trade(push: float) -> void:
+	## Two matching attacks met.  Neither lands: both are knocked back a
+	## little and can swing again almost at once.
+	hit_consumed = true
+	attack_id = ""
+	attack_data = {}
+	var anim := "guard" if lib.has_state("guard") else "idle"
+	state = S.TRADE
+	state_ticks = 0
+	_timer = float(trade_hold) / 60.0
+	hitstop = trade_freeze
+	velocity.x = push * trade_push
+	if is_on_floor():
+		velocity.y = 0.0
+	_current_anim = anim
+	_restore_speed()
+	_sprite.play(anim)
+	_apply_offset(anim)
+	state_changed.emit(anim)
+
+
+func _tick_trade(delta: float) -> void:
+	_timer -= delta
+	velocity.x = move_toward(velocity.x, 0.0, decel * 0.8 * delta)
+	# Swing again out of the brace: this is what keeps a trade going.
+	if _buffered_attack > 0 and state_ticks >= trade_cancel:
+		_buffered_attack = 0
+		if _try_attack(_axis(), is_on_floor()):
+			return
+	if _timer <= 0.0:
+		_restore_speed()
+		_set_state(S.IDLE if is_on_floor() else S.FALL, true)
+
+
 # --------------------------------------------------------------- sprint clash
 func sprint_dir() -> float:
 	## Which way this fighter is sprinting, or 0 if it is not a sprint.
@@ -647,7 +691,7 @@ func _fit_animation_to(anim: String, ticks: int) -> void:
 
 
 func _update_facing() -> void:
-	if state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH]:
+	if state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH, S.TRADE]:
 		_sprite.flip_h = facing < 0
 		return
 	var want := facing
@@ -719,4 +763,4 @@ func state_name() -> String:
 
 
 func is_busy() -> bool:
-	return state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH]
+	return state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH, S.TRADE]

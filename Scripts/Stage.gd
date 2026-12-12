@@ -16,6 +16,10 @@ extends Node2D
 ## A sprint clash is a one-off moment, not a move: it can happen a single
 ## time per match.  reset_clash() re-arms it when a new match starts.
 @export var clash_once_per_match := true
+## Attack trade: matching attacks meeting cancel each other out.  Unlike the
+## sprint clash this has no limit - it repeats for as long as the two keep
+## throwing the same move at each other.
+@export var trades_enabled := true
 
 const FIGHTER := preload("res://Scenes/Fighter.tscn")
 const HIT_SPARK := preload("res://Scripts/HitSpark.gd")
@@ -29,8 +33,11 @@ var _hud: Hud
 var _hitstop := 0
 var _clash_tremble := 0
 var _clash_spent := false
+var _trade_streak := 0
+var _trade_cool := 0
 
 signal clashed(at: Vector2)
+signal traded(at: Vector2, streak: int)
 
 
 func _ready() -> void:
@@ -72,7 +79,8 @@ func _physics_process(_delta: float) -> void:
 	if hi < lo:
 		lo = stage_left
 		hi = stage_right
-	_resolve_hits()
+	if not _resolve_trade():
+		_resolve_hits()
 	if not _resolve_clash():
 		_resolve_pushboxes(lo, hi)
 	if _clash_tremble > 0:
@@ -86,6 +94,63 @@ func _physics_process(_delta: float) -> void:
 		_debug.text = "%s  %s hp=%d gd=%d  |  %s  %s hp=%d gd=%d" % [
 			p1.character_name, p1.state_name(), p1.health, int(p1.guard_meter),
 			p2.character_name, p2.state_name(), p2.health, int(p2.guard_meter)]
+
+
+func _resolve_trade() -> bool:
+	## Both swinging the same move, both in range: the attacks cancel out.
+	## Nobody is hurt, both are nudged back, and both can swing again almost
+	## at once - so a pair mashing the same button keep clashing.
+	if _trade_cool > 0:
+		_trade_cool -= 1
+	if not trades_enabled or p1 == null or p2 == null:
+		return false
+	if p1.attack_id == "" or p1.attack_id != p2.attack_id:
+		return false
+	# Both have to be mid-attack, but NOT both active on the same tick: the
+	# two characters have different startups, so the faster move would always
+	# land first and knock the other out of his swing before they could meet.
+	# It is a clash when either blade reaches while the other is still
+	# committed to the same move.
+	if p1.state != Fighter.S.ATTACK or p2.state != Fighter.S.ATTACK:
+		return false
+	if p1.hit_consumed or p2.hit_consumed:
+		return false
+	var h1 := p1.active_hitbox()
+	var h2 := p2.active_hitbox()
+	var reaches: bool = (h1.size != Vector2.ZERO
+			and (h1.intersects(p2.hurtbox()) or (h2.size != Vector2.ZERO and h1.intersects(h2))))
+	if not reaches:
+		reaches = h2.size != Vector2.ZERO and h2.intersects(p1.hurtbox())
+	if not reaches:
+		return false
+
+	_trade_streak = _trade_streak + 1 if _trade_cool > 0 else 1
+	_trade_cool = 40
+	var toward := signf(p2.global_position.x - p1.global_position.x)
+	if is_zero_approx(toward):
+		toward = 1.0
+	p1.attack_trade(-toward)
+	p2.attack_trade(toward)
+
+	# Each exchange in a row reads a little louder than the last.
+	var step: float = minf(float(_trade_streak), 6.0) / 6.0
+	var mid := Vector2((p1.global_position.x + p2.global_position.x) * 0.5,
+		(p1.global_position.y + p2.global_position.y) * 0.5 - 34.0)
+	var spark := HIT_SPARK.new()
+	spark.global_position = mid
+	spark.z_index = 21
+	add_child(spark)
+	spark.setup(0.45 + 0.55 * step, false)
+	if _cam:
+		_cam.shake(2.2 + 3.2 * step, 0.12 + 0.06 * step)
+	if _hud:
+		_hud.note_trade(_trade_streak)
+	traded.emit(mid, _trade_streak)
+	return true
+
+
+func trade_streak() -> int:
+	return _trade_streak
 
 
 func _resolve_hits() -> void:

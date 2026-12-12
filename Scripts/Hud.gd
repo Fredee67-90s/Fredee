@@ -7,6 +7,8 @@ var p1: Fighter
 var p2: Fighter
 var _combo := {"left": 0, "right": 0}
 var _combo_timer := {"left": 0.0, "right": 0.0}
+var _trade := 0
+var _trade_timer := 0.0
 
 const BAR_W := 248.0
 const BAR_H := 12.0
@@ -26,7 +28,16 @@ func note_combo(side: String, hits: int) -> void:
 	_combo_timer[side] = 1.4
 
 
+func note_trade(streak: int) -> void:
+	_trade = streak
+	_trade_timer = 0.9
+
+
 func _process(delta: float) -> void:
+	if _trade_timer > 0.0:
+		_trade_timer -= delta
+		if _trade_timer <= 0.0:
+			_trade = 0
 	for k in _combo_timer:
 		if _combo_timer[k] > 0.0:
 			_combo_timer[k] -= delta
@@ -42,6 +53,7 @@ func _draw() -> void:
 	_draw_side(p2, Vector2(640 - 16 - BAR_W, 14), true)
 	_draw_combo("left", Vector2(24, 54), false)
 	_draw_combo("right", Vector2(616, 54), true)
+	_draw_trade()
 
 
 func _draw_side(f: Fighter, pos: Vector2, mirror: bool) -> void:
@@ -81,3 +93,21 @@ func _draw_combo(side: String, pos: Vector2, mirror: bool) -> void:
 	var p := Vector2(pos.x - w if mirror else pos.x, pos.y)
 	draw_string(font, p + Vector2(1, 1), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0, 0, 0, 0.7))
 	draw_string(font, p, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1.0, 0.85, 0.3))
+
+
+func _draw_trade() -> void:
+	## Centre of the screen, growing with the streak, so a long exchange
+	## reads as one escalating thing rather than a row of identical pops.
+	if _trade < 1:
+		return
+	var font := ThemeDB.fallback_font
+	var txt := "CLASH" if _trade < 2 else "CLASH x%d" % _trade
+	var grow: float = minf(float(_trade), 6.0) / 6.0
+	var size := int(16 + 10 * grow)
+	var fade: float = clampf(_trade_timer / 0.9, 0.0, 1.0)
+	var w := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var p := Vector2(320 - w * 0.5, 44 - 6 * grow)
+	draw_string(font, p + Vector2(1, 1), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, size,
+		Color(0, 0, 0, 0.65 * fade))
+	draw_string(font, p, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, size,
+		Color(1.0, 0.97, 0.75, fade))

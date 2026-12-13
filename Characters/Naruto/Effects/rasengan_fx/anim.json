@@ -3,26 +3,26 @@
   "animation": "rasengan_fx",
   "sheet_label": "SPECIAL MOVE 1 (WEAK): RASENGAN - sphere FX",
   "source_band": [
-    2944,
+    2958,
     2993
   ],
   "source_segments": [
     [
-      2944,
+      2958,
       2993
     ]
   ],
   "content_band": [
-    2953,
-    2992
+    2960,
+    2990
   ],
   "loop": true,
-  "fps": 18,
+  "fps": 12,
   "canvas": [
-    35,
-    43
+    32,
+    34
   ],
-  "ground_y": 41,
+  "ground_y": 32,
   "frames": [
     {
       "file": "rasengan_fx_00.png",
@@ -32,45 +32,25 @@
         "w": 23,
         "h": 22
       },
-      "foot_offset": 7
+      "foot_offset": 5
     },
     {
       "file": "rasengan_fx_01.png",
       "src": {
         "x": 35,
-        "y": 2953,
-        "w": 24,
-        "h": 36
+        "y": 2960,
+        "w": 23,
+        "h": 29
       },
-      "foot_offset": 3
+      "foot_offset": 1
     },
     {
       "file": "rasengan_fx_02.png",
       "src": {
-        "x": 60,
-        "y": 2953,
-        "w": 31,
-        "h": 37
-      },
-      "foot_offset": 2
-    },
-    {
-      "file": "rasengan_fx_03.png",
-      "src": {
-        "x": 97,
-        "y": 2961,
-        "w": 30,
-        "h": 29
-      },
-      "foot_offset": 2
-    },
-    {
-      "file": "rasengan_fx_04.png",
-      "src": {
-        "x": 133,
-        "y": 2959,
-        "w": 30,
-        "h": 33
+        "x": 64,
+        "y": 2960,
+        "w": 27,
+        "h": 30
       },
       "foot_offset": 0
     }

@@ -53,23 +53,49 @@ NARUTO = {
                    frames=[(7, 45), (55, 97), (115, 149), (205, 272), (280, 347), (357, 424)]),
     # --- Hit reactions -----------------------------------------------------
     # SPECIAL MOVE 1 (WEAK): RASENGAN - label read at y2698.
-    # Drawn across two rows: the charge (10 frames, the clone helps shape the
-    # sphere) then the strike and recovery (7 frames).  Kept in sheet order.
-    "rasengan": dict(folder="SpecialMoves", label="SPECIAL MOVE 1 (WEAK): RASENGAN",
-        band=(2739, 2806), loop=False, fps=14, align="feet",
+    # The label covers TWO complete versions of the move, not one sequence:
+    #   row 1 x11-322   a clone stands with him and shapes the sphere (4)
+    #   row 1 x358-757  he charges in holding it (6)
+    #   row 2 x18-335   the thrust (4)
+    #   row 2 x364-537  front-on, both hands cupped: he forms it alone (3)
+    # So the clone version is charge+run+thrust and the solo version is the
+    # front-on charge plus the same thrust.  Both end on the shared strike
+    # frames; nothing is reordered within a row.
+    "rasengan_clone": dict(folder="SpecialMoves",
+        label="SPECIAL MOVE 1 (WEAK): RASENGAN - clone-assisted",
+        band=(2739, 2806), loop=False, fps=16, align="feet",
         segments=[
-            dict(band=(2739, 2806), frames=[(11, 82), (88, 162), (168, 242), (248, 322),
-                                            (358, 418), (431, 484), (501, 553), (561, 621),
-                                            (634, 687), (705, 757)]),
-            dict(band=(2858, 2924), frames=[(18, 76), (82, 163), (169, 250), (256, 335),
-                                            (364, 417), (424, 477), (484, 537)]),
+            # The real Naruto is the RIGHT figure: he is the one left standing
+            # when the clone goes, so the anchor must ignore the clone.
+            dict(band=(2739, 2806), anchor="right", foot_rows=4,
+                 frames=[(11, 82), (88, 162), (168, 242), (248, 322)]),
+            # A run cycle reads best centred: feet-anchoring would swing the
+            # body back and forth by a stride's width each frame.
+            dict(band=(2739, 2806), align="center",
+                 frames=[(358, 418), (431, 484), (501, 553), (561, 621),
+                         (634, 687), (705, 757)]),
+            dict(band=(2858, 2924),
+                 frames=[(18, 76), (82, 163), (169, 250), (256, 335)]),
         ],
         frames=[]),
-    # The blue sphere from the same label's FX row.  The second box holds two
-    # spheres that touch; they are split at the column minimum, x59/60.
+    "rasengan_solo": dict(folder="SpecialMoves",
+        label="SPECIAL MOVE 1 (WEAK): RASENGAN - solo",
+        band=(2858, 2924), loop=False, fps=16, align="feet",
+        segments=[
+            dict(band=(2858, 2924), frames=[(364, 417), (424, 477), (484, 537)]),
+            dict(band=(2858, 2924), frames=[(18, 76), (82, 163), (169, 250), (256, 335)]),
+        ],
+        frames=[]),
+    # The blue sphere from the same label's FX row.  The band starts at 2958,
+    # below the white bracket the artist drew at y2953-2956 to group the two
+    # swirl frames: that mark is an annotation, not artwork.  The second box
+    # holds two spheres that touch; they are split at the column minimum,
+    # x59/60.  The row's last two boxes, x97-127 and x133-163, are open chakra
+    # wisps with no ball - a dissipation set, not part of the held sphere, so
+    # they are left out until there is somewhere to play them.
     "rasengan_fx": dict(folder="Effects", label="SPECIAL MOVE 1 (WEAK): RASENGAN - sphere FX",
-        band=(2944, 2993), loop=True, fps=18, align="center",
-        frames=[(6, 29), (35, 59), (60, 91), (97, 127), (133, 163)]),
+        band=(2958, 2993), loop=True, fps=12, align="center",
+        frames=[(6, 29), (35, 59), (60, 91)]),
     "hurt": dict(folder="Combat", label="TAKING DAMAGE", band=(1048, 1117), loop=False, fps=14,
                  align="feet", frames=[(7, 60), (66, 114)]),
     "hurt_special": dict(folder="Combat", label="TAKING SPECIAL DAMAGE", band=(1048, 1117), loop=False, fps=14,

@@ -26,9 +26,13 @@ func _press(a: String) -> void:
 	await _steps(2)
 	Input.action_release(a)
 
+func _hold(a: String) -> void:
+	Input.action_press(a)
+
 func _release_all() -> void:
 	for p in ["p1", "p2"]:
-		for a in ["left", "right", "up", "down", "jump", "dash", "attack", "guard"]:
+		for a in ["left", "right", "up", "down", "jump", "dash", "attack",
+				  "guard", "special"]:
 			Input.action_release("%s_%s" % [p, a])
 
 func _check(name: String, ok: bool, detail: String) -> void:
@@ -340,36 +344,94 @@ func run_tests() -> void:
 	await _steps(50)
 
 	# --- Rasengan: special move 1 off Naruto's sheet ------------------------
+	# The label covers two complete versions, so both are checked.
 	await _reset(60.0)
-	_check("Naruto has the Rasengan from the sheet",
-		p1.attacks.has("rasengan") and p1.lib.has_state("rasengan"),
-		"17 frames expected, loaded=%s" % str(p1.lib.has_state("rasengan")))
+	_check("Naruto has both Rasengan versions from the sheet",
+		p1.attacks.has("rasengan_solo") and p1.lib.has_state("rasengan_solo")
+		and p1.attacks.has("rasengan_clone") and p1.lib.has_state("rasengan_clone"),
+		"solo=%s clone=%s" % [str(p1.lib.has_state("rasengan_solo")),
+							  str(p1.lib.has_state("rasengan_clone"))])
 	_check("the sphere FX came off the sheet too",
 		p1.lib.has_state("rasengan_fx"), "rasengan_fx loaded")
 	_check("the special is Naruto's alone, not shared",
-		not p2.attacks.has("rasengan"),
-		"Sasuke has it: %s" % str(p2.attacks.has("rasengan")))
+		not p2.attacks.has("rasengan_solo") and not p2.attacks.has("rasengan_clone"),
+		"Sasuke has it: %s" % str(p2.attacks.has("rasengan_solo")))
+
+	# Per-frame timing has to add up to the gameplay timing, or the sprite and
+	# the hitbox drift apart.
+	var timing_ok := true
+	var timing_detail := ""
+	for id in ["rasengan_solo", "rasengan_clone"]:
+		var a: Dictionary = p1.attacks[id]
+		var holds: Array = a.get("holds", [])
+		var sum := 0
+		for h in holds:
+			sum += int(h)
+		var total: int = int(a["startup"]) + int(a["active"]) + int(a["recovery"])
+		var count := p1.lib.sprite_frames.get_frame_count(String(a["anim"]))
+		if sum != total or holds.size() != count:
+			timing_ok = false
+		timing_detail += "%s %d/%d frames %d/%d  " % [id, sum, total, holds.size(), count]
+	_check("each version's frame timing matches its hitbox timing",
+		timing_ok, timing_detail)
 
 	await _press("p1_special")
 	await _steps(4)
-	_check("the special button throws the Rasengan",
-		p1.attack_id == "rasengan" and p1.state_name() == "rasengan",
+	_check("the special button throws the solo Rasengan",
+		p1.attack_id == "rasengan_solo" and p1.state_name() == "rasengan_solo",
 		"attack=%s anim=%s" % [p1.attack_id, p1.state_name()])
-	await _steps(20)
-	_check("the sphere appears while he charges", p1.fx_active(),
+	_check("the sphere appears as he forms it", p1.fx_active(),
 		"fx up at tick %d" % p1.attack_tick)
-	await _shot("c11_rasengan_charge")
+	await _steps(12)
+	await _shot("c11_rasengan_solo_charge")
 	hp_before = p2.health
-	await _steps(45)
-	_check("the Rasengan hits harder than a light attack",
-		p2.health <= hp_before - 100,
+	await _steps(24)
+	_check("the solo Rasengan hits harder than a light attack",
+		p2.health <= hp_before - 80,
 		"Sasuke hp %d -> %d" % [hp_before, p2.health])
-	await _shot("c12_rasengan_hit")
+	await _shot("c12_rasengan_solo_hit")
 	await _steps(40)
 	_check("the sphere is gone once the move ends", not p1.fx_active(),
 		"state=%s" % p1.state_name())
 	_release_all()
 	await _steps(40)
+
+	# --- forward + special is the clone version, and it charges in ----------
+	await _reset(200.0)
+	_hold("p1_right")
+	await _press("p1_special")
+	await _steps(4)
+	_check("forward and special is the clone-assisted Rasengan",
+		p1.attack_id == "rasengan_clone" and p1.state_name() == "rasengan_clone",
+		"attack=%s" % p1.attack_id)
+	await _steps(16)
+	await _shot("c13_rasengan_clone_charge")
+	var x_before := p1.global_position.x
+	await _steps(28)
+	_check("the clone version covers ground while its run frames play",
+		p1.global_position.x - x_before > 70.0,
+		"moved %.0fpx" % (p1.global_position.x - x_before))
+	hp_before = p2.health
+	await _steps(22)
+	_check("the clone Rasengan lands and hits hardest",
+		p2.health <= hp_before - 120,
+		"Sasuke hp %d -> %d" % [hp_before, p2.health])
+	await _shot("c14_rasengan_clone_hit")
+	_release_all()
+	await _steps(70)
+
+	# --- per-frame timing really drives the sprite --------------------------
+	await _reset(60.0)
+	await _press("p1_special")
+	await _steps(2)
+	var f_early := p1.sprite_frame()
+	await _steps(24)
+	var f_mid := p1.sprite_frame()
+	_check("the charge frames hold while the strike frames run",
+		f_early == 0 and f_mid >= 3 and f_mid <= 5,
+		"frame %d at tick 2, frame %d at tick 26" % [f_early, f_mid])
+	_release_all()
+	await _steps(70)
 
 	# --- and a landed normal cancels into it --------------------------------
 	await _reset(56.0)
@@ -379,7 +441,7 @@ func run_tests() -> void:
 	await _press("p1_special")
 	await _steps(4)
 	_check("a connected attack cancels into the special",
-		hit and p1.attack_id == "rasengan",
+		hit and p1.attack_id == "rasengan_solo",
 		"hit=%s then %s" % [str(hit), p1.attack_id])
 	_release_all()
 	await _steps(90)

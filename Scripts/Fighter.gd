@@ -91,6 +91,8 @@ var _launched := false
 var _buffered_attack := 0          ## ticks left on a buffered attack press
 var _buffered_special := 0         ## ticks left on a buffered special press
 var _fx: AnimatedSprite2D = null   ## the move's own effect from the sheet
+var _holds: PackedInt32Array = []  ## tick each attack frame ends on, when the
+                                   ## move sets its own per-frame timing
 
 
 func _ready() -> void:
@@ -210,7 +212,7 @@ func _tick_free(delta: float) -> void:
 
 	if _buffered_special > 0:
 		_buffered_special = 0
-		var sp := _pick_special()
+		var sp := _pick_special(dir)
 		if sp != "" and start_attack(sp):
 			return
 
@@ -306,7 +308,21 @@ func start_attack(id: String) -> bool:
 	_current_anim = anim
 	_sprite.play(anim)
 	_apply_offset(anim)
-	_fit_animation_to(anim, attack_total)
+	# A move whose phases need different speeds - a slow charge, a quick thrust -
+	# lists a tick count per frame instead of being stretched evenly.
+	_holds = PackedInt32Array()
+	var holds: Array = data.get("holds", [])
+	if holds.size() > 0:
+		var at := 0
+		for h in holds:
+			at += int(h)
+			_holds.append(at)
+		attack_total = at
+		_sprite.speed_scale = 1.0
+		_sprite.pause()
+		_sprite.frame = 0
+	else:
+		_fit_animation_to(anim, attack_total)
 	var adv := float(data.get("advance", 0.0))
 	velocity.x = facing * adv
 	if not is_on_floor():
@@ -318,6 +334,11 @@ func start_attack(id: String) -> bool:
 
 func _tick_attack(delta: float) -> void:
 	attack_tick += 1
+	if not _holds.is_empty():
+		var f := 0
+		while f < _holds.size() - 1 and attack_tick >= _holds[f]:
+			f += 1
+		_sprite.frame = f
 	if hit_consumed and attack_tick < attack_total:
 		# Landing a hit cancels the tail of the recovery, so a connected combo
 		# flows instead of pausing between every hit.
@@ -326,12 +347,27 @@ func _tick_attack(delta: float) -> void:
 		var cancel_at := startup + active + int(attack_data.get("hit_recovery", 4))
 		if attack_tick >= cancel_at:
 			attack_total = attack_tick
-	if is_on_floor():
+	# "drive" holds the move to a speed per phase, so a charge-in actually
+	# covers ground while its run frames play instead of coasting to a stop.
+	var driven := false
+	for step in attack_data.get("drive", []):
+		if attack_tick >= int(step[0]):
+			velocity.x = facing * float(step[1])
+			driven = true
+	if is_on_floor() and not driven:
 		velocity.x = move_toward(velocity.x, 0.0, decel * 0.7 * delta)
 
 	if _fx == null and attack_data.has("fx") \
 			and attack_tick >= int(attack_data.get("fx_from", 0)):
 		_spawn_fx(attack_data)
+	if _fx != null:
+		# The sphere is carried in a hand that moves a long way between the
+		# charge, the run and the thrust, so it follows the hand.
+		for step in attack_data.get("fx_track", []):
+			if attack_tick >= int(step[0]):
+				_fx.position = Vector2(facing * float(step[1]), float(step[2]))
+		if attack_data.has("fx_until") and attack_tick >= int(attack_data["fx_until"]):
+			_clear_fx()
 
 	# Landing a hit also lets you leave the ground, so a launcher carries
 	# straight into an air combo instead of ending the exchange.
@@ -348,7 +384,7 @@ func _tick_attack(delta: float) -> void:
 
 	# A landed attack cancels into the special, which outranks every normal.
 	if hit_consumed and _buffered_special > 0:
-		var sp := _pick_special()
+		var sp := _pick_special(_axis())
 		if sp != "" and sp != attack_id \
 				and _cancel_level(sp) > _cancel_level(attack_id):
 			_buffered_special = 0
@@ -367,9 +403,16 @@ func _tick_attack(delta: float) -> void:
 		_end_attack()
 
 
-func _pick_special() -> String:
-	## The character's special, as marked in character.json.  Nothing is
-	## hardcoded here, so a new fighter only needs the data.
+func _pick_special(dir: float = 0.0) -> String:
+	## The character's specials, as marked in character.json.  Nothing is
+	## hardcoded here, so a new fighter only needs the data.  Holding forward
+	## picks the forward variant where the character has one - the same
+	## direction-plus-button rule the strong attacks already use, so no new
+	## button is needed.
+	if not is_zero_approx(dir) and int(signf(dir)) == facing:
+		for id in attacks:
+			if String(attacks[id].get("input", "")) == "special_forward":
+				return id
 	for id in attacks:
 		if String(attacks[id].get("input", "")) == "special":
 			return id
@@ -429,6 +472,7 @@ func _end_attack() -> void:
 	_clear_fx()
 	attack_id = ""
 	attack_data = {}
+	_holds = PackedInt32Array()
 	_restore_speed()
 	_set_state(S.IDLE if is_on_floor() else S.FALL, true)
 
@@ -772,6 +816,10 @@ func _apply_offset(anim: String) -> void:
 	var below_floor: int = lib.ground_offsets.get(anim, 2)
 	_sprite.centered = false
 	_sprite.offset = Vector2(-size.x * 0.5, -(size.y - below_floor))
+
+
+func sprite_frame() -> int:
+	return _sprite.frame
 
 
 func fx_active() -> bool:

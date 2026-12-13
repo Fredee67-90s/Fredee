@@ -1,0 +1,102 @@
+{
+  "character": "Naruto",
+  "animation": "rasengan_solo",
+  "sheet_label": "SPECIAL MOVE 1 (WEAK): RASENGAN - solo",
+  "source_band": [
+    2858,
+    2924
+  ],
+  "source_segments": [
+    [
+      2858,
+      2924
+    ],
+    [
+      2858,
+      2924
+    ]
+  ],
+  "content_band": [
+    2858,
+    2923
+  ],
+  "loop": false,
+  "fps": 16,
+  "canvas": [
+    128,
+    69
+  ],
+  "ground_y": 67,
+  "frames": [
+    {
+      "file": "rasengan_solo_00.png",
+      "src": {
+        "x": 364,
+        "y": 2858,
+        "w": 53,
+        "h": 65
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "rasengan_solo_01.png",
+      "src": {
+        "x": 424,
+        "y": 2858,
+        "w": 53,
+        "h": 65
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "rasengan_solo_02.png",
+      "src": {
+        "x": 484,
+        "y": 2858,
+        "w": 53,
+        "h": 65
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "rasengan_solo_03.png",
+      "src": {
+        "x": 18,
+        "y": 2858,
+        "w": 58,
+        "h": 61
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "rasengan_solo_04.png",
+      "src": {
+        "x": 82,
+        "y": 2859,
+        "w": 81,
+        "h": 60
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "rasengan_solo_05.png",
+      "src": {
+        "x": 169,
+        "y": 2859,
+        "w": 81,
+        "h": 60
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "rasengan_solo_06.png",
+      "src": {
+        "x": 256,
+        "y": 2859,
+        "w": 79,
+        "h": 60
+      },
+      "foot_offset": 4
+    }
+  ]
+}

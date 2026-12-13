@@ -40,8 +40,8 @@ overlaps the character are marked and need hand-verification during extraction.
 | STRONG ATTACK (DOWN) | 2358 | 1 | 4 | |
 | STRONG ATTACK (AIR) | 2483 | 1 | 6 | Last 3 (67px) are the sword/trail FX |
 | WINNING POSE + **FX:** | 2582 | 1 | 14 | Win pose frames + FX set on the same line |
-| SPECIAL MOVE 1 (WEAK): RASENGAN | 2698 | 3 | 10 + 7 + 5 = **22** | Last row (5) = blue Rasengan sphere FX |
-| SPECIAL MOVE 2 (STRONG): KAGE BUNSHIN NO JUTSU | 3007 | 3 | 8 + 7 + 6 = **21** | Row 2 = smoke puffs, row 3 = clone frames |
+| SPECIAL MOVE 1 (WEAK): RASENGAN | 2698 | 3 | 10 + 7 + 5 = **22** | **Two complete versions under one label.** Row 1 x11-322 = a clone shapes the sphere (4); row 1 x358-757 = he charges in holding it (6); row 2 x18-335 = the thrust (4); row 2 x364-537 = front-on, both hands cupped, he forms it alone (3). So: clone version = charge + run + thrust; solo version = front-on charge + the same thrust. Row 3 (5) = blue sphere FX |
+| SPECIAL MOVE 2 (STRONG): KAGE BUNSHIN NO JUTSU | 3007 | 3 | 8 + 4 + 5 = **17** | Row 1 y3031-3095 = 8 body frames (stance, hand seal, 3 lunge frames with a chakra burst on the middle one, then 3 strike frames). Row 2 y3159-3201 = 4 frames, each a **mirrored pair** of small puffs drifting apart (verified mirror-identical). Row 3 y3208-3313 = 5 frames of a large billowing cloud. **No clone body frames on this label** - the earlier note was wrong |
 | SPECIAL MOVE 3 (STRONG): RISING OODAMA RASENGAN | 3332 | 2 | 8 + 5 = **13** | Row 1 ends with a 314px rising FX; row 2 = sphere FX |
 | SPECIAL MOVE 4 (WEAK/STRONG): FUUTON · RASEN SHURIKEN | 3551 | 2 | 10 + 7 = **17** | Includes the yellow powered-up body frames + shuriken FX |
 | SPECIAL MOVE 5 (WEAK): KYUUBI TRANSFORMATION (3 TAILS) | 3786 | 2 | 4 + 3 = **7** | Red cloak transformation |

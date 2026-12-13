@@ -1,0 +1,176 @@
+{
+  "character": "Naruto",
+  "animation": "rasengan_clone",
+  "sheet_label": "SPECIAL MOVE 1 (WEAK): RASENGAN - clone-assisted",
+  "source_band": [
+    2739,
+    2806
+  ],
+  "source_segments": [
+    [
+      2739,
+      2806
+    ],
+    [
+      2739,
+      2806
+    ],
+    [
+      2858,
+      2924
+    ]
+  ],
+  "content_band": [
+    2739,
+    2919
+  ],
+  "loop": false,
+  "fps": 16,
+  "canvas": [
+    128,
+    70
+  ],
+  "ground_y": 68,
+  "frames": [
+    {
+      "file": "rasengan_clone_00.png",
+      "src": {
+        "x": 11,
+        "y": 2739,
+        "w": 71,
+        "h": 66
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "rasengan_clone_01.png",
+      "src": {
+        "x": 88,
+        "y": 2739,
+        "w": 74,
+        "h": 66
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "rasengan_clone_02.png",
+      "src": {
+        "x": 168,
+        "y": 2739,
+        "w": 74,
+        "h": 66
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "rasengan_clone_03.png",
+      "src": {
+        "x": 248,
+        "y": 2739,
+        "w": 74,
+        "h": 66
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "rasengan_clone_04.png",
+      "src": {
+        "x": 358,
+        "y": 2746,
+        "w": 60,
+        "h": 59
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "rasengan_clone_05.png",
+      "src": {
+        "x": 431,
+        "y": 2745,
+        "w": 53,
+        "h": 60
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "rasengan_clone_06.png",
+      "src": {
+        "x": 501,
+        "y": 2746,
+        "w": 52,
+        "h": 57
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "rasengan_clone_07.png",
+      "src": {
+        "x": 561,
+        "y": 2746,
+        "w": 60,
+        "h": 59
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "rasengan_clone_08.png",
+      "src": {
+        "x": 634,
+        "y": 2743,
+        "w": 53,
+        "h": 60
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "rasengan_clone_09.png",
+      "src": {
+        "x": 705,
+        "y": 2746,
+        "w": 52,
+        "h": 57
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "rasengan_clone_10.png",
+      "src": {
+        "x": 18,
+        "y": 2858,
+        "w": 58,
+        "h": 61
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "rasengan_clone_11.png",
+      "src": {
+        "x": 82,
+        "y": 2859,
+        "w": 81,
+        "h": 60
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "rasengan_clone_12.png",
+      "src": {
+        "x": 169,
+        "y": 2859,
+        "w": 81,
+        "h": 60
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "rasengan_clone_13.png",
+      "src": {
+        "x": 256,
+        "y": 2859,
+        "w": 79,
+        "h": 60
+      },
+      "foot_offset": 0
+    }
+  ]
+}

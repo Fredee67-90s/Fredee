@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfo5h24pwvqgl"
-path="res://.godot/imported/rasengan_fx_04.png-f7b9b7e412f842bf661dcadddd1772e6.ctex"
+uid="uid://ckoidd3hmdokp"
+path="res://.godot/imported/rasengan_clone_10.png-7d6ad030ead518cc1e580c0071e5d071.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Characters/Naruto/Effects/rasengan_fx/rasengan_fx_04.png"
-dest_files=["res://.godot/imported/rasengan_fx_04.png-f7b9b7e412f842bf661dcadddd1772e6.ctex"]
+source_file="res://Characters/Naruto/SpecialMoves/rasengan_clone/rasengan_clone_10.png"
+dest_files=["res://.godot/imported/rasengan_clone_10.png-7d6ad030ead518cc1e580c0071e5d071.ctex"]
 
 [params]
 

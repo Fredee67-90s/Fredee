@@ -44,7 +44,7 @@ def runs(mask_band, min_px=12, gap=4):
 
 def view(who, y0, y1, tag, boxes=None, zoom=3, per_row=6):
     im, a, m = st.load(os.path.join(ROOT, SHEETS[who]), st.KEY[who],
-                       TOL.get(who, 14))
+                       TOL.get(who, 14), who == "sasuke_cloak")
     band = m[y0:y1]
     if boxes is None:
         boxes = runs(band)

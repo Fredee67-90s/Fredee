@@ -19,6 +19,10 @@ func _ready() -> void:
 		DirAccess.remove_absolute("%s/%s" % [OUT, f])
 	stage = preload("res://Scenes/TestStage.tscn").instantiate()
 	stage.show_debug = false
+	var who := fighters()
+	if who.size() == 2:
+		stage.left_character = who[0]
+		stage.right_character = who[1]
 	add_child(stage)
 	await get_tree().process_frame
 	_recording = true
@@ -35,6 +39,12 @@ func _capture_loop() -> void:
 		var img := get_viewport().get_texture().get_image()
 		img.save_png("%s/f_%05d.png" % [OUT, _n])
 		_n += 1
+
+
+func fighters() -> PackedStringArray:
+	## A clip can put two particular fighters on the stage; by default the
+	## stage's own pair is used.
+	return PackedStringArray()
 
 
 func hold(action: String, frames: int) -> void:

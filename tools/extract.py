@@ -29,8 +29,10 @@ EXTRA_SHEETS = {"rasengan_fx": ("rasengan_fx",
                                 os.path.join("Effects",
                                              "rasengan_fx_strip_ORIGINAL.png"))}
 
-## The JPEG was saved lossily, so its green is never exactly one value.
+## The JPEG was saved lossily, so its green is never exactly one value, and
+## it smears into the sprite edges - that sheet is keyed wide and despilled.
 TOL = {"sasuke_cloak": 90}
+DESPILL = {"sasuke_cloak"}
 PAD = 2
 
 
@@ -183,7 +185,7 @@ def cut(character, name, spec, im, mask):
 
 def _open(key, rel):
     return st.load(os.path.join(ROOT, "AssetsSource", rel), st.KEY[key],
-                   TOL.get(key, 14))
+                   TOL.get(key, 14), key in DESPILL)
 
 
 def main():

@@ -19,7 +19,7 @@ KEY = {
 }
 
 
-def load(path, key, tol=14):
+def load(path, key, tol=14, despill=False):
     """Open a sheet and return (RGBA image, RGB array, mask of the artwork).
 
     The returned image already carries the right alpha, so a crop of it is
@@ -43,6 +43,15 @@ def load(path, key, tol=14):
         return im, rgb, alpha > 10
     a = np.array(src.convert("RGB")).astype(np.int32)
     mask = np.abs(a - np.array(key)).sum(axis=2) > tol
+    if despill:
+        # A sheet saved as a JPEG has its key colour smeared a pixel or two
+        # into the artwork, which leaves a green halo round every sprite.
+        # Pull that cast back out: where a kept pixel is greener than both of
+        # its neighbours' channels, bring the green down to meet them.
+        cast = np.maximum(a[:, :, 0], a[:, :, 2])
+        spill = mask & (a[:, :, 1] > cast + 8)
+        a = a.copy()
+        a[:, :, 1] = np.where(spill, cast, a[:, :, 1])
     rgba = np.dstack([a, np.where(mask, 255, 0)]).astype(np.uint8)
     return Image.fromarray(rgba, "RGBA"), a, mask
 

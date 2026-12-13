@@ -1,0 +1,49 @@
+{
+  "character": "SasukeAdult",
+  "animation": "kuchiyose_nagashi",
+  "sheet_label": "KUCHIYOSE NO JUTSU - CHIDORI NAGASHI",
+  "source_band": [
+    3957,
+    4012
+  ],
+  "source_segments": [
+    [
+      3957,
+      4012
+    ]
+  ],
+  "content_band": [
+    3957,
+    4012
+  ],
+  "loop": false,
+  "fps": 11,
+  "canvas": [
+    62,
+    59
+  ],
+  "ground_y": 57,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "kuchiyose_nagashi_00.png",
+      "src": {
+        "x": 23,
+        "y": 3957,
+        "w": 47,
+        "h": 55
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kuchiyose_nagashi_01.png",
+      "src": {
+        "x": 80,
+        "y": 3957,
+        "w": 56,
+        "h": 52
+      },
+      "foot_offset": 3
+    }
+  ]
+}

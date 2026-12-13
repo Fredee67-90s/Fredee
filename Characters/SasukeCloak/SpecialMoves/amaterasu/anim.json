@@ -1,0 +1,39 @@
+{
+  "character": "SasukeCloak",
+  "animation": "amaterasu",
+  "sheet_label": "SPECIAL MOVE 3 (WEAK/STRONG): AMATERASU",
+  "source_band": [
+    1785,
+    1847
+  ],
+  "source_segments": [
+    [
+      1785,
+      1847
+    ]
+  ],
+  "content_band": [
+    1785,
+    1845
+  ],
+  "loop": false,
+  "fps": 10,
+  "canvas": [
+    56,
+    64
+  ],
+  "ground_y": 62,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "amaterasu_00.png",
+      "src": {
+        "x": 2,
+        "y": 1785,
+        "w": 50,
+        "h": 60
+      },
+      "foot_offset": 0
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "character": "SasukeCloak",
+  "animation": "strong",
+  "sheet_label": "STRONG ATTACK",
+  "source_band": [
+    996,
+    1073
+  ],
+  "source_segments": [
+    [
+      996,
+      1073
+    ]
+  ],
+  "content_band": [
+    996,
+    1072
+  ],
+  "loop": false,
+  "fps": 13,
+  "canvas": [
+    166,
+    80
+  ],
+  "ground_y": 78,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "strong_00.png",
+      "src": {
+        "x": 8,
+        "y": 996,
+        "w": 67,
+        "h": 75
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "strong_01.png",
+      "src": {
+        "x": 75,
+        "y": 996,
+        "w": 92,
+        "h": 76
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_02.png",
+      "src": {
+        "x": 174,
+        "y": 1017,
+        "w": 98,
+        "h": 55
+      },
+      "foot_offset": 0
+    }
+  ]
+}

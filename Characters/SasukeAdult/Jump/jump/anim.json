@@ -1,0 +1,59 @@
+{
+  "character": "SasukeAdult",
+  "animation": "jump",
+  "sheet_label": "JUMP",
+  "source_band": [
+    325,
+    399
+  ],
+  "source_segments": [
+    [
+      325,
+      399
+    ]
+  ],
+  "content_band": [
+    325,
+    399
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    110,
+    78
+  ],
+  "ground_y": 76,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "jump_00.png",
+      "src": {
+        "x": 5,
+        "y": 344,
+        "w": 61,
+        "h": 55
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "jump_01.png",
+      "src": {
+        "x": 79,
+        "y": 326,
+        "w": 57,
+        "h": 73
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "jump_02.png",
+      "src": {
+        "x": 152,
+        "y": 325,
+        "w": 48,
+        "h": 74
+      },
+      "foot_offset": 0
+    }
+  ]
+}

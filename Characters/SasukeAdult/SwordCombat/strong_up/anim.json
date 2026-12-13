@@ -1,0 +1,109 @@
+{
+  "character": "SasukeAdult",
+  "animation": "strong_up",
+  "sheet_label": "ATTACK (strong up)",
+  "source_band": [
+    1713,
+    1809
+  ],
+  "source_segments": [
+    [
+      1713,
+      1809
+    ]
+  ],
+  "content_band": [
+    1713,
+    1809
+  ],
+  "loop": false,
+  "fps": 13,
+  "canvas": [
+    130,
+    100
+  ],
+  "ground_y": 98,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "strong_up_00.png",
+      "src": {
+        "x": 3,
+        "y": 1740,
+        "w": 60,
+        "h": 69
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_up_01.png",
+      "src": {
+        "x": 67,
+        "y": 1739,
+        "w": 90,
+        "h": 70
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_up_02.png",
+      "src": {
+        "x": 177,
+        "y": 1736,
+        "w": 54,
+        "h": 73
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_up_03.png",
+      "src": {
+        "x": 243,
+        "y": 1736,
+        "w": 51,
+        "h": 73
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_up_04.png",
+      "src": {
+        "x": 305,
+        "y": 1713,
+        "w": 73,
+        "h": 96
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_up_05.png",
+      "src": {
+        "x": 390,
+        "y": 1713,
+        "w": 45,
+        "h": 96
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_up_06.png",
+      "src": {
+        "x": 465,
+        "y": 1713,
+        "w": 61,
+        "h": 96
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_up_07.png",
+      "src": {
+        "x": 538,
+        "y": 1713,
+        "w": 51,
+        "h": 96
+      },
+      "foot_offset": 0
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "character": "SasukeAdult",
+  "animation": "light4",
+  "sheet_label": "ATTACK 4",
+  "source_band": [
+    1435,
+    1507
+  ],
+  "source_segments": [
+    [
+      1435,
+      1507
+    ]
+  ],
+  "content_band": [
+    1435,
+    1507
+  ],
+  "loop": false,
+  "fps": 15,
+  "canvas": [
+    82,
+    76
+  ],
+  "ground_y": 74,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "light4_00.png",
+      "src": {
+        "x": 8,
+        "y": 1435,
+        "w": 31,
+        "h": 72
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light4_01.png",
+      "src": {
+        "x": 47,
+        "y": 1435,
+        "w": 63,
+        "h": 72
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light4_02.png",
+      "src": {
+        "x": 116,
+        "y": 1435,
+        "w": 60,
+        "h": 72
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light4_03.png",
+      "src": {
+        "x": 181,
+        "y": 1436,
+        "w": 31,
+        "h": 71
+      },
+      "foot_offset": 0
+    }
+  ]
+}

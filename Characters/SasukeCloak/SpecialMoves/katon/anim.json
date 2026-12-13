@@ -1,0 +1,59 @@
+{
+  "character": "SasukeCloak",
+  "animation": "katon",
+  "sheet_label": "SPECIAL MOVE 1 (WEAK/STRONG): KATON",
+  "source_band": [
+    1568,
+    1632
+  ],
+  "source_segments": [
+    [
+      1568,
+      1632
+    ]
+  ],
+  "content_band": [
+    1569,
+    1630
+  ],
+  "loop": false,
+  "fps": 13,
+  "canvas": [
+    66,
+    65
+  ],
+  "ground_y": 63,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "katon_00.png",
+      "src": {
+        "x": 5,
+        "y": 1569,
+        "w": 50,
+        "h": 61
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "katon_01.png",
+      "src": {
+        "x": 64,
+        "y": 1570,
+        "w": 50,
+        "h": 60
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "katon_02.png",
+      "src": {
+        "x": 130,
+        "y": 1578,
+        "w": 49,
+        "h": 52
+      },
+      "foot_offset": 0
+    }
+  ]
+}

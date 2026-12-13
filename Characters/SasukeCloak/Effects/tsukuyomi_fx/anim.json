@@ -1,0 +1,49 @@
+{
+  "character": "SasukeCloak",
+  "animation": "tsukuyomi_fx",
+  "sheet_label": "SPECIAL MOVE 5 - Mangekyou and Rinnegan",
+  "source_band": [
+    1880,
+    1942
+  ],
+  "source_segments": [
+    [
+      1880,
+      1942
+    ]
+  ],
+  "content_band": [
+    1886,
+    1926
+  ],
+  "loop": false,
+  "fps": 8,
+  "canvas": [
+    44,
+    44
+  ],
+  "ground_y": 42,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "tsukuyomi_fx_00.png",
+      "src": {
+        "x": 65,
+        "y": 1886,
+        "w": 40,
+        "h": 40
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "tsukuyomi_fx_01.png",
+      "src": {
+        "x": 112,
+        "y": 1886,
+        "w": 40,
+        "h": 40
+      },
+      "foot_offset": 0
+    }
+  ]
+}

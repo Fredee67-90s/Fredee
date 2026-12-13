@@ -17,7 +17,7 @@ SHEETS = {"naruto": "naruto_sheet_ORIGINAL.png",
           "boruto": "sheetC_ORIGINAL.png",
           "sasuke_cloak": "sheetD_ORIGINAL.jpg",
           "rasengan_fx": "../Effects/rasengan_fx_strip_ORIGINAL.png"}
-TOL = {"sasuke_cloak": 90}
+TOL = {"sasuke_cloak": 130}
 ROOT = "/home/user/Fredee/AssetsSource/SpriteSheets"
 OUT = "/tmp/claude-0/s/911959872998/scratchpad"
 

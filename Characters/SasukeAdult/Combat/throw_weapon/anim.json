@@ -1,0 +1,59 @@
+{
+  "character": "SasukeAdult",
+  "animation": "throw_weapon",
+  "sheet_label": "THROW WEAPON",
+  "source_band": [
+    904,
+    993
+  ],
+  "source_segments": [
+    [
+      904,
+      993
+    ]
+  ],
+  "content_band": [
+    921,
+    993
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    58,
+    76
+  ],
+  "ground_y": 74,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "throw_weapon_00.png",
+      "src": {
+        "x": 11,
+        "y": 921,
+        "w": 43,
+        "h": 72
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "throw_weapon_01.png",
+      "src": {
+        "x": 75,
+        "y": 929,
+        "w": 51,
+        "h": 63
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "throw_weapon_02.png",
+      "src": {
+        "x": 146,
+        "y": 929,
+        "w": 51,
+        "h": 63
+      },
+      "foot_offset": 1
+    }
+  ]
+}

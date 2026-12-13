@@ -31,7 +31,7 @@ EXTRA_SHEETS = {"rasengan_fx": ("rasengan_fx",
 
 ## The JPEG was saved lossily, so its green is never exactly one value, and
 ## it smears into the sprite edges - that sheet is keyed wide and despilled.
-TOL = {"sasuke_cloak": 90}
+TOL = {"sasuke_cloak": 130}
 DESPILL = {"sasuke_cloak"}
 PAD = 2
 

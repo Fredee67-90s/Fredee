@@ -1,0 +1,39 @@
+{
+  "character": "SasukeAdult",
+  "animation": "hurt_heavy3",
+  "sheet_label": "TAKING HEAVY DAMAGE 3",
+  "source_band": [
+    672,
+    751
+  ],
+  "source_segments": [
+    [
+      672,
+      751
+    ]
+  ],
+  "content_band": [
+    680,
+    730
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    74,
+    54
+  ],
+  "ground_y": 52,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "hurt_heavy3_00.png",
+      "src": {
+        "x": 430,
+        "y": 680,
+        "w": 63,
+        "h": 50
+      },
+      "foot_offset": 0
+    }
+  ]
+}

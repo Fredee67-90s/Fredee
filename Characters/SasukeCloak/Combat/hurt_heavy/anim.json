@@ -1,0 +1,39 @@
+{
+  "character": "SasukeCloak",
+  "animation": "hurt_heavy",
+  "sheet_label": "TAKING HEAVY DAMAGE 1",
+  "source_band": [
+    576,
+    657
+  ],
+  "source_segments": [
+    [
+      576,
+      657
+    ]
+  ],
+  "content_band": [
+    577,
+    655
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    140,
+    82
+  ],
+  "ground_y": 80,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "hurt_heavy_00.png",
+      "src": {
+        "x": 0,
+        "y": 577,
+        "w": 111,
+        "h": 78
+      },
+      "foot_offset": 0
+    }
+  ]
+}

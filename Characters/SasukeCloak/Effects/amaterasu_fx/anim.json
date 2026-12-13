@@ -1,0 +1,49 @@
+{
+  "character": "SasukeCloak",
+  "animation": "amaterasu_fx",
+  "sheet_label": "SPECIAL MOVE 3 - Mangekyou and Rinnegan",
+  "source_band": [
+    1785,
+    1847
+  ],
+  "source_segments": [
+    [
+      1785,
+      1847
+    ]
+  ],
+  "content_band": [
+    1791,
+    1831
+  ],
+  "loop": false,
+  "fps": 8,
+  "canvas": [
+    44,
+    44
+  ],
+  "ground_y": 42,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "amaterasu_fx_00.png",
+      "src": {
+        "x": 65,
+        "y": 1791,
+        "w": 40,
+        "h": 40
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "amaterasu_fx_01.png",
+      "src": {
+        "x": 113,
+        "y": 1791,
+        "w": 40,
+        "h": 40
+      },
+      "foot_offset": 0
+    }
+  ]
+}

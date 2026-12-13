@@ -1,0 +1,59 @@
+{
+  "character": "SasukeAdult",
+  "animation": "katon_air",
+  "sheet_label": "KATON - GOUKAKYUU NO JUTSU (AIR)",
+  "source_band": [
+    3137,
+    3216
+  ],
+  "source_segments": [
+    [
+      3137,
+      3216
+    ]
+  ],
+  "content_band": [
+    3145,
+    3215
+  ],
+  "loop": false,
+  "fps": 13,
+  "canvas": [
+    66,
+    74
+  ],
+  "ground_y": 72,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "katon_air_00.png",
+      "src": {
+        "x": 305,
+        "y": 3145,
+        "w": 34,
+        "h": 69
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "katon_air_01.png",
+      "src": {
+        "x": 355,
+        "y": 3145,
+        "w": 34,
+        "h": 70
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "katon_air_02.png",
+      "src": {
+        "x": 402,
+        "y": 3149,
+        "w": 34,
+        "h": 66
+      },
+      "foot_offset": 0
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "character": "SasukeAdult",
+  "animation": "hurt_special",
+  "sheet_label": "TAKING SPECIAL DAMAGE",
+  "source_band": [
+    556,
+    636
+  ],
+  "source_segments": [
+    [
+      556,
+      636
+    ]
+  ],
+  "content_band": [
+    557,
+    636
+  ],
+  "loop": false,
+  "fps": 13,
+  "canvas": [
+    48,
+    83
+  ],
+  "ground_y": 81,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "hurt_special_00.png",
+      "src": {
+        "x": 245,
+        "y": 557,
+        "w": 22,
+        "h": 79
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "hurt_special_01.png",
+      "src": {
+        "x": 284,
+        "y": 571,
+        "w": 41,
+        "h": 65
+      },
+      "foot_offset": 0
+    }
+  ]
+}

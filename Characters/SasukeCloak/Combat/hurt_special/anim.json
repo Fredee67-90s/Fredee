@@ -1,0 +1,49 @@
+{
+  "character": "SasukeCloak",
+  "animation": "hurt_special",
+  "sheet_label": "TAKING SPECIAL DAMAGE",
+  "source_band": [
+    481,
+    558
+  ],
+  "source_segments": [
+    [
+      481,
+      558
+    ]
+  ],
+  "content_band": [
+    482,
+    556
+  ],
+  "loop": false,
+  "fps": 13,
+  "canvas": [
+    84,
+    78
+  ],
+  "ground_y": 76,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "hurt_special_00.png",
+      "src": {
+        "x": 184,
+        "y": 482,
+        "w": 69,
+        "h": 74
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "hurt_special_01.png",
+      "src": {
+        "x": 256,
+        "y": 482,
+        "w": 50,
+        "h": 72
+      },
+      "foot_offset": 2
+    }
+  ]
+}

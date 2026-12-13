@@ -198,3 +198,86 @@ of sliding the whole body sideways. Air animations keep bounding-box centring.
    to the four-hit chain. Not assigned to anything. What is it?
 3. **Sasuke's STRONG ATTACK is only 2 frames** on the sheet, so it is a very
    short lunge compared with Naruto's 7-frame version.
+
+---
+
+## 4. The four new sheets, and the Rasengan FX strip
+
+| File (original, never modified) | Size | Key | Who it is | In the game as |
+|---|---|---|---|---|
+| `SpriteSheets/sheetA_ORIGINAL.png` | 2136 x 2731, RGBA | already transparent | **Itadori** (Jujutsu Kaisen), JUS-style, buttons labelled B / Y | `Characters/Itadori` |
+| `SpriteSheets/sheetB_ORIGINAL.png` | 1828 x 4028 | green RGB(34,177,76) | **adult Sasuke**, grey tunic, Rinnegan kit | `Characters/SasukeAdult` |
+| `SpriteSheets/sheetC_ORIGINAL.png` | 740 x 3300 | green RGB(49,131,19) | **Boruto**, Karma / Jougan, signed VAYDRA 18_08_25 | **not in the game — see below** |
+| `SpriteSheets/sheetD_ORIGINAL.jpg` | 644 x 2048 | green RGB(34,176,74) | **cloaked adult Sasuke**, signed "BY: PEDRO DIAMOND" | `Characters/SasukeCloak` |
+| `Effects/rasengan_fx_strip_ORIGINAL.png` | 756 x 318 | glow on black | Rasengan / Oodama effect strip, 5 rows | `Characters/Naruto/Effects` |
+| `Effects/rasengan_orbs_ORIGINAL.png` | 512 x 1024, RGBA | — | smooth high-res orbs | **unused — see below** |
+
+Sheet D is a JPEG, so its green key bleeds into the sprite edges. It is read with a
+wide tolerance and a green-despill pass (green pulled down to max(red, blue) on
+kept pixels) rather than by repainting anything.
+
+### Itadori — sheet A
+
+Rows read from their own printed labels: Stand, Run, Dash, Jump, Guard, hit
+reactions, Knocked down, Ultimate, and the B (light) and Y (cursed) attack rows
+with their Forward / Up / Down variants and the two air rows.
+11 attacks, no WALK row on the sheet. His sprites are 51px tall against
+Naruto's 72, so his folder carries `sprite_scale: 1.4` — a uniform scale, so
+nothing is stretched or distorted.
+The Ultimate row is mapped to a **Black Flash** form (guard + special).
+
+### Sasuke (Cloak) — sheet D
+
+Three-hit sword combo, strong attack and its four directions, air attack, then
+Katon, Chidori, Amaterasu, Tsukuyomi and the Amaterasu-Chidori. 14 attacks.
+`sprite_scale: 1.2`. No WALK and no KNOCKED DOWN row — the knockdown reuses
+TAKING HEAVY DAMAGE 1, which is the only prone art on the sheet.
+
+### Sasuke (Adult) — sheet B
+
+22 attacks, 36 animations: the four-hit light chain, strong and its three
+directions, two air attacks, throw weapon (ground and air), and the specials —
+Chidori, Katon, Katon (air), Shinra Tensei, Amaterasu — plus a **Rinnegan**
+form entered with the chakra charge, which swaps the whole special set for
+Chidori Eisou, Banshou Ten'in, Chibaku Tensei, Chidori Nagashi and the air
+Kuchiyose. No WALK and no DASH row: the dash reuses run frames 1, 3 and 5.
+
+### Rasengan FX strip
+
+Five rows at y (6,46), (50,100), (106,154), (154,223), (226,300). Rows 0 and 1
+are chakra-blade fragments and are not used. Row 2 is the spinning sphere
+(`rasengan_fx`, 4 frames, looping) and its fade (3 frames). Row 3's tail is a
+7-frame expanding shockwave (`rasengan_shock`). Row 4 is the Oodama life cycle:
+4 looping frames (`oodama_fx`) and a 7-frame burst (`oodama_burst`).
+The strip is drawn at roughly twice the fighters' scale, so it is extracted with
+`downscale=2` (box filter, whole-pixel) and centred on its canvas rather than
+stood on the floor. The spheres that were drawn into Naruto's own sheet are kept
+as `rasengan_fx_sheet` and `oodama_fx_sheet`.
+
+### Still open for the designer — the new sheets
+
+1. **Sheet C (Boruto) carries no row labels at all.** Every white row on it
+   belongs to the title banner; there is no printed text beside any animation.
+   The brief says not to guess, so Boruto is **not in the game**. Send a
+   labelled version, or tell me what each row is, and he goes in.
+2. **Sheets B and D are both adult Sasuke.** They are on the roster as
+   "Sasuke (Adult)" and "Sasuke (Cloak)" — say if you only want one.
+3. **Sheet D's four directional strong attacks are drawn as throws with other
+   characters already in the frames** — Sakura, Kakashi, Hinata and Naruto. They
+   pop into the match when the move is used, because they are part of the art.
+4. **On sheet B, splitting the unlabelled ATTACK / ATTACK (AIR) / CHIDORI
+   sub-rows is my reading, not the sheet's.** These bands are extracted but
+   **unassigned**: y1935-2001, y2039-2106, y2260-2451, y2477-2542, y2563-2636,
+   y2867-2947, y2972-3066.
+5. **The Rinnegan jutsu on sheet B have no effect art** — the frames are the
+   pose only, so Chibaku Tensei and the rest read as a stance with an
+   outstretched arm. Nothing was invented to fill the gap.
+6. **`rasengan_orbs_ORIGINAL.png` is smooth high-res art, not pixel art.** At
+   fighter scale it would have to shrink to about a twentieth of its size and
+   would not match the sheets. Unused — say if you want it in anyway.
+7. **Naruto's Kyuubi and Kurama forms have no cloaked idle or run art.** Between
+   specials he stands in his normal sprites; the form shows in the
+   transformation animation and the changed moveset. No tint was added, since
+   that would alter the original colours.
+8. **The giant Gamakichi illustrations** (Naruto sheet, y4160 down) are at a
+   completely different scale to the fighters. Extracted, unused.

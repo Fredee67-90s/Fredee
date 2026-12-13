@@ -1,0 +1,79 @@
+{
+  "character": "SasukeCloak",
+  "animation": "idle",
+  "sheet_label": "STANCE",
+  "source_band": [
+    160,
+    225
+  ],
+  "source_segments": [
+    [
+      160,
+      225
+    ]
+  ],
+  "content_band": [
+    164,
+    224
+  ],
+  "loop": true,
+  "fps": 8,
+  "canvas": [
+    36,
+    64
+  ],
+  "ground_y": 62,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "idle_00.png",
+      "src": {
+        "x": 6,
+        "y": 164,
+        "w": 27,
+        "h": 60
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "idle_01.png",
+      "src": {
+        "x": 45,
+        "y": 164,
+        "w": 28,
+        "h": 60
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "idle_02.png",
+      "src": {
+        "x": 84,
+        "y": 164,
+        "w": 28,
+        "h": 60
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "idle_03.png",
+      "src": {
+        "x": 125,
+        "y": 164,
+        "w": 28,
+        "h": 60
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "idle_04.png",
+      "src": {
+        "x": 166,
+        "y": 164,
+        "w": 27,
+        "h": 60
+      },
+      "foot_offset": 0
+    }
+  ]
+}

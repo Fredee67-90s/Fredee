@@ -1,0 +1,598 @@
+{
+  "display_name": "Sasuke (Cloak)",
+  "source_sheet": "AssetsSource/SpriteSheets/sheetD_ORIGINAL.jpg",
+  "sprite_scale": 1.2,
+  "categories": [
+    "Idle",
+    "Movement",
+    "Jump",
+    "Dash",
+    "Combat",
+    "AirCombat",
+    "SwordCombat",
+    "SpecialMoves",
+    "Effects"
+  ],
+  "movement": {
+    "walk_speed": 80,
+    "run_speed": 190,
+    "accel": 1500,
+    "decel": 2100,
+    "air_accel": 740,
+    "gravity": 1500,
+    "max_fall": 620,
+    "jump_velocity": -460,
+    "double_jump_velocity": -405,
+    "max_air_jumps": 1,
+    "dash_speed": 440,
+    "dash_time": 0.18,
+    "air_dash_speed": 400,
+    "air_dash_time": 0.16,
+    "max_air_dashes": 1,
+    "run_hold": 0.16,
+    "land_recovery": 0.12,
+    "knockdown_time": 1.15
+  },
+  "combat": {
+    "health": 1000,
+    "guard": 100,
+    "guard_regen": 14,
+    "counter_window": 12,
+    "knockdown_time": 1.15,
+    "hitstop_scale": 1.0,
+    "attacker_hitstop_scale": 0.5
+  },
+  "attacks": {
+    "light1": {
+      "anim": "light1",
+      "startup": 5,
+      "active": 4,
+      "recovery": 8,
+      "damage": 36,
+      "hitstun": 15,
+      "knockback": [
+        120,
+        0
+      ],
+      "hitbox": [
+        46,
+        -44,
+        62,
+        26
+      ],
+      "chain": "light2",
+      "advance": 55,
+      "guard_damage": 12,
+      "hitstop": 2
+    },
+    "light2": {
+      "anim": "light2",
+      "startup": 5,
+      "active": 4,
+      "recovery": 9,
+      "damage": 40,
+      "hitstun": 16,
+      "knockback": [
+        140,
+        -20
+      ],
+      "hitbox": [
+        48,
+        -44,
+        66,
+        28
+      ],
+      "chain": "light3",
+      "advance": 60,
+      "guard_damage": 13,
+      "hitstop": 2
+    },
+    "light3": {
+      "anim": "light3",
+      "startup": 6,
+      "active": 5,
+      "recovery": 13,
+      "damage": 56,
+      "hitstun": 20,
+      "knockback": [
+        220,
+        -90
+      ],
+      "hitbox": [
+        54,
+        -44,
+        74,
+        30
+      ],
+      "advance": 90,
+      "guard_damage": 18,
+      "hitstop": 3,
+      "reaction": "heavy"
+    },
+    "strong": {
+      "anim": "strong",
+      "startup": 9,
+      "active": 5,
+      "recovery": 15,
+      "damage": 72,
+      "reaction": "heavy",
+      "hitstun": 22,
+      "knockback": [
+        240,
+        -70
+      ],
+      "hitbox": [
+        62,
+        -44,
+        86,
+        28
+      ],
+      "advance": 150,
+      "guard_damage": 24,
+      "hitstop": 4
+    },
+    "strong_forward": {
+      "anim": "strong_forward",
+      "startup": 12,
+      "active": 6,
+      "recovery": 20,
+      "damage": 92,
+      "reaction": "heavy",
+      "hitstun": 26,
+      "knockback": [
+        300,
+        -110
+      ],
+      "hitbox": [
+        48,
+        -40,
+        70,
+        40
+      ],
+      "advance": 180,
+      "guard_damage": 28,
+      "hitstop": 5
+    },
+    "strong_up": {
+      "anim": "strong_up",
+      "startup": 9,
+      "active": 5,
+      "recovery": 18,
+      "damage": 74,
+      "reaction": "launch",
+      "hitstun": 26,
+      "knockback": [
+        80,
+        -440
+      ],
+      "hitbox": [
+        34,
+        -58,
+        52,
+        56
+      ],
+      "advance": 40,
+      "guard_damage": 24,
+      "hitstop": 4,
+      "jump_cancel": true
+    },
+    "strong_down": {
+      "anim": "strong_down",
+      "startup": 10,
+      "active": 5,
+      "recovery": 17,
+      "damage": 70,
+      "reaction": "heavy",
+      "hitstun": 22,
+      "knockback": [
+        190,
+        -60
+      ],
+      "hitbox": [
+        40,
+        -22,
+        60,
+        30
+      ],
+      "advance": 110,
+      "guard_damage": 23,
+      "hitstop": 4
+    },
+    "strong_back": {
+      "anim": "strong_back",
+      "startup": 11,
+      "active": 6,
+      "recovery": 19,
+      "damage": 80,
+      "reaction": "heavy",
+      "hitstun": 24,
+      "knockback": [
+        -260,
+        -120
+      ],
+      "hitbox": [
+        36,
+        -40,
+        64,
+        40
+      ],
+      "advance": -60,
+      "guard_damage": 26,
+      "hitstop": 5
+    },
+    "air_attack": {
+      "anim": "air_attack",
+      "startup": 5,
+      "active": 5,
+      "recovery": 10,
+      "damage": 46,
+      "hitstun": 16,
+      "knockback": [
+        150,
+        -50
+      ],
+      "hitbox": [
+        34,
+        -40,
+        50,
+        36
+      ],
+      "guard_damage": 15,
+      "hitstop": 3
+    },
+    "katon": {
+      "anim": "katon",
+      "input": "special_forward",
+      "cancel_level": 2,
+      "holds": [
+        12,
+        12,
+        16
+      ],
+      "startup": 14,
+      "active": 16,
+      "recovery": 10,
+      "damage": 100,
+      "hitstun": 26,
+      "knockback": [
+        260,
+        -100
+      ],
+      "hitbox": [
+        72,
+        -46,
+        106,
+        34
+      ],
+      "drive": [
+        [
+          0,
+          0
+        ]
+      ],
+      "guard_damage": 28,
+      "hitstop": 6,
+      "reaction": "special",
+      "jump_cancel": false
+    },
+    "chidori": {
+      "anim": "chidori",
+      "input": "special",
+      "cancel_level": 2,
+      "holds": [
+        8,
+        8,
+        7,
+        7,
+        8,
+        10
+      ],
+      "startup": 18,
+      "active": 18,
+      "recovery": 12,
+      "damage": 120,
+      "hitstun": 30,
+      "knockback": [
+        300,
+        -150
+      ],
+      "hitbox": [
+        48,
+        -46,
+        58,
+        34
+      ],
+      "drive": [
+        [
+          0,
+          0
+        ],
+        [
+          18,
+          330
+        ],
+        [
+          30,
+          90
+        ],
+        [
+          42,
+          0
+        ]
+      ],
+      "guard_damage": 32,
+      "hitstop": 7,
+      "reaction": "special",
+      "jump_cancel": false
+    },
+    "amaterasu": {
+      "anim": "amaterasu",
+      "input": "special_up",
+      "cancel_level": 2,
+      "holds": [
+        34
+      ],
+      "startup": 14,
+      "active": 12,
+      "recovery": 8,
+      "damage": 115,
+      "hitstun": 34,
+      "knockback": [
+        140,
+        -200
+      ],
+      "hitbox": [
+        56,
+        -48,
+        70,
+        56
+      ],
+      "drive": [
+        [
+          0,
+          0
+        ]
+      ],
+      "guard_damage": 30,
+      "hitstop": 8,
+      "reaction": "special",
+      "fx": "amaterasu_fx",
+      "fx_from": 8,
+      "fx_offset": [
+        12,
+        -76
+      ],
+      "jump_cancel": false
+    },
+    "tsukuyomi": {
+      "anim": "tsukuyomi",
+      "input": "special_down",
+      "cancel_level": 2,
+      "holds": [
+        36
+      ],
+      "startup": 16,
+      "active": 11,
+      "recovery": 9,
+      "damage": 45,
+      "hitstun": 72,
+      "knockback": [
+        60,
+        0
+      ],
+      "hitbox": [
+        38,
+        -50,
+        58,
+        44
+      ],
+      "drive": [
+        [
+          0,
+          0
+        ]
+      ],
+      "guard_damage": 20,
+      "hitstop": 6,
+      "reaction": "special",
+      "fx": "tsukuyomi_fx",
+      "fx_from": 10,
+      "fx_offset": [
+        12,
+        -76
+      ],
+      "jump_cancel": false
+    },
+    "amaterasu_chidori": {
+      "anim": "amaterasu_chidori",
+      "input": "special_air",
+      "cancel_level": 3,
+      "holds": [
+        8,
+        8,
+        10,
+        10,
+        8,
+        8,
+        8,
+        8,
+        8,
+        12
+      ],
+      "startup": 44,
+      "active": 24,
+      "recovery": 20,
+      "damage": 170,
+      "hitstun": 38,
+      "knockback": [
+        340,
+        -220
+      ],
+      "hitbox": [
+        56,
+        -46,
+        72,
+        38
+      ],
+      "drive": [
+        [
+          0,
+          0
+        ],
+        [
+          44,
+          300
+        ],
+        [
+          62,
+          80
+        ],
+        [
+          68,
+          0
+        ]
+      ],
+      "guard_damage": 40,
+      "hitstop": 9,
+      "reaction": "special",
+      "jump_cancel": false
+    }
+  },
+  "states": {
+    "idle": {
+      "anim": "idle",
+      "fps": 8,
+      "loop": true
+    },
+    "run": {
+      "anim": "run",
+      "fps": 14,
+      "loop": true
+    },
+    "jump_rise": {
+      "anim": "jump",
+      "fps": 10,
+      "loop": false,
+      "frames": [
+        1
+      ]
+    },
+    "jump_fall": {
+      "anim": "jump",
+      "fps": 10,
+      "loop": false,
+      "frames": [
+        2
+      ]
+    },
+    "land": {
+      "anim": "jump",
+      "fps": 16,
+      "loop": false,
+      "frames": [
+        2,
+        0
+      ]
+    },
+    "dash": {
+      "anim": "dash",
+      "fps": 16,
+      "loop": false
+    },
+    "guard": {
+      "anim": "guard",
+      "fps": 10,
+      "loop": false
+    },
+    "hurt": {
+      "anim": "hurt",
+      "loop": false
+    },
+    "hurt_special": {
+      "anim": "hurt_special",
+      "loop": false
+    },
+    "hurt_heavy": {
+      "anim": "hurt_heavy",
+      "loop": false
+    },
+    "hurt_heavy2": {
+      "anim": "hurt_heavy2",
+      "loop": false
+    },
+    "hurt_heavy3": {
+      "anim": "hurt_heavy3",
+      "loop": false
+    },
+    "knockdown": {
+      "anim": "knockdown",
+      "loop": false
+    },
+    "light1": {
+      "anim": "light1",
+      "loop": false
+    },
+    "light2": {
+      "anim": "light2",
+      "loop": false
+    },
+    "light3": {
+      "anim": "light3",
+      "loop": false
+    },
+    "strong": {
+      "anim": "strong",
+      "loop": false
+    },
+    "strong_forward": {
+      "anim": "strong_forward",
+      "loop": false
+    },
+    "strong_up": {
+      "anim": "strong_up",
+      "loop": false
+    },
+    "strong_down": {
+      "anim": "strong_down",
+      "loop": false
+    },
+    "strong_back": {
+      "anim": "strong_back",
+      "loop": false
+    },
+    "air_attack": {
+      "anim": "air_attack",
+      "loop": false
+    },
+    "katon": {
+      "anim": "katon",
+      "loop": false
+    },
+    "chidori": {
+      "anim": "chidori",
+      "loop": false
+    },
+    "amaterasu": {
+      "anim": "amaterasu",
+      "loop": false
+    },
+    "tsukuyomi": {
+      "anim": "tsukuyomi",
+      "loop": false
+    },
+    "amaterasu_chidori": {
+      "anim": "amaterasu_chidori",
+      "loop": false
+    },
+    "amaterasu_fx": {
+      "anim": "amaterasu_fx",
+      "loop": false,
+      "fps": 8
+    },
+    "tsukuyomi_fx": {
+      "anim": "tsukuyomi_fx",
+      "loop": false,
+      "fps": 8
+    }
+  }
+}

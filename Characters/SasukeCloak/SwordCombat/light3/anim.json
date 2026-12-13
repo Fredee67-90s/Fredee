@@ -1,0 +1,59 @@
+{
+  "character": "SasukeCloak",
+  "animation": "light3",
+  "sheet_label": "ATTACK (COMBO) 3",
+  "source_band": [
+    829,
+    893
+  ],
+  "source_segments": [
+    [
+      829,
+      893
+    ]
+  ],
+  "content_band": [
+    829,
+    892
+  ],
+  "loop": false,
+  "fps": 15,
+  "canvas": [
+    164,
+    67
+  ],
+  "ground_y": 65,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "light3_00.png",
+      "src": {
+        "x": 24,
+        "y": 829,
+        "w": 50,
+        "h": 62
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "light3_01.png",
+      "src": {
+        "x": 86,
+        "y": 837,
+        "w": 89,
+        "h": 55
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light3_02.png",
+      "src": {
+        "x": 182,
+        "y": 837,
+        "w": 98,
+        "h": 55
+      },
+      "foot_offset": 0
+    }
+  ]
+}

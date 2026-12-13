@@ -1,0 +1,59 @@
+{
+  "character": "SasukeCloak",
+  "animation": "air_attack",
+  "sheet_label": "ATTACK COMBO (AIR)",
+  "source_band": [
+    909,
+    986
+  ],
+  "source_segments": [
+    [
+      909,
+      986
+    ]
+  ],
+  "content_band": [
+    909,
+    985
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    60,
+    80
+  ],
+  "ground_y": 78,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "air_attack_00.png",
+      "src": {
+        "x": 2,
+        "y": 909,
+        "w": 47,
+        "h": 73
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "air_attack_01.png",
+      "src": {
+        "x": 49,
+        "y": 909,
+        "w": 50,
+        "h": 76
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "air_attack_02.png",
+      "src": {
+        "x": 103,
+        "y": 923,
+        "w": 46,
+        "h": 58
+      },
+      "foot_offset": 4
+    }
+  ]
+}

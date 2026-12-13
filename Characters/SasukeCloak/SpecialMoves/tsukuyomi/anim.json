@@ -1,0 +1,39 @@
+{
+  "character": "SasukeCloak",
+  "animation": "tsukuyomi",
+  "sheet_label": "SPECIAL MOVE 5 (WEAK): TSUKUYOMI",
+  "source_band": [
+    1880,
+    1942
+  ],
+  "source_segments": [
+    [
+      1880,
+      1942
+    ]
+  ],
+  "content_band": [
+    1880,
+    1941
+  ],
+  "loop": false,
+  "fps": 10,
+  "canvas": [
+    56,
+    65
+  ],
+  "ground_y": 63,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "tsukuyomi_00.png",
+      "src": {
+        "x": 2,
+        "y": 1880,
+        "w": 50,
+        "h": 61
+      },
+      "foot_offset": 0
+    }
+  ]
+}

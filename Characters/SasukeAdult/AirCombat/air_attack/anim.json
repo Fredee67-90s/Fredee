@@ -1,0 +1,69 @@
+{
+  "character": "SasukeAdult",
+  "animation": "air_attack",
+  "sheet_label": "ATTACK (AIR) 1",
+  "source_band": [
+    2161,
+    2249
+  ],
+  "source_segments": [
+    [
+      2161,
+      2249
+    ]
+  ],
+  "content_band": [
+    2161,
+    2228
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    112,
+    71
+  ],
+  "ground_y": 69,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "air_attack_00.png",
+      "src": {
+        "x": 15,
+        "y": 2165,
+        "w": 59,
+        "h": 61
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "air_attack_01.png",
+      "src": {
+        "x": 88,
+        "y": 2161,
+        "w": 77,
+        "h": 67
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "air_attack_02.png",
+      "src": {
+        "x": 179,
+        "y": 2167,
+        "w": 80,
+        "h": 56
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "air_attack_03.png",
+      "src": {
+        "x": 265,
+        "y": 2167,
+        "w": 77,
+        "h": 55
+      },
+      "foot_offset": 6
+    }
+  ]
+}

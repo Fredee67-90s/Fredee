@@ -1,0 +1,69 @@
+{
+  "character": "SasukeAdult",
+  "animation": "banshou_tenin",
+  "sheet_label": "BANSHOU TENIN",
+  "source_band": [
+    3723,
+    3796
+  ],
+  "source_segments": [
+    [
+      3723,
+      3796
+    ]
+  ],
+  "content_band": [
+    3723,
+    3796
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    104,
+    77
+  ],
+  "ground_y": 75,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "banshou_tenin_00.png",
+      "src": {
+        "x": 25,
+        "y": 3723,
+        "w": 44,
+        "h": 73
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "banshou_tenin_01.png",
+      "src": {
+        "x": 80,
+        "y": 3723,
+        "w": 73,
+        "h": 73
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "banshou_tenin_02.png",
+      "src": {
+        "x": 161,
+        "y": 3723,
+        "w": 44,
+        "h": 73
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "banshou_tenin_03.png",
+      "src": {
+        "x": 219,
+        "y": 3723,
+        "w": 44,
+        "h": 73
+      },
+      "foot_offset": 0
+    }
+  ]
+}

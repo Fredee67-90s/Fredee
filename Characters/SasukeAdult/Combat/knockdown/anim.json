@@ -1,0 +1,89 @@
+{
+  "character": "SasukeAdult",
+  "animation": "knockdown",
+  "sheet_label": "KNOCKED DOWN",
+  "source_band": [
+    797,
+    858
+  ],
+  "source_segments": [
+    [
+      797,
+      858
+    ]
+  ],
+  "content_band": [
+    797,
+    858
+  ],
+  "loop": false,
+  "fps": 11,
+  "canvas": [
+    90,
+    65
+  ],
+  "ground_y": 63,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "knockdown_00.png",
+      "src": {
+        "x": 0,
+        "y": 817,
+        "w": 78,
+        "h": 41
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "knockdown_01.png",
+      "src": {
+        "x": 95,
+        "y": 836,
+        "w": 83,
+        "h": 21
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "knockdown_02.png",
+      "src": {
+        "x": 185,
+        "y": 824,
+        "w": 71,
+        "h": 33
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "knockdown_03.png",
+      "src": {
+        "x": 263,
+        "y": 807,
+        "w": 65,
+        "h": 48
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "knockdown_04.png",
+      "src": {
+        "x": 341,
+        "y": 805,
+        "w": 56,
+        "h": 50
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "knockdown_05.png",
+      "src": {
+        "x": 423,
+        "y": 797,
+        "w": 53,
+        "h": 57
+      },
+      "foot_offset": 4
+    }
+  ]
+}

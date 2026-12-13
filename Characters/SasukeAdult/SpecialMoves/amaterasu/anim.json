@@ -1,0 +1,49 @@
+{
+  "character": "SasukeAdult",
+  "animation": "amaterasu",
+  "sheet_label": "MANGEKYOU SHARINGAN - AMATERASU",
+  "source_band": [
+    3385,
+    3457
+  ],
+  "source_segments": [
+    [
+      3385,
+      3457
+    ]
+  ],
+  "content_band": [
+    3385,
+    3457
+  ],
+  "loop": false,
+  "fps": 10,
+  "canvas": [
+    58,
+    76
+  ],
+  "ground_y": 74,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "amaterasu_00.png",
+      "src": {
+        "x": 28,
+        "y": 3385,
+        "w": 43,
+        "h": 72
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "amaterasu_01.png",
+      "src": {
+        "x": 86,
+        "y": 3394,
+        "w": 51,
+        "h": 63
+      },
+      "foot_offset": 0
+    }
+  ]
+}

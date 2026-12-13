@@ -1,0 +1,59 @@
+{
+  "character": "SasukeCloak",
+  "animation": "jump",
+  "sheet_label": "JUMP",
+  "source_band": [
+    410,
+    476
+  ],
+  "source_segments": [
+    [
+      410,
+      476
+    ]
+  ],
+  "content_band": [
+    414,
+    475
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    60,
+    65
+  ],
+  "ground_y": 63,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "jump_00.png",
+      "src": {
+        "x": 3,
+        "y": 429,
+        "w": 40,
+        "h": 46
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "jump_01.png",
+      "src": {
+        "x": 47,
+        "y": 414,
+        "w": 40,
+        "h": 61
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "jump_02.png",
+      "src": {
+        "x": 93,
+        "y": 416,
+        "w": 44,
+        "h": 58
+      },
+      "foot_offset": 1
+    }
+  ]
+}

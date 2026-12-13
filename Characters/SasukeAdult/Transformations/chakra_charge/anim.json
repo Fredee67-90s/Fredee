@@ -1,0 +1,39 @@
+{
+  "character": "SasukeAdult",
+  "animation": "chakra_charge",
+  "sheet_label": "CHAKRA CHARGE",
+  "source_band": [
+    1030,
+    1109
+  ],
+  "source_segments": [
+    [
+      1030,
+      1109
+    ]
+  ],
+  "content_band": [
+    1030,
+    1109
+  ],
+  "loop": false,
+  "fps": 8,
+  "canvas": [
+    40,
+    83
+  ],
+  "ground_y": 81,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "chakra_charge_00.png",
+      "src": {
+        "x": 16,
+        "y": 1030,
+        "w": 31,
+        "h": 79
+      },
+      "foot_offset": 0
+    }
+  ]
+}

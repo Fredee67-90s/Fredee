@@ -1,0 +1,129 @@
+{
+  "character": "SasukeCloak",
+  "animation": "amaterasu_chidori",
+  "sheet_label": "SPECIAL MOVE 6 (STRONG): AMATERASU.CHIDORI",
+  "source_band": [
+    1977,
+    2040
+  ],
+  "source_segments": [
+    [
+      1977,
+      2040
+    ]
+  ],
+  "content_band": [
+    1977,
+    2038
+  ],
+  "loop": false,
+  "fps": 13,
+  "canvas": [
+    102,
+    65
+  ],
+  "ground_y": 63,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "amaterasu_chidori_00.png",
+      "src": {
+        "x": 9,
+        "y": 1977,
+        "w": 31,
+        "h": 61
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "amaterasu_chidori_01.png",
+      "src": {
+        "x": 46,
+        "y": 1977,
+        "w": 29,
+        "h": 60
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "amaterasu_chidori_02.png",
+      "src": {
+        "x": 79,
+        "y": 1977,
+        "w": 50,
+        "h": 60
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "amaterasu_chidori_03.png",
+      "src": {
+        "x": 131,
+        "y": 1991,
+        "w": 40,
+        "h": 40
+      },
+      "foot_offset": 7
+    },
+    {
+      "file": "amaterasu_chidori_04.png",
+      "src": {
+        "x": 178,
+        "y": 1991,
+        "w": 96,
+        "h": 44
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "amaterasu_chidori_05.png",
+      "src": {
+        "x": 283,
+        "y": 1994,
+        "w": 53,
+        "h": 40
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "amaterasu_chidori_06.png",
+      "src": {
+        "x": 348,
+        "y": 1993,
+        "w": 50,
+        "h": 40
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "amaterasu_chidori_07.png",
+      "src": {
+        "x": 415,
+        "y": 1993,
+        "w": 49,
+        "h": 42
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "amaterasu_chidori_08.png",
+      "src": {
+        "x": 477,
+        "y": 1995,
+        "w": 49,
+        "h": 41
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "amaterasu_chidori_09.png",
+      "src": {
+        "x": 536,
+        "y": 1982,
+        "w": 64,
+        "h": 54
+      },
+      "foot_offset": 2
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "character": "SasukeCloak",
+  "animation": "dash",
+  "sheet_label": "DASH",
+  "source_band": [
+    329,
+    393
+  ],
+  "source_segments": [
+    [
+      329,
+      393
+    ]
+  ],
+  "content_band": [
+    329,
+    391
+  ],
+  "loop": false,
+  "fps": 16,
+  "canvas": [
+    68,
+    66
+  ],
+  "ground_y": 64,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "dash_00.png",
+      "src": {
+        "x": 6,
+        "y": 330,
+        "w": 27,
+        "h": 60
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "dash_01.png",
+      "src": {
+        "x": 49,
+        "y": 329,
+        "w": 18,
+        "h": 60
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "dash_02.png",
+      "src": {
+        "x": 85,
+        "y": 351,
+        "w": 53,
+        "h": 40
+      },
+      "foot_offset": 0
+    }
+  ]
+}

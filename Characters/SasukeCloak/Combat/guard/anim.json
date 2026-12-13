@@ -1,0 +1,49 @@
+{
+  "character": "SasukeCloak",
+  "animation": "guard",
+  "sheet_label": "GUARD",
+  "source_band": [
+    410,
+    476
+  ],
+  "source_segments": [
+    [
+      410,
+      476
+    ]
+  ],
+  "content_band": [
+    412,
+    474
+  ],
+  "loop": false,
+  "fps": 10,
+  "canvas": [
+    56,
+    66
+  ],
+  "ground_y": 64,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "guard_00.png",
+      "src": {
+        "x": 304,
+        "y": 412,
+        "w": 49,
+        "h": 62
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "guard_01.png",
+      "src": {
+        "x": 356,
+        "y": 412,
+        "w": 50,
+        "h": 62
+      },
+      "foot_offset": 0
+    }
+  ]
+}

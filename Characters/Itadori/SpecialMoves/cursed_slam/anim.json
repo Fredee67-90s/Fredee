@@ -1,0 +1,99 @@
+{
+  "character": "Itadori",
+  "animation": "cursed_slam",
+  "sheet_label": "Down + Y",
+  "source_band": [
+    1714,
+    1771
+  ],
+  "source_segments": [
+    [
+      1714,
+      1771
+    ]
+  ],
+  "content_band": [
+    1714,
+    1770
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    68,
+    60
+  ],
+  "ground_y": 58,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "cursed_slam_00.png",
+      "src": {
+        "x": 24,
+        "y": 1715,
+        "w": 33,
+        "h": 54
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "cursed_slam_01.png",
+      "src": {
+        "x": 72,
+        "y": 1720,
+        "w": 36,
+        "h": 49
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "cursed_slam_02.png",
+      "src": {
+        "x": 120,
+        "y": 1721,
+        "w": 42,
+        "h": 49
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "cursed_slam_03.png",
+      "src": {
+        "x": 166,
+        "y": 1718,
+        "w": 44,
+        "h": 52
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "cursed_slam_04.png",
+      "src": {
+        "x": 220,
+        "y": 1714,
+        "w": 59,
+        "h": 56
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "cursed_slam_05.png",
+      "src": {
+        "x": 296,
+        "y": 1722,
+        "w": 30,
+        "h": 48
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "cursed_slam_06.png",
+      "src": {
+        "x": 339,
+        "y": 1729,
+        "w": 38,
+        "h": 40
+      },
+      "foot_offset": 1
+    }
+  ]
+}

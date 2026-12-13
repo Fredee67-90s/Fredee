@@ -1,0 +1,99 @@
+{
+  "character": "Itadori",
+  "animation": "strong_forward",
+  "sheet_label": "Forward + B",
+  "source_band": [
+    1042,
+    1112
+  ],
+  "source_segments": [
+    [
+      1042,
+      1112
+    ]
+  ],
+  "content_band": [
+    1042,
+    1111
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    86,
+    73
+  ],
+  "ground_y": 71,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "strong_forward_00.png",
+      "src": {
+        "x": 17,
+        "y": 1045,
+        "w": 47,
+        "h": 66
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_forward_01.png",
+      "src": {
+        "x": 76,
+        "y": 1054,
+        "w": 38,
+        "h": 40
+      },
+      "foot_offset": 17
+    },
+    {
+      "file": "strong_forward_02.png",
+      "src": {
+        "x": 131,
+        "y": 1042,
+        "w": 42,
+        "h": 50
+      },
+      "foot_offset": 19
+    },
+    {
+      "file": "strong_forward_03.png",
+      "src": {
+        "x": 179,
+        "y": 1042,
+        "w": 44,
+        "h": 50
+      },
+      "foot_offset": 19
+    },
+    {
+      "file": "strong_forward_04.png",
+      "src": {
+        "x": 242,
+        "y": 1049,
+        "w": 56,
+        "h": 44
+      },
+      "foot_offset": 18
+    },
+    {
+      "file": "strong_forward_05.png",
+      "src": {
+        "x": 303,
+        "y": 1050,
+        "w": 54,
+        "h": 43
+      },
+      "foot_offset": 18
+    },
+    {
+      "file": "strong_forward_06.png",
+      "src": {
+        "x": 365,
+        "y": 1044,
+        "w": 33,
+        "h": 49
+      },
+      "foot_offset": 18
+    }
+  ]
+}

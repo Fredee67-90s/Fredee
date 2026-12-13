@@ -288,4 +288,76 @@ SASUKE = {
 
 # Sasuke has no WALK animation on his sheet.  Not invented - raised with the designer.
 
-CHARACTERS = {"Naruto": NARUTO, "Sasuke": SASUKE}
+
+ITADORI = {
+    # Sheet A, "ITADORI" on its own name plate.  A Jump-Ultimate-Stars style
+    # sheet: B is the normal attacks, Y the specials (they carry the cursed
+    # energy effects), and the labels name every row.
+    "idle": dict(folder="Idle", label="Stand", band=(390, 442), loop=True, fps=8,
+        align="feet", frames=[(22, 57), (77, 112), (132, 167), (187, 222)]),
+    # The row's own "Run:" and "Dash:" labels sit at y450-465, above the
+    # sprites - the band starts below them so no text is cut in as artwork.
+    "run": dict(folder="Movement", label="Run", band=(470, 519), loop=True, fps=14,
+        align="feet", frames=[(17, 59), (78, 118), (134, 171), (192, 222),
+                              (241, 279), (295, 336), (357, 396), (411, 441)]),
+    "dash": dict(folder="Dash", label="Dash", band=(470, 519), loop=False, fps=14,
+        align="feet", frames=[(495, 542), (561, 609)]),
+    "jump": dict(folder="Jump", label="Jump", band=(541, 615), loop=False, fps=12,
+        align="feet", frames=[(17, 52), (71, 110), (127, 160), (186, 215),
+                              (232, 266), (283, 312)]),
+    "guard": dict(folder="Combat", label="Guard", band=(645, 697), loop=False, fps=10,
+        align="feet", frames=[(21, 54), (70, 104), (124, 157)]),
+    "hurt": dict(folder="Combat", label="Hit", band=(740, 796), loop=False, fps=12,
+        align="feet", frames=[(20, 57), (82, 118), (145, 184), (211, 243)]),
+    "knockdown": dict(folder="Combat", label="Down", band=(740, 796), loop=False,
+        fps=12, align="feet",
+        frames=[(307, 366), (381, 417), (451, 506), (536, 559), (572, 621),
+                (636, 687), (710, 744), (770, 799)]),
+    "ultimate": dict(folder="Transformations", label="Ultimate Action",
+        band=(857, 912), loop=False, fps=12, align="feet",
+        frames=[(21, 54), (71, 104), (120, 161), (175, 216), (237, 342),
+                (359, 415), (425, 481), (489, 545), (554, 609), (630, 680),
+                (695, 743), (760, 793), (814, 847)]),
+    "light1": dict(folder="Combat", label="B", band=(948, 1003), loop=False, fps=14,
+        align="feet", frames=[(24, 55), (71, 111), (127, 171), (182, 218)]),
+    "strong_forward": dict(folder="Combat", label="Forward + B",
+        band=(1042, 1112), loop=False, fps=14, align="feet",
+        frames=[(17, 64), (76, 114), (131, 173), (179, 223), (242, 298),
+                (303, 357), (365, 398)]),
+    "strong_up": dict(folder="Combat", label="Up + B", band=(1136, 1192),
+        loop=False, fps=14, align="feet",
+        frames=[(15, 54), (57, 102), (119, 147), (166, 198), (219, 256),
+                (281, 317), (338, 371)]),
+    "strong_down": dict(folder="Combat", label="Down + B", band=(1223, 1279),
+        loop=False, fps=14, align="feet",
+        frames=[(21, 56), (72, 107), (126, 162), (181, 227), (243, 287),
+                (304, 340)]),
+    "cursed_jab": dict(folder="SpecialMoves", label="Y", band=(1336, 1386),
+        loop=False, fps=14, align="feet",
+        frames=[(21, 57), (65, 103), (111, 150), (160, 216), (221, 278),
+                (282, 336), (344, 377)]),
+    "cursed_beam": dict(folder="SpecialMoves", label="Forward + Y",
+        band=(1445, 1496), loop=False, fps=14, align="feet",
+        frames=[(22, 58), (66, 104), (112, 151), (176, 267), (297, 364),
+                (384, 441), (446, 503), (508, 562), (570, 603)]),
+    "cursed_rise": dict(folder="SpecialMoves", label="Up + Y", band=(1521, 1644),
+        loop=False, fps=14, align="feet",
+        frames=[(23, 57), (65, 103), (119, 170), (179, 206), (228, 255),
+                (276, 304), (324, 344), (368, 387), (415, 445), (462, 489),
+                (505, 542)]),
+    "cursed_slam": dict(folder="SpecialMoves", label="Down + Y", band=(1714, 1771),
+        loop=False, fps=14, align="feet",
+        frames=[(24, 57), (72, 108), (120, 162), (166, 210), (220, 279),
+                (296, 326), (339, 377)]),
+    "air_attack": dict(folder="AirCombat", label="Jump + B", band=(1821, 1875),
+        loop=False, fps=14, align="feet",
+        frames=[(29, 57), (75, 108), (132, 182), (205, 249), (273, 309)]),
+    "strong_air": dict(folder="AirCombat", label="Jump + Y", band=(1938, 2002),
+        loop=False, fps=14, align="feet",
+        frames=[(24, 63), (78, 108), (128, 180), (200, 253), (272, 305),
+                (325, 358), (373, 406), (422, 461), (473, 517), (527, 586),
+                (603, 633)]),
+}
+
+
+CHARACTERS = {"Naruto": NARUTO, "Sasuke": SASUKE, "Itadori": ITADORI}

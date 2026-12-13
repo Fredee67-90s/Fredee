@@ -1,0 +1,99 @@
+{
+  "character": "Itadori",
+  "animation": "cursed_jab",
+  "sheet_label": "Y",
+  "source_band": [
+    1336,
+    1386
+  ],
+  "source_segments": [
+    [
+      1336,
+      1386
+    ]
+  ],
+  "content_band": [
+    1336,
+    1385
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    88,
+    53
+  ],
+  "ground_y": 51,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "cursed_jab_00.png",
+      "src": {
+        "x": 21,
+        "y": 1336,
+        "w": 36,
+        "h": 49
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "cursed_jab_01.png",
+      "src": {
+        "x": 65,
+        "y": 1345,
+        "w": 38,
+        "h": 40
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "cursed_jab_02.png",
+      "src": {
+        "x": 111,
+        "y": 1337,
+        "w": 39,
+        "h": 48
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "cursed_jab_03.png",
+      "src": {
+        "x": 160,
+        "y": 1341,
+        "w": 56,
+        "h": 44
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "cursed_jab_04.png",
+      "src": {
+        "x": 221,
+        "y": 1342,
+        "w": 57,
+        "h": 43
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "cursed_jab_05.png",
+      "src": {
+        "x": 282,
+        "y": 1342,
+        "w": 54,
+        "h": 43
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "cursed_jab_06.png",
+      "src": {
+        "x": 344,
+        "y": 1336,
+        "w": 33,
+        "h": 49
+      },
+      "foot_offset": 0
+    }
+  ]
+}

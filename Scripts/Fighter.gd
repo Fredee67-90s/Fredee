@@ -116,6 +116,12 @@ func _ready() -> void:
 	if lib.sprite_frames:
 		_sprite.sprite_frames = lib.sprite_frames
 	_load_tuning()
+	# Sheets are drawn at different sizes.  A fighter can say how much to
+	# scale its own art so it stands the right height next to the others;
+	# the scale is uniform, so nothing is stretched out of proportion.
+	var sc := float(lib.config.get("sprite_scale", 1.0))
+	if not is_equal_approx(sc, 1.0):
+		_sprite.scale = Vector2(sc, sc)
 	attacks = lib.config.get("attacks", {})
 	forms = lib.config.get("forms", {})
 	_base_walk = walk_speed

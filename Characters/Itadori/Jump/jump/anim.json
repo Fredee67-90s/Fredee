@@ -1,0 +1,89 @@
+{
+  "character": "Itadori",
+  "animation": "jump",
+  "sheet_label": "Jump",
+  "source_band": [
+    541,
+    615
+  ],
+  "source_segments": [
+    [
+      541,
+      615
+    ]
+  ],
+  "content_band": [
+    546,
+    614
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    50,
+    72
+  ],
+  "ground_y": 70,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "jump_00.png",
+      "src": {
+        "x": 21,
+        "y": 570,
+        "w": 29,
+        "h": 44
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "jump_01.png",
+      "src": {
+        "x": 71,
+        "y": 546,
+        "w": 39,
+        "h": 55
+      },
+      "foot_offset": 13
+    },
+    {
+      "file": "jump_02.png",
+      "src": {
+        "x": 127,
+        "y": 549,
+        "w": 33,
+        "h": 52
+      },
+      "foot_offset": 13
+    },
+    {
+      "file": "jump_03.png",
+      "src": {
+        "x": 186,
+        "y": 570,
+        "w": 29,
+        "h": 44
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "jump_04.png",
+      "src": {
+        "x": 232,
+        "y": 577,
+        "w": 34,
+        "h": 37
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "jump_05.png",
+      "src": {
+        "x": 283,
+        "y": 571,
+        "w": 29,
+        "h": 43
+      },
+      "foot_offset": 0
+    }
+  ]
+}

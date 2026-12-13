@@ -1,0 +1,119 @@
+{
+  "character": "Itadori",
+  "animation": "cursed_beam",
+  "sheet_label": "Forward + Y",
+  "source_band": [
+    1445,
+    1496
+  ],
+  "source_segments": [
+    [
+      1445,
+      1496
+    ]
+  ],
+  "content_band": [
+    1445,
+    1495
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    138,
+    54
+  ],
+  "ground_y": 52,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "cursed_beam_00.png",
+      "src": {
+        "x": 22,
+        "y": 1445,
+        "w": 36,
+        "h": 49
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "cursed_beam_01.png",
+      "src": {
+        "x": 66,
+        "y": 1454,
+        "w": 38,
+        "h": 40
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "cursed_beam_02.png",
+      "src": {
+        "x": 112,
+        "y": 1446,
+        "w": 39,
+        "h": 48
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "cursed_beam_03.png",
+      "src": {
+        "x": 176,
+        "y": 1450,
+        "w": 91,
+        "h": 45
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "cursed_beam_04.png",
+      "src": {
+        "x": 297,
+        "y": 1450,
+        "w": 67,
+        "h": 44
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "cursed_beam_05.png",
+      "src": {
+        "x": 384,
+        "y": 1451,
+        "w": 57,
+        "h": 43
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "cursed_beam_06.png",
+      "src": {
+        "x": 446,
+        "y": 1451,
+        "w": 57,
+        "h": 43
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "cursed_beam_07.png",
+      "src": {
+        "x": 508,
+        "y": 1451,
+        "w": 54,
+        "h": 43
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "cursed_beam_08.png",
+      "src": {
+        "x": 570,
+        "y": 1445,
+        "w": 33,
+        "h": 49
+      },
+      "foot_offset": 1
+    }
+  ]
+}

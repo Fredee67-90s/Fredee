@@ -1,0 +1,139 @@
+{
+  "character": "Itadori",
+  "animation": "cursed_rise",
+  "sheet_label": "Up + Y",
+  "source_band": [
+    1521,
+    1644
+  ],
+  "source_segments": [
+    [
+      1521,
+      1644
+    ]
+  ],
+  "content_band": [
+    1522,
+    1643
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    76,
+    125
+  ],
+  "ground_y": 123,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "cursed_rise_00.png",
+      "src": {
+        "x": 23,
+        "y": 1592,
+        "w": 34,
+        "h": 49
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "cursed_rise_01.png",
+      "src": {
+        "x": 65,
+        "y": 1601,
+        "w": 38,
+        "h": 40
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "cursed_rise_02.png",
+      "src": {
+        "x": 119,
+        "y": 1593,
+        "w": 51,
+        "h": 48
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "cursed_rise_03.png",
+      "src": {
+        "x": 179,
+        "y": 1562,
+        "w": 27,
+        "h": 81
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "cursed_rise_04.png",
+      "src": {
+        "x": 228,
+        "y": 1531,
+        "w": 27,
+        "h": 100
+      },
+      "foot_offset": 12
+    },
+    {
+      "file": "cursed_rise_05.png",
+      "src": {
+        "x": 276,
+        "y": 1522,
+        "w": 28,
+        "h": 99
+      },
+      "foot_offset": 22
+    },
+    {
+      "file": "cursed_rise_06.png",
+      "src": {
+        "x": 324,
+        "y": 1529,
+        "w": 20,
+        "h": 103
+      },
+      "foot_offset": 11
+    },
+    {
+      "file": "cursed_rise_07.png",
+      "src": {
+        "x": 368,
+        "y": 1570,
+        "w": 19,
+        "h": 64
+      },
+      "foot_offset": 9
+    },
+    {
+      "file": "cursed_rise_08.png",
+      "src": {
+        "x": 415,
+        "y": 1588,
+        "w": 30,
+        "h": 50
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "cursed_rise_09.png",
+      "src": {
+        "x": 462,
+        "y": 1591,
+        "w": 27,
+        "h": 47
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "cursed_rise_10.png",
+      "src": {
+        "x": 505,
+        "y": 1591,
+        "w": 37,
+        "h": 50
+      },
+      "foot_offset": 2
+    }
+  ]
+}

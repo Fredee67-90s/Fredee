@@ -1,0 +1,159 @@
+{
+  "character": "Itadori",
+  "animation": "ultimate",
+  "sheet_label": "Ultimate Action",
+  "source_band": [
+    857,
+    912
+  ],
+  "source_segments": [
+    [
+      857,
+      912
+    ]
+  ],
+  "content_band": [
+    857,
+    911
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    118,
+    58
+  ],
+  "ground_y": 56,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "ultimate_00.png",
+      "src": {
+        "x": 21,
+        "y": 857,
+        "w": 33,
+        "h": 54
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ultimate_01.png",
+      "src": {
+        "x": 71,
+        "y": 862,
+        "w": 33,
+        "h": 49
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ultimate_02.png",
+      "src": {
+        "x": 120,
+        "y": 864,
+        "w": 41,
+        "h": 47
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ultimate_03.png",
+      "src": {
+        "x": 175,
+        "y": 865,
+        "w": 41,
+        "h": 46
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ultimate_04.png",
+      "src": {
+        "x": 237,
+        "y": 864,
+        "w": 105,
+        "h": 47
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ultimate_05.png",
+      "src": {
+        "x": 359,
+        "y": 860,
+        "w": 56,
+        "h": 51
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ultimate_06.png",
+      "src": {
+        "x": 425,
+        "y": 860,
+        "w": 56,
+        "h": 51
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ultimate_07.png",
+      "src": {
+        "x": 489,
+        "y": 861,
+        "w": 56,
+        "h": 50
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ultimate_08.png",
+      "src": {
+        "x": 554,
+        "y": 862,
+        "w": 55,
+        "h": 49
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ultimate_09.png",
+      "src": {
+        "x": 630,
+        "y": 865,
+        "w": 50,
+        "h": 46
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ultimate_10.png",
+      "src": {
+        "x": 695,
+        "y": 864,
+        "w": 48,
+        "h": 47
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ultimate_11.png",
+      "src": {
+        "x": 760,
+        "y": 862,
+        "w": 33,
+        "h": 49
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ultimate_12.png",
+      "src": {
+        "x": 814,
+        "y": 857,
+        "w": 33,
+        "h": 54
+      },
+      "foot_offset": 0
+    }
+  ]
+}

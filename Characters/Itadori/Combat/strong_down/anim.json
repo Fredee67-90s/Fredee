@@ -1,0 +1,89 @@
+{
+  "character": "Itadori",
+  "animation": "strong_down",
+  "sheet_label": "Down + B",
+  "source_band": [
+    1223,
+    1279
+  ],
+  "source_segments": [
+    [
+      1223,
+      1279
+    ]
+  ],
+  "content_band": [
+    1223,
+    1278
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    60,
+    59
+  ],
+  "ground_y": 57,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "strong_down_00.png",
+      "src": {
+        "x": 21,
+        "y": 1223,
+        "w": 35,
+        "h": 55
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_down_01.png",
+      "src": {
+        "x": 72,
+        "y": 1237,
+        "w": 35,
+        "h": 41
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_down_02.png",
+      "src": {
+        "x": 126,
+        "y": 1226,
+        "w": 36,
+        "h": 52
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_down_03.png",
+      "src": {
+        "x": 181,
+        "y": 1228,
+        "w": 46,
+        "h": 50
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_down_04.png",
+      "src": {
+        "x": 243,
+        "y": 1243,
+        "w": 44,
+        "h": 35
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_down_05.png",
+      "src": {
+        "x": 304,
+        "y": 1237,
+        "w": 36,
+        "h": 41
+      },
+      "foot_offset": 0
+    }
+  ]
+}

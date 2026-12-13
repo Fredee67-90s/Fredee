@@ -1,0 +1,139 @@
+{
+  "character": "Itadori",
+  "animation": "strong_air",
+  "sheet_label": "Jump + Y",
+  "source_band": [
+    1938,
+    2002
+  ],
+  "source_segments": [
+    [
+      1938,
+      2002
+    ]
+  ],
+  "content_band": [
+    1938,
+    2001
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    68,
+    67
+  ],
+  "ground_y": 65,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "strong_air_00.png",
+      "src": {
+        "x": 24,
+        "y": 1943,
+        "w": 39,
+        "h": 50
+      },
+      "foot_offset": 8
+    },
+    {
+      "file": "strong_air_01.png",
+      "src": {
+        "x": 78,
+        "y": 1943,
+        "w": 30,
+        "h": 46
+      },
+      "foot_offset": 12
+    },
+    {
+      "file": "strong_air_02.png",
+      "src": {
+        "x": 128,
+        "y": 1940,
+        "w": 52,
+        "h": 52
+      },
+      "foot_offset": 9
+    },
+    {
+      "file": "strong_air_03.png",
+      "src": {
+        "x": 200,
+        "y": 1944,
+        "w": 53,
+        "h": 57
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_air_04.png",
+      "src": {
+        "x": 272,
+        "y": 1944,
+        "w": 33,
+        "h": 57
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_air_05.png",
+      "src": {
+        "x": 325,
+        "y": 1944,
+        "w": 33,
+        "h": 52
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "strong_air_06.png",
+      "src": {
+        "x": 373,
+        "y": 1941,
+        "w": 33,
+        "h": 52
+      },
+      "foot_offset": 8
+    },
+    {
+      "file": "strong_air_07.png",
+      "src": {
+        "x": 422,
+        "y": 1939,
+        "w": 39,
+        "h": 55
+      },
+      "foot_offset": 7
+    },
+    {
+      "file": "strong_air_08.png",
+      "src": {
+        "x": 473,
+        "y": 1942,
+        "w": 44,
+        "h": 52
+      },
+      "foot_offset": 7
+    },
+    {
+      "file": "strong_air_09.png",
+      "src": {
+        "x": 527,
+        "y": 1938,
+        "w": 59,
+        "h": 56
+      },
+      "foot_offset": 7
+    },
+    {
+      "file": "strong_air_10.png",
+      "src": {
+        "x": 603,
+        "y": 1946,
+        "w": 30,
+        "h": 48
+      },
+      "foot_offset": 7
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "character": "Itadori",
+  "animation": "air_attack",
+  "sheet_label": "Jump + B",
+  "source_band": [
+    1821,
+    1875
+  ],
+  "source_segments": [
+    [
+      1821,
+      1875
+    ]
+  ],
+  "content_band": [
+    1821,
+    1874
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    58,
+    57
+  ],
+  "ground_y": 55,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "air_attack_00.png",
+      "src": {
+        "x": 29,
+        "y": 1826,
+        "w": 28,
+        "h": 48
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "air_attack_01.png",
+      "src": {
+        "x": 75,
+        "y": 1824,
+        "w": 33,
+        "h": 50
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "air_attack_02.png",
+      "src": {
+        "x": 132,
+        "y": 1829,
+        "w": 50,
+        "h": 43
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "air_attack_03.png",
+      "src": {
+        "x": 205,
+        "y": 1828,
+        "w": 44,
+        "h": 36
+      },
+      "foot_offset": 10
+    },
+    {
+      "file": "air_attack_04.png",
+      "src": {
+        "x": 273,
+        "y": 1821,
+        "w": 36,
+        "h": 50
+      },
+      "foot_offset": 3
+    }
+  ]
+}

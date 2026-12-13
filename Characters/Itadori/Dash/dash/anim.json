@@ -1,0 +1,49 @@
+{
+  "character": "Itadori",
+  "animation": "dash",
+  "sheet_label": "Dash",
+  "source_band": [
+    470,
+    519
+  ],
+  "source_segments": [
+    [
+      470,
+      519
+    ]
+  ],
+  "content_band": [
+    477,
+    518
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    76,
+    45
+  ],
+  "ground_y": 43,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "dash_00.png",
+      "src": {
+        "x": 495,
+        "y": 477,
+        "w": 47,
+        "h": 41
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "dash_01.png",
+      "src": {
+        "x": 561,
+        "y": 477,
+        "w": 48,
+        "h": 41
+      },
+      "foot_offset": 0
+    }
+  ]
+}

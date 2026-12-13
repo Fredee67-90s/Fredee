@@ -10,7 +10,14 @@ import numpy as np
 from PIL import Image, ImageDraw
 import sheet_tools as st
 
-SHEETS = {"naruto": "naruto_sheet_ORIGINAL.png", "sasuke": "sasuke_sheet_ORIGINAL.png"}
+SHEETS = {"naruto": "naruto_sheet_ORIGINAL.png",
+          "sasuke": "sasuke_sheet_ORIGINAL.png",
+          "itadori": "sheetA_ORIGINAL.png",
+          "sasuke_adult": "sheetB_ORIGINAL.png",
+          "boruto": "sheetC_ORIGINAL.png",
+          "sasuke_cloak": "sheetD_ORIGINAL.jpg",
+          "rasengan_fx": "../Effects/rasengan_fx_strip_ORIGINAL.png"}
+TOL = {"sasuke_cloak": 90}
 ROOT = "/home/user/Fredee/AssetsSource/SpriteSheets"
 OUT = "/tmp/claude-0/s/911959872998/scratchpad"
 
@@ -36,7 +43,8 @@ def runs(mask_band, min_px=12, gap=4):
 
 
 def view(who, y0, y1, tag, boxes=None, zoom=3, per_row=6):
-    im, a, m = st.load(os.path.join(ROOT, SHEETS[who]), st.KEY[who])
+    im, a, m = st.load(os.path.join(ROOT, SHEETS[who]), st.KEY[who],
+                       TOL.get(who, 14))
     band = m[y0:y1]
     if boxes is None:
         boxes = runs(band)

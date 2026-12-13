@@ -1,0 +1,516 @@
+{
+  "display_name": "Itadori",
+  "source_sheet": "AssetsSource/SpriteSheets/sheetA_ORIGINAL.png",
+  "sprite_scale": 1.4,
+  "categories": [
+    "Idle",
+    "Movement",
+    "Jump",
+    "Dash",
+    "Combat",
+    "AirCombat",
+    "SpecialMoves",
+    "Transformations"
+  ],
+  "movement": {
+    "walk_speed": 92,
+    "run_speed": 205,
+    "accel": 1600,
+    "decel": 2200,
+    "air_accel": 780,
+    "gravity": 1500,
+    "max_fall": 620,
+    "jump_velocity": -470,
+    "double_jump_velocity": -415,
+    "max_air_jumps": 1,
+    "dash_speed": 450,
+    "dash_time": 0.18,
+    "air_dash_speed": 410,
+    "air_dash_time": 0.16,
+    "max_air_dashes": 1,
+    "run_hold": 0.16,
+    "land_recovery": 0.12,
+    "knockdown_time": 1.15
+  },
+  "combat": {
+    "health": 1000,
+    "guard": 100,
+    "guard_regen": 14,
+    "counter_window": 12,
+    "knockdown_time": 1.15,
+    "hitstop_scale": 1.0,
+    "attacker_hitstop_scale": 0.5
+  },
+  "forms": {
+    "black_flash": {
+      "duration": 600,
+      "damage_scale": 1.2,
+      "speed_scale": 1.1,
+      "label": "Cursed energy surge"
+    }
+  },
+  "attacks": {
+    "light1": {
+      "anim": "light1",
+      "startup": 5,
+      "active": 3,
+      "recovery": 7,
+      "damage": 38,
+      "hitstun": 14,
+      "knockback": [
+        120,
+        0
+      ],
+      "hitbox": [
+        32,
+        -44,
+        42,
+        26
+      ],
+      "advance": 50,
+      "guard_damage": 12,
+      "hitstop": 2
+    },
+    "strong_forward": {
+      "anim": "strong_forward",
+      "startup": 11,
+      "active": 5,
+      "recovery": 16,
+      "damage": 75,
+      "reaction": "heavy",
+      "hitstun": 22,
+      "knockback": [
+        250,
+        -70
+      ],
+      "hitbox": [
+        46,
+        -42,
+        60,
+        32
+      ],
+      "advance": 240,
+      "guard_damage": 24,
+      "hitstop": 4
+    },
+    "strong_up": {
+      "anim": "strong_up",
+      "startup": 9,
+      "active": 5,
+      "recovery": 17,
+      "damage": 68,
+      "reaction": "launch",
+      "hitstun": 26,
+      "knockback": [
+        90,
+        -430
+      ],
+      "hitbox": [
+        26,
+        -60,
+        40,
+        60
+      ],
+      "advance": 40,
+      "guard_damage": 22,
+      "hitstop": 4,
+      "jump_cancel": true
+    },
+    "strong_down": {
+      "anim": "strong_down",
+      "startup": 10,
+      "active": 5,
+      "recovery": 15,
+      "damage": 66,
+      "reaction": "heavy",
+      "hitstun": 20,
+      "knockback": [
+        180,
+        -60
+      ],
+      "hitbox": [
+        36,
+        -20,
+        54,
+        28
+      ],
+      "advance": 120,
+      "guard_damage": 22,
+      "hitstop": 4
+    },
+    "air_attack": {
+      "anim": "air_attack",
+      "startup": 5,
+      "active": 5,
+      "recovery": 10,
+      "damage": 46,
+      "hitstun": 16,
+      "knockback": [
+        150,
+        -50
+      ],
+      "hitbox": [
+        32,
+        -40,
+        46,
+        36
+      ],
+      "guard_damage": 15,
+      "hitstop": 3,
+      "chain": "strong_air"
+    },
+    "strong_air": {
+      "anim": "strong_air",
+      "startup": 8,
+      "active": 6,
+      "recovery": 16,
+      "damage": 78,
+      "reaction": "heavy",
+      "hitstun": 22,
+      "knockback": [
+        230,
+        120
+      ],
+      "hitbox": [
+        32,
+        -26,
+        52,
+        46
+      ],
+      "guard_damage": 24,
+      "hitstop": 5
+    },
+    "cursed_jab": {
+      "anim": "cursed_jab",
+      "input": "special",
+      "cancel_level": 2,
+      "holds": [
+        6,
+        6,
+        6,
+        7,
+        7,
+        6,
+        8
+      ],
+      "startup": 18,
+      "active": 16,
+      "recovery": 12,
+      "damage": 90,
+      "hitstun": 26,
+      "knockback": [
+        260,
+        -120
+      ],
+      "hitbox": [
+        44,
+        -44,
+        60,
+        30
+      ],
+      "drive": [
+        [
+          0,
+          0
+        ],
+        [
+          18,
+          120
+        ],
+        [
+          34,
+          0
+        ]
+      ],
+      "guard_damage": 26,
+      "hitstop": 6,
+      "reaction": "special",
+      "jump_cancel": false
+    },
+    "cursed_beam": {
+      "anim": "cursed_beam",
+      "input": "special_forward",
+      "cancel_level": 2,
+      "holds": [
+        6,
+        6,
+        6,
+        8,
+        8,
+        7,
+        7,
+        7,
+        9
+      ],
+      "startup": 18,
+      "active": 22,
+      "recovery": 24,
+      "damage": 130,
+      "hitstun": 32,
+      "knockback": [
+        320,
+        -140
+      ],
+      "hitbox": [
+        80,
+        -44,
+        120,
+        28
+      ],
+      "drive": [
+        [
+          0,
+          0
+        ]
+      ],
+      "guard_damage": 34,
+      "hitstop": 7,
+      "reaction": "special",
+      "jump_cancel": false
+    },
+    "cursed_rise": {
+      "anim": "cursed_rise",
+      "input": "special_up",
+      "cancel_level": 2,
+      "holds": [
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        10
+      ],
+      "startup": 19,
+      "active": 20,
+      "recovery": 35,
+      "damage": 125,
+      "hitstun": 34,
+      "knockback": [
+        120,
+        -440
+      ],
+      "hitbox": [
+        26,
+        -72,
+        46,
+        86
+      ],
+      "drive": [
+        [
+          0,
+          0
+        ],
+        [
+          19,
+          90
+        ],
+        [
+          39,
+          0
+        ]
+      ],
+      "guard_damage": 32,
+      "hitstop": 7,
+      "reaction": "launch",
+      "jump_cancel": false
+    },
+    "cursed_slam": {
+      "anim": "cursed_slam",
+      "input": "special_down",
+      "cancel_level": 2,
+      "holds": [
+        6,
+        6,
+        7,
+        8,
+        8,
+        7,
+        8
+      ],
+      "startup": 19,
+      "active": 16,
+      "recovery": 15,
+      "damage": 105,
+      "hitstun": 28,
+      "knockback": [
+        200,
+        -90
+      ],
+      "hitbox": [
+        46,
+        -26,
+        72,
+        38
+      ],
+      "drive": [
+        [
+          0,
+          0
+        ],
+        [
+          19,
+          140
+        ],
+        [
+          35,
+          0
+        ]
+      ],
+      "guard_damage": 30,
+      "hitstop": 7,
+      "reaction": "special",
+      "jump_cancel": false
+    },
+    "ultimate": {
+      "anim": "ultimate",
+      "input": "transform",
+      "requires_form": "",
+      "cancel_level": 3,
+      "holds": [
+        7,
+        7,
+        7,
+        7,
+        10,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        10
+      ],
+      "startup": 104,
+      "active": 0,
+      "recovery": 0,
+      "damage": 0,
+      "hitstun": 0,
+      "knockback": [
+        0,
+        0
+      ],
+      "hitbox": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "drive": [
+        [
+          0,
+          0
+        ]
+      ],
+      "guard_damage": 0,
+      "hitstop": 0,
+      "reaction": "light",
+      "enters_form": "black_flash",
+      "jump_cancel": false
+    }
+  },
+  "states": {
+    "idle": {
+      "anim": "idle",
+      "fps": 8,
+      "loop": true
+    },
+    "run": {
+      "anim": "run",
+      "fps": 14,
+      "loop": true
+    },
+    "jump_rise": {
+      "anim": "jump",
+      "fps": 10,
+      "loop": false,
+      "frames": [
+        1
+      ]
+    },
+    "jump_fall": {
+      "anim": "jump",
+      "fps": 10,
+      "loop": false,
+      "frames": [
+        3
+      ]
+    },
+    "land": {
+      "anim": "jump",
+      "fps": 16,
+      "loop": false,
+      "frames": [
+        4,
+        5
+      ]
+    },
+    "dash": {
+      "anim": "dash",
+      "fps": 16,
+      "loop": false
+    },
+    "guard": {
+      "anim": "guard",
+      "fps": 10,
+      "loop": false
+    },
+    "hurt": {
+      "anim": "hurt",
+      "loop": false
+    },
+    "knockdown": {
+      "anim": "knockdown",
+      "loop": false
+    },
+    "light1": {
+      "anim": "light1",
+      "loop": false
+    },
+    "strong_forward": {
+      "anim": "strong_forward",
+      "loop": false
+    },
+    "strong_up": {
+      "anim": "strong_up",
+      "loop": false
+    },
+    "strong_down": {
+      "anim": "strong_down",
+      "loop": false
+    },
+    "air_attack": {
+      "anim": "air_attack",
+      "loop": false
+    },
+    "strong_air": {
+      "anim": "strong_air",
+      "loop": false
+    },
+    "cursed_jab": {
+      "anim": "cursed_jab",
+      "loop": false
+    },
+    "cursed_beam": {
+      "anim": "cursed_beam",
+      "loop": false
+    },
+    "cursed_rise": {
+      "anim": "cursed_rise",
+      "loop": false
+    },
+    "cursed_slam": {
+      "anim": "cursed_slam",
+      "loop": false
+    },
+    "ultimate": {
+      "anim": "ultimate",
+      "loop": false
+    }
+  }
+}

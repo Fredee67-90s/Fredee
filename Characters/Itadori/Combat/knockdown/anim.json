@@ -1,0 +1,109 @@
+{
+  "character": "Itadori",
+  "animation": "knockdown",
+  "sheet_label": "Down",
+  "source_band": [
+    740,
+    796
+  ],
+  "source_segments": [
+    [
+      740,
+      796
+    ]
+  ],
+  "content_band": [
+    744,
+    794
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    86,
+    54
+  ],
+  "ground_y": 52,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "knockdown_00.png",
+      "src": {
+        "x": 307,
+        "y": 745,
+        "w": 59,
+        "h": 34
+      },
+      "foot_offset": 15
+    },
+    {
+      "file": "knockdown_01.png",
+      "src": {
+        "x": 381,
+        "y": 745,
+        "w": 36,
+        "h": 38
+      },
+      "foot_offset": 11
+    },
+    {
+      "file": "knockdown_02.png",
+      "src": {
+        "x": 451,
+        "y": 780,
+        "w": 55,
+        "h": 14
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "knockdown_03.png",
+      "src": {
+        "x": 536,
+        "y": 767,
+        "w": 23,
+        "h": 27
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "knockdown_04.png",
+      "src": {
+        "x": 572,
+        "y": 757,
+        "w": 49,
+        "h": 28
+      },
+      "foot_offset": 9
+    },
+    {
+      "file": "knockdown_05.png",
+      "src": {
+        "x": 636,
+        "y": 744,
+        "w": 51,
+        "h": 48
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "knockdown_06.png",
+      "src": {
+        "x": 710,
+        "y": 759,
+        "w": 34,
+        "h": 35
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "knockdown_07.png",
+      "src": {
+        "x": 770,
+        "y": 751,
+        "w": 29,
+        "h": 43
+      },
+      "foot_offset": 0
+    }
+  ]
+}

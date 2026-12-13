@@ -1,0 +1,59 @@
+{
+  "character": "Itadori",
+  "animation": "guard",
+  "sheet_label": "Guard",
+  "source_band": [
+    645,
+    697
+  ],
+  "source_segments": [
+    [
+      645,
+      697
+    ]
+  ],
+  "content_band": [
+    645,
+    696
+  ],
+  "loop": false,
+  "fps": 10,
+  "canvas": [
+    40,
+    55
+  ],
+  "ground_y": 53,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "guard_00.png",
+      "src": {
+        "x": 21,
+        "y": 645,
+        "w": 33,
+        "h": 51
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "guard_01.png",
+      "src": {
+        "x": 70,
+        "y": 651,
+        "w": 34,
+        "h": 45
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "guard_02.png",
+      "src": {
+        "x": 124,
+        "y": 647,
+        "w": 33,
+        "h": 49
+      },
+      "foot_offset": 0
+    }
+  ]
+}

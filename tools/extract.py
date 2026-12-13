@@ -21,24 +21,39 @@ PAD = 2
 
 
 def cut(character, name, spec, im, mask):
-    by0, by1 = spec["band"]
-    band_h = by1 - by0
+    # A move can run across more than one row of the sheet - the Rasengan is
+    # drawn as a charge row and a strike row - so a spec may carry "segments"
+    # instead of a single band.  Order is kept exactly as listed.
+    segments = spec.get("segments")
+    if segments is None:
+        segments = [dict(band=spec["band"], frames=spec["frames"])]
+    by0, by1 = segments[0]["band"]
     boxes = []
-    for x0, x1 in spec["frames"]:
-        sub = mask[by0:by1, x0:x1]
-        ys = np.nonzero(sub.sum(axis=1))[0]
-        xs = np.nonzero(sub.sum(axis=0))[0]
-        if len(ys) == 0:
-            raise SystemExit(f"{character}/{name}: empty frame {x0}-{x1}")
-        boxes.append((x0 + int(xs[0]), x0 + int(xs[-1]) + 1,
-                      by0 + int(ys[0]), by0 + int(ys[-1]) + 1))
+    seg_of = []
+    for si, seg in enumerate(segments):
+        sy0, sy1 = seg["band"]
+        for x0, x1 in seg["frames"]:
+            sub = mask[sy0:sy1, x0:x1]
+            ys = np.nonzero(sub.sum(axis=1))[0]
+            xs = np.nonzero(sub.sum(axis=0))[0]
+            if len(ys) == 0:
+                raise SystemExit(f"{character}/{name}: empty frame {x0}-{x1} in y{sy0}-{sy1}")
+            boxes.append((x0 + int(xs[0]), x0 + int(xs[-1]) + 1,
+                          sy0 + int(ys[0]), sy0 + int(ys[-1]) + 1))
+            seg_of.append(si)
 
     # Anchor on the animation's own content, not the raw band: the band can be
-    # stretched by unrelated artwork sitting on the same line.
+    # stretched by unrelated artwork sitting on the same line.  Each segment
+    # is measured against ITS OWN floor - rows sit at different heights on the
+    # sheet, so sharing one absolute floor would drop later rows off-canvas.
+    seg_floor = {}
+    for b, si in zip(boxes, seg_of):
+        seg_floor[si] = max(seg_floor.get(si, 0), b[3])
+    above = [seg_floor[si] - b[2] for b, si in zip(boxes, seg_of)]
     top = min(b[2] for b in boxes)
-    bottom = max(b[3] for b in boxes)      # lowest pixel = the floor the feet stand on
+    bottom = max(b[3] for b in boxes)
     cw = max(b[1] - b[0] for b in boxes) + PAD * 2
-    ch = (bottom - top) + PAD * 2
+    ch = max(above) + PAD * 2
     ground = ch - PAD                      # y of the floor on the canvas
 
     out_dir = os.path.join(ROOT, "Characters", character, spec["folder"], name)
@@ -67,15 +82,16 @@ def cut(character, name, spec, im, mask):
             px = max(0, min(cw - crop.width, px))
         else:
             px = (cw - crop.width) // 2
-        py = PAD + (fy0 - top)
+        py = ground - above[i]
         canvas.paste(crop, (px, py), crop)
         fn = f"{name}_{i:02d}.png"
         canvas.save(os.path.join(out_dir, fn))
         frames.append(dict(file=fn, src=dict(x=fx0, y=fy0, w=fx1 - fx0, h=fy1 - fy0),
-                           foot_offset=ground - (PAD + (fy1 - top))))
+                           foot_offset=seg_floor[seg_of[i]] - fy1))
 
     manifest = dict(character=character, animation=name, sheet_label=spec["label"],
-                    source_band=[by0, by1], content_band=[top, bottom], loop=spec["loop"], fps=spec["fps"],
+                    source_band=[by0, by1],
+                    source_segments=[list(seg["band"]) for seg in segments], content_band=[top, bottom], loop=spec["loop"], fps=spec["fps"],
                     canvas=[cw, ch], ground_y=ground, frames=frames)
     with open(os.path.join(out_dir, "anim.json"), "w") as f:
         json.dump(manifest, f, indent=2)
@@ -91,7 +107,7 @@ def main():
             man = cut(character, name, spec, im, mask)
             summary.append(f"{character:7s} {name:7s} {len(man['frames']):2d} frames "
                            f"canvas {man['canvas'][0]}x{man['canvas'][1]}  "
-                           f"<- '{spec['label']}' y{spec['band'][0]}-{spec['band'][1]}")
+                           f"<- '{spec['label']}' y{man['source_band'][0]}-{man['source_band'][1]}")
     print("\n".join(summary))
 
 

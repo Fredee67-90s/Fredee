@@ -339,6 +339,51 @@ func run_tests() -> void:
 	_release_all()
 	await _steps(50)
 
+	# --- Rasengan: special move 1 off Naruto's sheet ------------------------
+	await _reset(60.0)
+	_check("Naruto has the Rasengan from the sheet",
+		p1.attacks.has("rasengan") and p1.lib.has_state("rasengan"),
+		"17 frames expected, loaded=%s" % str(p1.lib.has_state("rasengan")))
+	_check("the sphere FX came off the sheet too",
+		p1.lib.has_state("rasengan_fx"), "rasengan_fx loaded")
+	_check("the special is Naruto's alone, not shared",
+		not p2.attacks.has("rasengan"),
+		"Sasuke has it: %s" % str(p2.attacks.has("rasengan")))
+
+	await _press("p1_special")
+	await _steps(4)
+	_check("the special button throws the Rasengan",
+		p1.attack_id == "rasengan" and p1.state_name() == "rasengan",
+		"attack=%s anim=%s" % [p1.attack_id, p1.state_name()])
+	await _steps(20)
+	_check("the sphere appears while he charges", p1.fx_active(),
+		"fx up at tick %d" % p1.attack_tick)
+	await _shot("c11_rasengan_charge")
+	hp_before = p2.health
+	await _steps(45)
+	_check("the Rasengan hits harder than a light attack",
+		p2.health <= hp_before - 100,
+		"Sasuke hp %d -> %d" % [hp_before, p2.health])
+	await _shot("c12_rasengan_hit")
+	await _steps(40)
+	_check("the sphere is gone once the move ends", not p1.fx_active(),
+		"state=%s" % p1.state_name())
+	_release_all()
+	await _steps(40)
+
+	# --- and a landed normal cancels into it --------------------------------
+	await _reset(56.0)
+	await _press("p1_attack")
+	await _steps(8)
+	var hit := p1.hit_consumed
+	await _press("p1_special")
+	await _steps(4)
+	_check("a connected attack cancels into the special",
+		hit and p1.attack_id == "rasengan",
+		"hit=%s then %s" % [str(hit), p1.attack_id])
+	_release_all()
+	await _steps(90)
+
 	print("\n==== COMBAT TEST ====")
 	for r in results:
 		print(r)

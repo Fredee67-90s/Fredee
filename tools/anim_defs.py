@@ -52,6 +52,24 @@ NARUTO = {
     "strong_air": dict(folder="AirCombat", label="STRONG ATTACK (AIR)", band=(2505, 2562), loop=False, fps=15,
                    frames=[(7, 45), (55, 97), (115, 149), (205, 272), (280, 347), (357, 424)]),
     # --- Hit reactions -----------------------------------------------------
+    # SPECIAL MOVE 1 (WEAK): RASENGAN - label read at y2698.
+    # Drawn across two rows: the charge (10 frames, the clone helps shape the
+    # sphere) then the strike and recovery (7 frames).  Kept in sheet order.
+    "rasengan": dict(folder="SpecialMoves", label="SPECIAL MOVE 1 (WEAK): RASENGAN",
+        band=(2739, 2806), loop=False, fps=14, align="feet",
+        segments=[
+            dict(band=(2739, 2806), frames=[(11, 82), (88, 162), (168, 242), (248, 322),
+                                            (358, 418), (431, 484), (501, 553), (561, 621),
+                                            (634, 687), (705, 757)]),
+            dict(band=(2858, 2924), frames=[(18, 76), (82, 163), (169, 250), (256, 335),
+                                            (364, 417), (424, 477), (484, 537)]),
+        ],
+        frames=[]),
+    # The blue sphere from the same label's FX row.  The second box holds two
+    # spheres that touch; they are split at the column minimum, x59/60.
+    "rasengan_fx": dict(folder="Effects", label="SPECIAL MOVE 1 (WEAK): RASENGAN - sphere FX",
+        band=(2944, 2993), loop=True, fps=18, align="center",
+        frames=[(6, 29), (35, 59), (60, 91), (97, 127), (133, 163)]),
     "hurt": dict(folder="Combat", label="TAKING DAMAGE", band=(1048, 1117), loop=False, fps=14,
                  align="feet", frames=[(7, 60), (66, 114)]),
     "hurt_special": dict(folder="Combat", label="TAKING SPECIAL DAMAGE", band=(1048, 1117), loop=False, fps=14,

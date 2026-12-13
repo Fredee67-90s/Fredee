@@ -11,7 +11,7 @@ signal state_changed(new_state: String)
 signal took_hit(damage: int, blocked: bool)
 signal attack_started(attack_id: String)
 
-enum S { IDLE, WALK, RUN, JUMP, FALL, LAND, DASH, AIR_DASH, GUARD, ATTACK, HURT, KNOCKDOWN, GUARD_BREAK, CLASH, RAPID, STAGGER }
+enum S { IDLE, WALK, RUN, JUMP, FALL, LAND, DASH, AIR_DASH, GUARD, ATTACK, HURT, KNOCKDOWN, GUARD_BREAK, CLASH }
 
 const STATE_ANIM := {
 	S.IDLE: "idle", S.WALK: "walk", S.RUN: "run",
@@ -75,16 +75,6 @@ var clash_recoil := 26             ## ticks of recoil before they can act
 var clash_freeze := 110            ## ticks locked still before breaking apart
 var clash_lock := 0                ## cooldown so one run-in clashes once
 var _clash_dir := 0.0              ## which way this fighter gets thrown
-## Attack trade: two identical attacks meeting in the air between the pair.
-## Short, repeatable, and cancellable straight back into another attack, so
-## two players trading the same move keep trading it.
-## Rapid attack clash.  Nothing here is shared with the sprint clash above:
-## its own state, its own push, and it holds the character's own attack
-## animation rather than any brace pose.
-var rapid_push := 90.0             ## the small shove as blades intercept
-var stagger_time := 48             ## ticks the player who lost the beat is open
-var rapid_press := false           ## attack pressed - read and cleared by Stage
-var _rapid_anim := ""              ## the attack being exchanged
 var state_ticks := 0
 var combo_hits := 0                ## hits taken in the current combo
 
@@ -99,6 +89,8 @@ var _current_anim := ""
 var _since_block := 999
 var _launched := false
 var _buffered_attack := 0          ## ticks left on a buffered attack press
+var _buffered_special := 0         ## ticks left on a buffered special press
+var _fx: AnimatedSprite2D = null   ## the move's own effect from the sheet
 
 
 func _ready() -> void:
@@ -155,7 +147,8 @@ func _held(action: String) -> bool:
 func _physics_process(delta: float) -> void:
 	if _pressed("attack"):
 		_buffered_attack = 12
-		rapid_press = true
+	if _pressed("special"):
+		_buffered_special = 12
 
 	if hitstop > 0:
 		# Freeze during hit-stop: the input buffer and the counter window do not
@@ -169,6 +162,8 @@ func _physics_process(delta: float) -> void:
 	_since_block += 1
 	if _buffered_attack > 0:
 		_buffered_attack -= 1
+	if _buffered_special > 0:
+		_buffered_special -= 1
 	if clash_lock > 0:
 		clash_lock -= 1
 	if _sprite.speed_scale == 0.0:
@@ -194,10 +189,6 @@ func _physics_process(delta: float) -> void:
 			_tick_knockdown(delta)
 		S.CLASH:
 			_tick_clash(delta)
-		S.RAPID:
-			_tick_rapid(delta)
-		S.STAGGER:
-			_tick_stagger(delta)
 		_:
 			_tick_free(delta)
 
@@ -216,6 +207,12 @@ func _physics_process(delta: float) -> void:
 func _tick_free(delta: float) -> void:
 	var dir := _axis()
 	var on_floor := is_on_floor()
+
+	if _buffered_special > 0:
+		_buffered_special = 0
+		var sp := _pick_special()
+		if sp != "" and start_attack(sp):
+			return
 
 	if _buffered_attack > 0:
 		_buffered_attack = 0
@@ -332,6 +329,10 @@ func _tick_attack(delta: float) -> void:
 	if is_on_floor():
 		velocity.x = move_toward(velocity.x, 0.0, decel * 0.7 * delta)
 
+	if _fx == null and attack_data.has("fx") \
+			and attack_tick >= int(attack_data.get("fx_from", 0)):
+		_spawn_fx(attack_data)
+
 	# Landing a hit also lets you leave the ground, so a launcher carries
 	# straight into an air combo instead of ending the exchange.
 	if hit_consumed and is_on_floor() and _pressed("jump") \
@@ -345,6 +346,15 @@ func _tick_attack(delta: float) -> void:
 		_set_state(S.JUMP, true)
 		return
 
+	# A landed attack cancels into the special, which outranks every normal.
+	if hit_consumed and _buffered_special > 0:
+		var sp := _pick_special()
+		if sp != "" and sp != attack_id \
+				and _cancel_level(sp) > _cancel_level(attack_id):
+			_buffered_special = 0
+			start_attack(sp)
+			return
+
 	var chain_from := int(attack_data.get("startup", 4))
 	if _buffered_attack > 0 and attack_tick >= chain_from:
 		var next := _next_attack()
@@ -355,6 +365,38 @@ func _tick_attack(delta: float) -> void:
 
 	if attack_tick >= attack_total:
 		_end_attack()
+
+
+func _pick_special() -> String:
+	## The character's special, as marked in character.json.  Nothing is
+	## hardcoded here, so a new fighter only needs the data.
+	for id in attacks:
+		if String(attacks[id].get("input", "")) == "special":
+			return id
+	return ""
+
+
+func _spawn_fx(data: Dictionary) -> void:
+	## The effect comes off the same sheet as the move - the sphere drawn on
+	## the Rasengan's own FX row - not from anything invented here.
+	_clear_fx()
+	var anim := String(data.get("fx", ""))
+	if anim == "" or not lib.has_state(anim):
+		return
+	_fx = AnimatedSprite2D.new()
+	_fx.sprite_frames = lib.sprite_frames
+	_fx.animation = anim
+	_fx.z_index = 1
+	var off: Array = data.get("fx_offset", [24, -40])
+	_fx.position = Vector2(facing * float(off[0]), float(off[1]))
+	add_child(_fx)
+	_fx.play(anim)
+
+
+func _clear_fx() -> void:
+	if _fx != null and is_instance_valid(_fx):
+		_fx.queue_free()
+	_fx = null
 
 
 func _cancel_level(id: String) -> int:
@@ -384,6 +426,7 @@ func _next_attack() -> String:
 
 
 func _end_attack() -> void:
+	_clear_fx()
 	attack_id = ""
 	attack_data = {}
 	_restore_speed()
@@ -469,6 +512,7 @@ func receive_hit(attacker: Fighter, data: Dictionary) -> Dictionary:
 
 
 func _enter_hurt(reaction: String, hitstun: int) -> void:
+	_clear_fx()
 	var anim := "hurt"
 	match reaction:
 		"heavy": anim = "hurt_heavy" if lib.has_state("hurt_heavy") else "hurt"
@@ -499,6 +543,7 @@ func _enter_guard_break() -> void:
 
 
 func _enter_knockdown() -> void:
+	_clear_fx()
 	var anim := "knockdown" if lib.has_state("knockdown") else "hurt"
 	attack_id = ""
 	state = S.KNOCKDOWN
@@ -532,88 +577,6 @@ func _tick_knockdown(delta: float) -> void:
 		combo_hits = 0
 		_restore_speed()
 		_set_state(S.IDLE, true)
-
-
-# ---------------------------------------------------------------- attack trade
-func enter_rapid_clash(push: float, beat_ticks: int) -> void:
-	## Blades caught against each other.  The pose is this character's own
-	## attack - the move being intercepted - not a block and not the sprint
-	## clash brace.  The stage holds the state and judges the rhythm.
-	hit_consumed = true
-	_rapid_anim = _current_anim if _current_anim != "" else "idle"
-	attack_id = ""
-	attack_data = {}
-	state = S.RAPID
-	state_ticks = 0
-	rapid_press = false
-	velocity.x = push * rapid_push
-	if is_on_floor():
-		velocity.y = 0.0
-	_swing_again(beat_ticks)
-	state_changed.emit(_rapid_anim)
-
-
-func _swing_again(beat_ticks: int) -> void:
-	## One complete swing per beat.  Fitting the animation to the beat means
-	## it never stalls on its last frame waiting for the exchange, and it
-	## speeds up on its own as the beat tightens.
-	_current_anim = _rapid_anim
-	_sprite.play(_rapid_anim)
-	_sprite.frame = 0
-	_sprite.frame_progress = 0.0
-	_apply_offset(_rapid_anim)
-	_fit_animation_to(_rapid_anim, maxi(beat_ticks, 1))
-
-
-func rapid_beat_again(push: float, beat_ticks: int) -> void:
-	## Another exchange: shove again and keep swinging.
-	state_ticks = 0
-	rapid_press = false
-	velocity.x = push * rapid_push * 0.8
-	_swing_again(beat_ticks)
-
-
-func rapid_win() -> void:
-	## Free, against someone who is not.
-	_restore_speed()
-	_set_state(S.IDLE if is_on_floor() else S.FALL, true)
-
-
-func rapid_lose() -> void:
-	## Missed the beat: wide open until the stagger runs out.
-	var anim := "hurt_heavy2"
-	if not lib.has_state(anim):
-		anim = "hurt_heavy" if lib.has_state("hurt_heavy") else "hurt"
-	attack_id = ""
-	state = S.STAGGER
-	state_ticks = 0
-	_timer = float(stagger_time) / 60.0
-	_current_anim = anim
-	_restore_speed()
-	_sprite.play(anim)
-	_apply_offset(anim)
-	_fit_animation_to(anim, stagger_time)
-	state_changed.emit(anim)
-
-
-func _tick_rapid(delta: float) -> void:
-	## Held by the stage for the length of the beat.  The swing must never
-	## stop while the clash is up: a short attack animation would otherwise
-	## finish early and leave the character frozen mid-exchange.
-	velocity.x = move_toward(velocity.x, 0.0, decel * 1.2 * delta)
-	if not _sprite.is_playing():
-		_sprite.play(_rapid_anim)
-		_sprite.frame = 0
-		_sprite.frame_progress = 0.0
-
-
-func _tick_stagger(delta: float) -> void:
-	_timer -= delta
-	if is_on_floor():
-		velocity.x = move_toward(velocity.x, 0.0, decel * 0.5 * delta)
-	if _timer <= 0.0:
-		_restore_speed()
-		_set_state(S.IDLE if is_on_floor() else S.FALL, true)
 
 
 # --------------------------------------------------------------- sprint clash
@@ -744,7 +707,7 @@ func _fit_animation_to(anim: String, ticks: int) -> void:
 
 
 func _update_facing() -> void:
-	if state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH, S.RAPID, S.STAGGER]:
+	if state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH]:
 		_sprite.flip_h = facing < 0
 		return
 	var want := facing
@@ -811,12 +774,8 @@ func _apply_offset(anim: String) -> void:
 	_sprite.offset = Vector2(-size.x * 0.5, -(size.y - below_floor))
 
 
-func anim_playing() -> bool:
-	return _sprite.is_playing()
-
-
-func anim_frame() -> int:
-	return _sprite.frame
+func fx_active() -> bool:
+	return _fx != null and is_instance_valid(_fx)
 
 
 func state_name() -> String:
@@ -824,4 +783,4 @@ func state_name() -> String:
 
 
 func is_busy() -> bool:
-	return state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH, S.RAPID, S.STAGGER]
+	return state in [S.ATTACK, S.HURT, S.KNOCKDOWN, S.GUARD_BREAK, S.CLASH]

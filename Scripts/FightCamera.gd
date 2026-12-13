@@ -39,8 +39,7 @@ func shake(power: float, time: float) -> void:
 
 func kick(dir: Vector2, power: float) -> void:
 	## A sharp directional shove, not a tremble: the camera snaps one way and
-	## springs back.  Used by the rapid clash so each exchange reads as a
-	## distinct impact rather than a rumble.
+	## springs back, for a single sharp impact rather than a rumble.
 	_kick = dir.normalized() * power
 	_kick_life = 1.0
 

@@ -7,7 +7,9 @@
     "Jump",
     "Dash",
     "Combat",
-    "AirCombat"
+    "AirCombat",
+    "SpecialMoves",
+    "Effects"
   ],
   "movement": {
     "walk_speed": 85,
@@ -143,6 +145,14 @@
     "knockdown": {
       "anim": "knockdown",
       "loop": false
+    },
+    "rasengan": {
+      "anim": "rasengan"
+    },
+    "rasengan_fx": {
+      "anim": "rasengan_fx",
+      "loop": true,
+      "fps": 18
     }
   },
   "combat": {
@@ -371,6 +381,37 @@
       ],
       "guard_damage": 24,
       "hitstop": 5
+    },
+    "rasengan": {
+      "anim": "rasengan",
+      "input": "special",
+      "cancel_level": 2,
+      "startup": 43,
+      "active": 17,
+      "recovery": 13,
+      "damage": 120,
+      "hitstun": 34,
+      "knockback": [
+        330,
+        -210
+      ],
+      "hitbox": [
+        46,
+        -34,
+        54,
+        36
+      ],
+      "advance": 150,
+      "guard_damage": 34,
+      "hitstop": 7,
+      "reaction": "special",
+      "fx": "rasengan_fx",
+      "fx_offset": [
+        24,
+        -40
+      ],
+      "fx_from": 18,
+      "jump_cancel": false
     }
   }
 }

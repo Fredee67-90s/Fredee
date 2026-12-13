@@ -12,6 +12,7 @@ const P1 := {
 	"dash":   [KEY_SHIFT],
 	"attack": [KEY_J],
 	"guard":  [KEY_K],
+	"special":[KEY_L],
 }
 
 const P2 := {
@@ -23,6 +24,7 @@ const P2 := {
 	"dash":   [KEY_KP_1],
 	"attack": [KEY_KP_2],
 	"guard":  [KEY_KP_3],
+	"special":[KEY_KP_4],
 }
 
 

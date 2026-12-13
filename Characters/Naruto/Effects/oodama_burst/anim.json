@@ -1,0 +1,99 @@
+{
+  "character": "Naruto",
+  "animation": "oodama_burst",
+  "sheet_label": "Oodama Rasengan - the sphere blowing out",
+  "source_band": [
+    226,
+    300
+  ],
+  "source_segments": [
+    [
+      226,
+      300
+    ]
+  ],
+  "content_band": [
+    233,
+    293
+  ],
+  "loop": false,
+  "fps": 16,
+  "canvas": [
+    30,
+    32
+  ],
+  "ground_y": 31,
+  "downscale": 2,
+  "frames": [
+    {
+      "file": "oodama_burst_00.png",
+      "src": {
+        "x": 437,
+        "y": 233,
+        "w": 56,
+        "h": 60
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "oodama_burst_01.png",
+      "src": {
+        "x": 505,
+        "y": 239,
+        "w": 48,
+        "h": 48
+      },
+      "foot_offset": 6
+    },
+    {
+      "file": "oodama_burst_02.png",
+      "src": {
+        "x": 565,
+        "y": 239,
+        "w": 48,
+        "h": 48
+      },
+      "foot_offset": 6
+    },
+    {
+      "file": "oodama_burst_03.png",
+      "src": {
+        "x": 625,
+        "y": 245,
+        "w": 36,
+        "h": 36
+      },
+      "foot_offset": 12
+    },
+    {
+      "file": "oodama_burst_04.png",
+      "src": {
+        "x": 669,
+        "y": 251,
+        "w": 24,
+        "h": 24
+      },
+      "foot_offset": 18
+    },
+    {
+      "file": "oodama_burst_05.png",
+      "src": {
+        "x": 699,
+        "y": 252,
+        "w": 22,
+        "h": 22
+      },
+      "foot_offset": 19
+    },
+    {
+      "file": "oodama_burst_06.png",
+      "src": {
+        "x": 725,
+        "y": 254,
+        "w": 18,
+        "h": 18
+      },
+      "foot_offset": 21
+    }
+  ]
+}

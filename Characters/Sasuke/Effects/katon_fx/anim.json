@@ -1,0 +1,89 @@
+{
+  "character": "Sasuke",
+  "animation": "katon_fx",
+  "sheet_label": "Katon no jutsu - flame jet",
+  "source_band": [
+    5672,
+    5725
+  ],
+  "source_segments": [
+    [
+      5672,
+      5725
+    ]
+  ],
+  "content_band": [
+    5672,
+    5724
+  ],
+  "loop": true,
+  "fps": 16,
+  "canvas": [
+    80,
+    56
+  ],
+  "ground_y": 54,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "katon_fx_00.png",
+      "src": {
+        "x": 7,
+        "y": 5676,
+        "w": 60,
+        "h": 48
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "katon_fx_01.png",
+      "src": {
+        "x": 70,
+        "y": 5679,
+        "w": 58,
+        "h": 39
+      },
+      "foot_offset": 6
+    },
+    {
+      "file": "katon_fx_02.png",
+      "src": {
+        "x": 128,
+        "y": 5672,
+        "w": 53,
+        "h": 52
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "katon_fx_03.png",
+      "src": {
+        "x": 181,
+        "y": 5672,
+        "w": 59,
+        "h": 46
+      },
+      "foot_offset": 6
+    },
+    {
+      "file": "katon_fx_04.png",
+      "src": {
+        "x": 240,
+        "y": 5672,
+        "w": 62,
+        "h": 52
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "katon_fx_05.png",
+      "src": {
+        "x": 302,
+        "y": 5672,
+        "w": 76,
+        "h": 46
+      },
+      "foot_offset": 6
+    }
+  ]
+}

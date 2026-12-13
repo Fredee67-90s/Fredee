@@ -1,0 +1,89 @@
+{
+  "character": "Naruto",
+  "animation": "kage_bunshin_cloud",
+  "sheet_label": "KAGE BUNSHIN - summoning smoke",
+  "source_band": [
+    3208,
+    3314
+  ],
+  "source_segments": [
+    [
+      3208,
+      3314
+    ]
+  ],
+  "content_band": [
+    3208,
+    3314
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    92,
+    110
+  ],
+  "ground_y": 108,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "kage_bunshin_cloud_00.png",
+      "src": {
+        "x": 7,
+        "y": 3278,
+        "w": 25,
+        "h": 36
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kage_bunshin_cloud_01.png",
+      "src": {
+        "x": 48,
+        "y": 3212,
+        "w": 75,
+        "h": 102
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kage_bunshin_cloud_02.png",
+      "src": {
+        "x": 138,
+        "y": 3209,
+        "w": 78,
+        "h": 93
+      },
+      "foot_offset": 12
+    },
+    {
+      "file": "kage_bunshin_cloud_03.png",
+      "src": {
+        "x": 233,
+        "y": 3209,
+        "w": 80,
+        "h": 69
+      },
+      "foot_offset": 36
+    },
+    {
+      "file": "kage_bunshin_cloud_04.png",
+      "src": {
+        "x": 333,
+        "y": 3208,
+        "w": 47,
+        "h": 36
+      },
+      "foot_offset": 70
+    },
+    {
+      "file": "kage_bunshin_cloud_05.png",
+      "src": {
+        "x": 390,
+        "y": 3219,
+        "w": 34,
+        "h": 35
+      },
+      "foot_offset": 60
+    }
+  ]
+}

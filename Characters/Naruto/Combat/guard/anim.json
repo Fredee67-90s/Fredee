@@ -23,6 +23,7 @@
     65
   ],
   "ground_y": 63,
+  "downscale": 1,
   "frames": [
     {
       "file": "guard_00.png",

@@ -1,0 +1,69 @@
+{
+  "character": "Naruto",
+  "animation": "oodama_fx",
+  "sheet_label": "Oodama Rasengan - giant sphere",
+  "source_band": [
+    226,
+    300
+  ],
+  "source_segments": [
+    [
+      226,
+      300
+    ]
+  ],
+  "content_band": [
+    228,
+    298
+  ],
+  "loop": true,
+  "fps": 14,
+  "canvas": [
+    37,
+    37
+  ],
+  "ground_y": 36,
+  "downscale": 2,
+  "frames": [
+    {
+      "file": "oodama_fx_00.png",
+      "src": {
+        "x": 132,
+        "y": 228,
+        "w": 70,
+        "h": 70
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "oodama_fx_01.png",
+      "src": {
+        "x": 211,
+        "y": 230,
+        "w": 60,
+        "h": 65
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "oodama_fx_02.png",
+      "src": {
+        "x": 284,
+        "y": 231,
+        "w": 60,
+        "h": 65
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "oodama_fx_03.png",
+      "src": {
+        "x": 356,
+        "y": 229,
+        "w": 68,
+        "h": 68
+      },
+      "foot_offset": 1
+    }
+  ]
+}

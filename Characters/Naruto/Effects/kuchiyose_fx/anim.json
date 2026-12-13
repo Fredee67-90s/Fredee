@@ -1,0 +1,39 @@
+{
+  "character": "Naruto",
+  "animation": "kuchiyose_fx",
+  "sheet_label": "KUCHIYOSE NO JUTSU - summoning seal",
+  "source_band": [
+    4066,
+    4140
+  ],
+  "source_segments": [
+    [
+      4066,
+      4140
+    ]
+  ],
+  "content_band": [
+    4077,
+    4139
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    94,
+    66
+  ],
+  "ground_y": 64,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "kuchiyose_fx_00.png",
+      "src": {
+        "x": 396,
+        "y": 4077,
+        "w": 90,
+        "h": 62
+      },
+      "foot_offset": 0
+    }
+  ]
+}

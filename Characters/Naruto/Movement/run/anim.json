@@ -23,6 +23,7 @@
     57
   ],
   "ground_y": 55,
+  "downscale": 1,
   "frames": [
     {
       "file": "run_00.png",

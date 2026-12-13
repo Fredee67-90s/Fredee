@@ -1,0 +1,39 @@
+{
+  "character": "Sasuke",
+  "animation": "tsukuyomi_fx",
+  "sheet_label": "SPECIAL MOVE 5 - Mangekyou",
+  "source_band": [
+    2582,
+    2660
+  ],
+  "source_segments": [
+    [
+      2582,
+      2660
+    ]
+  ],
+  "content_band": [
+    2611,
+    2659
+  ],
+  "loop": false,
+  "fps": 8,
+  "canvas": [
+    52,
+    52
+  ],
+  "ground_y": 50,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "tsukuyomi_fx_00.png",
+      "src": {
+        "x": 201,
+        "y": 2611,
+        "w": 48,
+        "h": 48
+      },
+      "foot_offset": 0
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "character": "Naruto",
+  "animation": "rasen_shuriken_fx",
+  "sheet_label": "FUUTON RASEN SHURIKEN - spinning disc",
+  "source_band": [
+    3699,
+    3760
+  ],
+  "source_segments": [
+    [
+      3699,
+      3760
+    ]
+  ],
+  "content_band": [
+    3699,
+    3752
+  ],
+  "loop": true,
+  "fps": 18,
+  "canvas": [
+    40,
+    57
+  ],
+  "ground_y": 55,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "rasen_shuriken_fx_00.png",
+      "src": {
+        "x": 339,
+        "y": 3701,
+        "w": 32,
+        "h": 50
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "rasen_shuriken_fx_01.png",
+      "src": {
+        "x": 384,
+        "y": 3700,
+        "w": 31,
+        "h": 49
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "rasen_shuriken_fx_02.png",
+      "src": {
+        "x": 425,
+        "y": 3699,
+        "w": 35,
+        "h": 53
+      },
+      "foot_offset": 0
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "character": "Sasuke",
+  "animation": "katon",
+  "sheet_label": "SPECIAL MOVE 1 (WEAK/STRONG): KATON",
+  "source_band": [
+    2215,
+    2296
+  ],
+  "source_segments": [
+    [
+      2215,
+      2296
+    ]
+  ],
+  "content_band": [
+    2215,
+    2290
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    72,
+    79
+  ],
+  "ground_y": 77,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "katon_00.png",
+      "src": {
+        "x": 8,
+        "y": 2215,
+        "w": 36,
+        "h": 75
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "katon_01.png",
+      "src": {
+        "x": 50,
+        "y": 2215,
+        "w": 36,
+        "h": 75
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "katon_02.png",
+      "src": {
+        "x": 92,
+        "y": 2216,
+        "w": 39,
+        "h": 74
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "katon_03.png",
+      "src": {
+        "x": 137,
+        "y": 2215,
+        "w": 40,
+        "h": 75
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "katon_04.png",
+      "src": {
+        "x": 183,
+        "y": 2230,
+        "w": 55,
+        "h": 60
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "katon_05.png",
+      "src": {
+        "x": 244,
+        "y": 2231,
+        "w": 56,
+        "h": 59
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "katon_06.png",
+      "src": {
+        "x": 306,
+        "y": 2222,
+        "w": 45,
+        "h": 68
+      },
+      "foot_offset": 0
+    }
+  ]
+}

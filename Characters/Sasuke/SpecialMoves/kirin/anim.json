@@ -1,0 +1,139 @@
+{
+  "character": "Sasuke",
+  "animation": "kirin",
+  "sheet_label": "SPECIAL MOVE 3 (WEAK/STRONG): KIRIN",
+  "source_band": [
+    2468,
+    2548
+  ],
+  "source_segments": [
+    [
+      2468,
+      2548
+    ]
+  ],
+  "content_band": [
+    2468,
+    2547
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    74,
+    83
+  ],
+  "ground_y": 81,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "kirin_00.png",
+      "src": {
+        "x": 5,
+        "y": 2471,
+        "w": 36,
+        "h": 75
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "kirin_01.png",
+      "src": {
+        "x": 47,
+        "y": 2471,
+        "w": 36,
+        "h": 75
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "kirin_02.png",
+      "src": {
+        "x": 89,
+        "y": 2472,
+        "w": 39,
+        "h": 74
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "kirin_03.png",
+      "src": {
+        "x": 134,
+        "y": 2471,
+        "w": 40,
+        "h": 75
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "kirin_04.png",
+      "src": {
+        "x": 180,
+        "y": 2476,
+        "w": 46,
+        "h": 70
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "kirin_05.png",
+      "src": {
+        "x": 232,
+        "y": 2477,
+        "w": 47,
+        "h": 69
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "kirin_06.png",
+      "src": {
+        "x": 298,
+        "y": 2468,
+        "w": 38,
+        "h": 79
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kirin_07.png",
+      "src": {
+        "x": 346,
+        "y": 2478,
+        "w": 39,
+        "h": 69
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kirin_08.png",
+      "src": {
+        "x": 393,
+        "y": 2474,
+        "w": 36,
+        "h": 73
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kirin_09.png",
+      "src": {
+        "x": 435,
+        "y": 2471,
+        "w": 58,
+        "h": 74
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "kirin_10.png",
+      "src": {
+        "x": 499,
+        "y": 2471,
+        "w": 57,
+        "h": 74
+      },
+      "foot_offset": 2
+    }
+  ]
+}

@@ -23,6 +23,7 @@
     62
   ],
   "ground_y": 60,
+  "downscale": 1,
   "frames": [
     {
       "file": "hurt_heavy_00.png",

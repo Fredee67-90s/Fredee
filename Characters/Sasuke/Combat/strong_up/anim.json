@@ -23,6 +23,7 @@
     80
   ],
   "ground_y": 78,
+  "downscale": 1,
   "frames": [
     {
       "file": "strong_up_00.png",

@@ -1,0 +1,73 @@
+{
+  "character": "Naruto",
+  "animation": "kyuubi",
+  "sheet_label": "SPECIAL MOVE 5: KYUUBI CHAKRA MODE (3 TAILS)",
+  "source_band": [
+    3814,
+    3878
+  ],
+  "source_segments": [
+    [
+      3814,
+      3878
+    ],
+    [
+      3885,
+      3959
+    ]
+  ],
+  "content_band": [
+    3814,
+    3958
+  ],
+  "loop": false,
+  "fps": 10,
+  "canvas": [
+    110,
+    77
+  ],
+  "ground_y": 75,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "kyuubi_00.png",
+      "src": {
+        "x": 15,
+        "y": 3816,
+        "w": 65,
+        "h": 58
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "kyuubi_01.png",
+      "src": {
+        "x": 86,
+        "y": 3814,
+        "w": 78,
+        "h": 63
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kyuubi_02.png",
+      "src": {
+        "x": 170,
+        "y": 3816,
+        "w": 77,
+        "h": 61
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kyuubi_03.png",
+      "src": {
+        "x": 162,
+        "y": 3885,
+        "w": 51,
+        "h": 73
+      },
+      "foot_offset": 0
+    }
+  ]
+}

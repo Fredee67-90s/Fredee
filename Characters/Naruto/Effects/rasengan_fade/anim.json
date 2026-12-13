@@ -1,0 +1,59 @@
+{
+  "character": "Naruto",
+  "animation": "rasengan_fade",
+  "sheet_label": "Rasengan - sphere dying away",
+  "source_band": [
+    106,
+    154
+  ],
+  "source_segments": [
+    [
+      106,
+      154
+    ]
+  ],
+  "content_band": [
+    114,
+    144
+  ],
+  "loop": false,
+  "fps": 16,
+  "canvas": [
+    18,
+    17
+  ],
+  "ground_y": 16,
+  "downscale": 2,
+  "frames": [
+    {
+      "file": "rasengan_fade_00.png",
+      "src": {
+        "x": 208,
+        "y": 114,
+        "w": 31,
+        "h": 30
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "rasengan_fade_01.png",
+      "src": {
+        "x": 245,
+        "y": 119,
+        "w": 21,
+        "h": 22
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "rasengan_fade_02.png",
+      "src": {
+        "x": 271,
+        "y": 122,
+        "w": 16,
+        "h": 16
+      },
+      "foot_offset": 6
+    }
+  ]
+}

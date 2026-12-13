@@ -1,0 +1,109 @@
+{
+  "character": "Sasuke",
+  "animation": "chidori",
+  "sheet_label": "SPECIAL MOVE 2 (WEAK/STRONG): CHIDORI",
+  "source_band": [
+    2355,
+    2428
+  ],
+  "source_segments": [
+    [
+      2355,
+      2428
+    ]
+  ],
+  "content_band": [
+    2355,
+    2427
+  ],
+  "loop": false,
+  "fps": 15,
+  "canvas": [
+    108,
+    76
+  ],
+  "ground_y": 74,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "chidori_00.png",
+      "src": {
+        "x": 14,
+        "y": 2363,
+        "w": 54,
+        "h": 63
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "chidori_01.png",
+      "src": {
+        "x": 81,
+        "y": 2371,
+        "w": 57,
+        "h": 54
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "chidori_02.png",
+      "src": {
+        "x": 147,
+        "y": 2370,
+        "w": 63,
+        "h": 54
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "chidori_03.png",
+      "src": {
+        "x": 226,
+        "y": 2361,
+        "w": 69,
+        "h": 65
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "chidori_04.png",
+      "src": {
+        "x": 306,
+        "y": 2355,
+        "w": 36,
+        "h": 72
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "chidori_05.png",
+      "src": {
+        "x": 360,
+        "y": 2356,
+        "w": 65,
+        "h": 71
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "chidori_06.png",
+      "src": {
+        "x": 427,
+        "y": 2356,
+        "w": 71,
+        "h": 71
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "chidori_07.png",
+      "src": {
+        "x": 511,
+        "y": 2356,
+        "w": 53,
+        "h": 71
+      },
+      "foot_offset": 0
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "character": "Naruto",
+  "animation": "kuchiyose",
+  "sheet_label": "SPECIAL MOVE 6: KUCHIYOSE NO JUTSU (GAMAKICHI)",
+  "source_band": [
+    4066,
+    4140
+  ],
+  "source_segments": [
+    [
+      4066,
+      4140
+    ]
+  ],
+  "content_band": [
+    4066,
+    4138
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    72,
+    76
+  ],
+  "ground_y": 74,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "kuchiyose_00.png",
+      "src": {
+        "x": 26,
+        "y": 4066,
+        "w": 53,
+        "h": 71
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "kuchiyose_01.png",
+      "src": {
+        "x": 94,
+        "y": 4069,
+        "w": 56,
+        "h": 68
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "kuchiyose_02.png",
+      "src": {
+        "x": 168,
+        "y": 4087,
+        "w": 54,
+        "h": 51
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kuchiyose_03.png",
+      "src": {
+        "x": 237,
+        "y": 4085,
+        "w": 54,
+        "h": 53
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kuchiyose_04.png",
+      "src": {
+        "x": 307,
+        "y": 4083,
+        "w": 54,
+        "h": 55
+      },
+      "foot_offset": 0
+    }
+  ]
+}

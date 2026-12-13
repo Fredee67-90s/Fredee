@@ -27,6 +27,7 @@
     69
   ],
   "ground_y": 67,
+  "downscale": 1,
   "frames": [
     {
       "file": "rasengan_solo_00.png",

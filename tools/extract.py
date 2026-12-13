@@ -15,8 +15,22 @@ import sheet_tools as st
 from anim_defs import CHARACTERS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+## character -> (key name in sheet_tools.KEY, file under AssetsSource)
 SHEETS = {"Naruto": ("naruto", "naruto_sheet_ORIGINAL.png"),
-          "Sasuke": ("sasuke", "sasuke_sheet_ORIGINAL.png")}
+          "Sasuke": ("sasuke", "sasuke_sheet_ORIGINAL.png"),
+          "Itadori": ("itadori", "sheetA_ORIGINAL.png"),
+          "SasukeAdult": ("sasuke_adult", "sheetB_ORIGINAL.png"),
+          "Boruto": ("boruto", "sheetC_ORIGINAL.png"),
+          "SasukeCloak": ("sasuke_cloak", "sheetD_ORIGINAL.jpg")}
+
+## Sheets that are not a character's own - a shared effects sheet an
+## animation can name with spec["sheet"].  Cut the same way, nothing special.
+EXTRA_SHEETS = {"rasengan_fx": ("rasengan_fx",
+                                os.path.join("Effects",
+                                             "rasengan_fx_strip_ORIGINAL.png"))}
+
+## The JPEG was saved lossily, so its green is never exactly one value.
+TOL = {"sasuke_cloak": 90}
 PAD = 2
 
 
@@ -75,6 +89,15 @@ def cut(character, name, spec, im, mask):
     ch = max(above) + PAD * 2
     ground = ch - PAD                      # y of the floor on the canvas
 
+    # An effect has no feet.  A sphere that swells and shrinks has to grow
+    # from its middle, so its frames are centred on the canvas instead of
+    # standing on the band's floor.
+    if spec.get("vcenter"):
+        maxh = max(b[3] - b[2] for b in boxes)
+        ch = maxh + PAD * 2
+        ground = ch - PAD
+        above = [ground - PAD - (maxh - (b[3] - b[2])) // 2 for b in boxes]
+
     # Work out each frame's anchor column first, then size the canvas so every
     # frame fits around it.  Sizing on the widest frame instead would clamp an
     # off-centre anchor back to the edge - which is what used to shove the
@@ -116,6 +139,11 @@ def cut(character, name, spec, im, mask):
     half = int(math.ceil(max(left, right)))
     cw = 2 * half + PAD * 2
 
+    down = int(spec.get("downscale", 1))
+    if down > 1:
+        cw += cw % down
+        ch += ch % down
+
     out_dir = os.path.join(ROOT, "Characters", character, spec["folder"], name)
     if os.path.isdir(out_dir):
         shutil.rmtree(out_dir)
@@ -123,17 +151,21 @@ def cut(character, name, spec, im, mask):
 
     frames = []
     for i, (fx0, fx1, fy0, fy1) in enumerate(boxes):
-        crop = im.crop((fx0, fy0, fx1, fy1)).convert("RGBA")
+        # sheet_tools.load already put the right alpha on the sheet, whatever
+        # it was drawn on - a flat key, its own alpha, or black for a glow.
+        crop = im.crop((fx0, fy0, fx1, fy1))
         arr = np.array(crop)
-        key = np.array(st.KEY[SHEETS[character][0]])
-        flat = np.abs(arr[:, :, :3].astype(int) - key).sum(axis=2) <= 14
-        arr[flat] = (0, 0, 0, 0)
         crop = Image.fromarray(arr, "RGBA")
 
         canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
         px = int(round(PAD + half - anchors[i]))
         py = ground - above[i]
         canvas.paste(crop, (px, py), crop)
+        # The effects sheet is drawn at a bigger scale than the fighters, so
+        # an effect can say how far down to bring it.  Area-averaged, because
+        # the source is smooth glow art rather than hard pixels.
+        if down > 1:
+            canvas = canvas.resize((cw // down, ch // down), Image.BOX)
         fn = f"{name}_{i:02d}.png"
         canvas.save(os.path.join(out_dir, fn))
         frames.append(dict(file=fn, src=dict(x=fx0, y=fy0, w=fx1 - fx0, h=fy1 - fy0),
@@ -142,19 +174,30 @@ def cut(character, name, spec, im, mask):
     manifest = dict(character=character, animation=name, sheet_label=spec["label"],
                     source_band=[by0, by1],
                     source_segments=[list(seg["band"]) for seg in segments], content_band=[top, bottom], loop=spec["loop"], fps=spec["fps"],
-                    canvas=[cw, ch], ground_y=ground, frames=frames)
+                    canvas=[cw // down, ch // down], ground_y=ground // down,
+                    downscale=down, frames=frames)
     with open(os.path.join(out_dir, "anim.json"), "w") as f:
         json.dump(manifest, f, indent=2)
     return manifest
 
 
+def _open(key, rel):
+    return st.load(os.path.join(ROOT, "AssetsSource", rel), st.KEY[key],
+                   TOL.get(key, 14))
+
+
 def main():
     summary = []
+    extra = {}
+    for alias, (key, rel) in EXTRA_SHEETS.items():
+        im, _, mask = _open(key, rel)
+        extra[alias] = (im, mask)
     for character, anims in CHARACTERS.items():
         key, fn = SHEETS[character]
-        im, _, mask = st.load(os.path.join(ROOT, "AssetsSource", "SpriteSheets", fn), st.KEY[key])
+        im, _, mask = _open(key, os.path.join("SpriteSheets", fn))
         for name, spec in anims.items():
-            man = cut(character, name, spec, im, mask)
+            src_im, src_mask = extra.get(spec.get("sheet", ""), (im, mask))
+            man = cut(character, name, spec, src_im, src_mask)
             summary.append(f"{character:7s} {name:7s} {len(man['frames']):2d} frames "
                            f"canvas {man['canvas'][0]}x{man['canvas'][1]}  "
                            f"<- '{spec['label']}' y{man['source_band'][0]}-{man['source_band'][1]}")

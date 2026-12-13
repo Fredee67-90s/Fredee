@@ -23,6 +23,7 @@
     79
   ],
   "ground_y": 77,
+  "downscale": 1,
   "frames": [
     {
       "file": "light1_00.png",

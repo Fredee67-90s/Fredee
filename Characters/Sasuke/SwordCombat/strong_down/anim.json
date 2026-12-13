@@ -23,6 +23,7 @@
     92
   ],
   "ground_y": 90,
+  "downscale": 1,
   "frames": [
     {
       "file": "strong_down_00.png",

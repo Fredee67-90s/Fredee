@@ -23,6 +23,7 @@
     76
   ],
   "ground_y": 74,
+  "downscale": 1,
   "frames": [
     {
       "file": "idle_00.png",

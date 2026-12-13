@@ -8,7 +8,9 @@
     "Dash",
     "Combat",
     "AirCombat",
-    "SwordCombat"
+    "SwordCombat",
+    "SpecialMoves",
+    "Effects"
   ],
   "note": "The blue sheet carries no WALK animation. No walk is invented here: slow movement falls back to RUN until the designer decides.",
   "movement": {
@@ -137,6 +139,28 @@
     "knockdown": {
       "anim": "knockdown",
       "loop": false
+    },
+    "katon": {
+      "anim": "katon"
+    },
+    "chidori": {
+      "anim": "chidori"
+    },
+    "kirin": {
+      "anim": "kirin"
+    },
+    "tsukuyomi": {
+      "anim": "tsukuyomi"
+    },
+    "katon_fx": {
+      "anim": "katon_fx",
+      "loop": true,
+      "fps": 16
+    },
+    "tsukuyomi_fx": {
+      "anim": "tsukuyomi_fx",
+      "loop": false,
+      "fps": 8
     }
   },
   "combat": {
@@ -344,6 +368,200 @@
       ],
       "guard_damage": 16,
       "hitstop": 3
+    },
+    "katon": {
+      "anim": "katon",
+      "input": "special_forward",
+      "cancel_level": 2,
+      "holds": [
+        7,
+        7,
+        7,
+        7,
+        10,
+        10,
+        12
+      ],
+      "startup": 28,
+      "active": 20,
+      "recovery": 12,
+      "damage": 110,
+      "hitstun": 32,
+      "knockback": [
+        300,
+        -150
+      ],
+      "hitbox": [
+        70,
+        -48,
+        110,
+        34
+      ],
+      "drive": [
+        [
+          0,
+          0
+        ]
+      ],
+      "guard_damage": 32,
+      "hitstop": 6,
+      "reaction": "special",
+      "fx": "katon_fx",
+      "fx_from": 28,
+      "fx_offset": [
+        62,
+        -48
+      ],
+      "fx_track": [
+        [
+          28,
+          62,
+          -48
+        ],
+        [
+          38,
+          74,
+          -46
+        ]
+      ],
+      "jump_cancel": false
+    },
+    "chidori": {
+      "anim": "chidori",
+      "input": "special",
+      "cancel_level": 2,
+      "holds": [
+        6,
+        7,
+        7,
+        6,
+        5,
+        6,
+        6,
+        9
+      ],
+      "startup": 20,
+      "active": 20,
+      "recovery": 12,
+      "damage": 125,
+      "hitstun": 34,
+      "knockback": [
+        340,
+        -200
+      ],
+      "hitbox": [
+        46,
+        -46,
+        54,
+        34
+      ],
+      "drive": [
+        [
+          0,
+          0
+        ],
+        [
+          20,
+          320
+        ],
+        [
+          31,
+          80
+        ],
+        [
+          43,
+          0
+        ]
+      ],
+      "guard_damage": 34,
+      "hitstop": 7,
+      "reaction": "special",
+      "jump_cancel": false
+    },
+    "kirin": {
+      "anim": "kirin",
+      "input": "special_up",
+      "cancel_level": 2,
+      "holds": [
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        8,
+        7,
+        6,
+        6,
+        11
+      ],
+      "startup": 46,
+      "active": 14,
+      "recovery": 16,
+      "damage": 155,
+      "hitstun": 40,
+      "knockback": [
+        260,
+        -330
+      ],
+      "hitbox": [
+        40,
+        -56,
+        64,
+        76
+      ],
+      "drive": [
+        [
+          0,
+          0
+        ]
+      ],
+      "guard_damage": 40,
+      "hitstop": 9,
+      "reaction": "special",
+      "jump_cancel": false
+    },
+    "tsukuyomi": {
+      "anim": "tsukuyomi",
+      "input": "special_down",
+      "cancel_level": 2,
+      "holds": [
+        8,
+        9,
+        9,
+        10
+      ],
+      "startup": 17,
+      "active": 10,
+      "recovery": 9,
+      "damage": 45,
+      "hitstun": 72,
+      "knockback": [
+        40,
+        0
+      ],
+      "hitbox": [
+        36,
+        -50,
+        58,
+        44
+      ],
+      "drive": [
+        [
+          0,
+          0
+        ]
+      ],
+      "guard_damage": 20,
+      "hitstop": 5,
+      "reaction": "special",
+      "fx": "tsukuyomi_fx",
+      "fx_from": 14,
+      "fx_offset": [
+        10,
+        -74
+      ],
+      "jump_cancel": false
     }
   }
 }

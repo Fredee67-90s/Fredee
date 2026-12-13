@@ -6,17 +6,45 @@ works from the key colour and never alters the originals.
 from PIL import Image
 import numpy as np
 
+## The key colour each supplied sheet is drawn on.  None means the sheet
+## already has an alpha channel and needs no colour key at all.
 KEY = {
     "naruto": (0, 127, 14),
     "sasuke": (0, 64, 128),
+    "itadori": None,              # already transparent
+    "sasuke_adult": (34, 177, 76),
+    "boruto": (49, 131, 19),
+    "sasuke_cloak": (34, 176, 74),   # a JPEG, so it needs a wide tolerance
+    "rasengan_fx": "glow",           # glow drawn on black
 }
 
 
 def load(path, key, tol=14):
-    im = Image.open(path).convert("RGB")
-    a = np.array(im).astype(np.int32)
+    """Open a sheet and return (RGBA image, RGB array, mask of the artwork).
+
+    The returned image already carries the right alpha, so a crop of it is
+    ready to paste - no caller has to key the colour out a second time.
+
+      a colour tuple - that flat key becomes transparent, as before;
+      None          - the file has its own alpha and nothing is touched;
+      "glow"        - artwork drawn on black, as a glow sheet is: the
+                      brightest channel becomes the alpha, which keeps the
+                      soft edge instead of cutting it off at a threshold.
+    """
+    src = Image.open(path)
+    if key is None:
+        im = src.convert("RGBA")
+        a = np.array(im).astype(np.int32)
+        return im, a[:, :, :3], a[:, :, 3] > 8
+    if key == "glow":
+        rgb = np.array(src.convert("RGB")).astype(np.int32)
+        alpha = rgb.max(axis=2)
+        im = Image.fromarray(np.dstack([rgb, alpha]).astype(np.uint8), "RGBA")
+        return im, rgb, alpha > 10
+    a = np.array(src.convert("RGB")).astype(np.int32)
     mask = np.abs(a - np.array(key)).sum(axis=2) > tol
-    return im, a, mask
+    rgba = np.dstack([a, np.where(mask, 255, 0)]).astype(np.uint8)
+    return Image.fromarray(rgba, "RGBA"), a, mask
 
 
 def label_components(sub):

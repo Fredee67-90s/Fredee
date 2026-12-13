@@ -23,6 +23,7 @@
     74
   ],
   "ground_y": 72,
+  "downscale": 1,
   "frames": [
     {
       "file": "walk_00.png",

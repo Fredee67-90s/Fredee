@@ -1,0 +1,129 @@
+{
+  "character": "Naruto",
+  "animation": "rasen_shuriken",
+  "sheet_label": "SPECIAL MOVE 4: FUUTON RASEN SHURIKEN",
+  "source_band": [
+    3590,
+    3675
+  ],
+  "source_segments": [
+    [
+      3590,
+      3675
+    ]
+  ],
+  "content_band": [
+    3590,
+    3670
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    98,
+    84
+  ],
+  "ground_y": 82,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "rasen_shuriken_00.png",
+      "src": {
+        "x": 11,
+        "y": 3601,
+        "w": 52,
+        "h": 64
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "rasen_shuriken_01.png",
+      "src": {
+        "x": 85,
+        "y": 3601,
+        "w": 52,
+        "h": 64
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "rasen_shuriken_02.png",
+      "src": {
+        "x": 161,
+        "y": 3599,
+        "w": 50,
+        "h": 66
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "rasen_shuriken_03.png",
+      "src": {
+        "x": 240,
+        "y": 3590,
+        "w": 50,
+        "h": 75
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "rasen_shuriken_04.png",
+      "src": {
+        "x": 318,
+        "y": 3590,
+        "w": 50,
+        "h": 75
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "rasen_shuriken_05.png",
+      "src": {
+        "x": 397,
+        "y": 3591,
+        "w": 46,
+        "h": 75
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "rasen_shuriken_06.png",
+      "src": {
+        "x": 455,
+        "y": 3595,
+        "w": 55,
+        "h": 71
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "rasen_shuriken_07.png",
+      "src": {
+        "x": 522,
+        "y": 3608,
+        "w": 74,
+        "h": 57
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "rasen_shuriken_08.png",
+      "src": {
+        "x": 617,
+        "y": 3605,
+        "w": 49,
+        "h": 63
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "rasen_shuriken_09.png",
+      "src": {
+        "x": 681,
+        "y": 3609,
+        "w": 53,
+        "h": 61
+      },
+      "foot_offset": 0
+    }
+  ]
+}

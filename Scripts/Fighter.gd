@@ -94,6 +94,20 @@ var _fx: AnimatedSprite2D = null   ## the move's own effect from the sheet
 var _holds: PackedInt32Array = []  ## tick each attack frame ends on, when the
                                    ## move sets its own per-frame timing
 
+## --- transformations -------------------------------------------------------
+## A form is a timed mode the fighter enters with a move off its own sheet.
+## While it lasts the fighter hits harder, moves faster, and some specials are
+## swapped for the ones that only exist in that form.  Everything is read from
+## character.json, so a fighter whose sheet has no transformation simply has
+## no forms and nothing changes.
+signal form_changed(form: String)
+var forms: Dictionary = {}         ## id -> the form's entry from character.json
+var form := ""                     ## "" is the fighter's base form
+var form_ticks := 0                ## physics ticks left in the current form
+var damage_scale := 1.0            ## the current form's damage multiplier
+var _base_run := 0.0
+var _base_walk := 0.0
+
 
 func _ready() -> void:
 	_sprite = $Sprite
@@ -103,6 +117,9 @@ func _ready() -> void:
 		_sprite.sprite_frames = lib.sprite_frames
 	_load_tuning()
 	attacks = lib.config.get("attacks", {})
+	forms = lib.config.get("forms", {})
+	_base_walk = walk_speed
+	_base_run = run_speed
 	health = max_health
 	guard_meter = max_guard
 	_set_state(S.IDLE, true)
@@ -168,6 +185,10 @@ func _physics_process(delta: float) -> void:
 		_buffered_special -= 1
 	if clash_lock > 0:
 		clash_lock -= 1
+	if form_ticks > 0:
+		form_ticks -= 1
+		if form_ticks == 0:
+			enter_form("")
 	if _sprite.speed_scale == 0.0:
 		_restore_speed()
 
@@ -403,18 +424,75 @@ func _tick_attack(delta: float) -> void:
 		_end_attack()
 
 
+func enter_form(id: String) -> void:
+	## Switch to a form off this fighter's own sheet, or back to base with "".
+	## Only the numbers change here - the look comes from the transformation
+	## animation the move itself plays, which is the artist's own art.
+	if id != "" and not forms.has(id):
+		push_warning("%s: no form '%s' in character.json" % [character_name, id])
+		return
+	form = id
+	if id == "":
+		form_ticks = 0
+		damage_scale = 1.0
+		walk_speed = _base_walk
+		run_speed = _base_run
+	else:
+		var f: Dictionary = forms[id]
+		form_ticks = int(f.get("duration", 600))
+		damage_scale = float(f.get("damage_scale", 1.0))
+		var sp := float(f.get("speed_scale", 1.0))
+		walk_speed = _base_walk * sp
+		run_speed = _base_run * sp
+	form_changed.emit(form)
+
+
+func _form_allows(id: String) -> bool:
+	## A move can be limited to one form ("requires_form": "kyuubi"), or to the
+	## base form ("requires_form": "").  Absent, it is available in every form.
+	var data: Dictionary = attacks[id]
+	if not data.has("requires_form"):
+		return true
+	var need = data["requires_form"]
+	if need is Array:
+		return form in need
+	return form == String(need)
+
+
 func _pick_special(dir: float = 0.0) -> String:
 	## The character's specials, as marked in character.json.  Nothing is
-	## hardcoded here, so a new fighter only needs the data.  Holding forward
-	## picks the forward variant where the character has one - the same
-	## direction-plus-button rule the strong attacks already use, so no new
-	## button is needed.
-	if not is_zero_approx(dir) and int(signf(dir)) == facing:
+	## hardcoded here, so a new fighter only needs the data.  A direction held
+	## with the button picks that variant - the same direction-plus-button rule
+	## the strong attacks already use, so no new button is needed, and a
+	## character simply has fewer specials if its sheet has fewer moves.
+	## Guard held with the button is the transformation - no extra key, the
+	## same two buttons the pad already has.
+	if _held("guard"):
 		for id in attacks:
-			if String(attacks[id].get("input", "")) == "special_forward":
+			if String(attacks[id].get("input", "")) == "transform" \
+					and _form_allows(id):
+				return id
+		return ""
+	## Facing follows the stick, so "back" never reads as back - the air is
+	## the extra slot instead, the way the air normals already work.
+	if not is_on_floor():
+		for id in attacks:
+			if String(attacks[id].get("input", "")) == "special_air" \
+					and _form_allows(id):
+				return id
+	var want := ""
+	if _held("up"):
+		want = "special_up"
+	elif _held("down"):
+		want = "special_down"
+	elif not is_zero_approx(dir):
+		want = "special_forward" if int(signf(dir)) == facing else "special_back"
+	if want != "":
+		for id in attacks:
+			if String(attacks[id].get("input", "")) == want and _form_allows(id):
 				return id
 	for id in attacks:
-		if String(attacks[id].get("input", "")) == "special":
+		if String(attacks[id].get("input", "")) == "special" and _form_allows(id):
 			return id
 	return ""
 
@@ -470,6 +548,8 @@ func _next_attack() -> String:
 
 func _end_attack() -> void:
 	_clear_fx()
+	if attack_data.has("enters_form"):
+		enter_form(String(attack_data["enters_form"]))
 	attack_id = ""
 	attack_data = {}
 	_holds = PackedInt32Array()
@@ -486,6 +566,12 @@ func active_hitbox() -> Rect2:
 	if attack_tick < startup or attack_tick >= startup + active:
 		return Rect2()
 	var hb: Array = attack_data.get("hitbox", [40, -40, 44, 30])
+	## A travelling move (a thrown shuriken, a sphere carried forward) moves its
+	## hitbox with the effect: each step is [tick, cx, cy, w, h] and the last one
+	## reached wins, exactly like "drive" and "fx_track".
+	for step in attack_data.get("hitbox_track", []):
+		if attack_tick >= int(step[0]):
+			hb = [step[1], step[2], step[3], step[4]]
 	var cx := global_position.x + facing * float(hb[0])
 	var cy := global_position.y + float(hb[1])
 	return Rect2(cx - float(hb[2]) * 0.5, cy - float(hb[3]) * 0.5, float(hb[2]), float(hb[3]))
@@ -510,7 +596,7 @@ func is_blocking_against(attacker: Fighter) -> bool:
 # ---------------------------------------------------------------- taking hits
 func receive_hit(attacker: Fighter, data: Dictionary) -> Dictionary:
 	var blocked := is_blocking_against(attacker)
-	var dmg := int(data.get("damage", 40))
+	var dmg := int(round(float(data.get("damage", 40)) * attacker.damage_scale))
 	var dir := 1.0 if global_position.x >= attacker.global_position.x else -1.0
 	var result := {"blocked": blocked, "damage": 0, "broke_guard": false,
 		"knockdown": false, "launched": false}
@@ -675,6 +761,12 @@ func _tick_clash(_delta: float) -> void:
 func _tick_guard(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0.0, decel * delta)
 	guard_meter = maxf(0.0, guard_meter - 2.0 * delta)
+	if _buffered_special > 0:
+		# Guard plus the special button is the transformation, from a block too.
+		_buffered_special = 0
+		var sp := _pick_special(_axis())
+		if sp != "" and start_attack(sp):
+			return
 	if _buffered_attack > 0 and _since_block <= counter_window:
 		# Defensive counter: answer a block inside the counter window.
 		_buffered_attack = 0

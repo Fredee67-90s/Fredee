@@ -23,6 +23,7 @@
     61
   ],
   "ground_y": 59,
+  "downscale": 1,
   "frames": [
     {
       "file": "strong_air_00.png",

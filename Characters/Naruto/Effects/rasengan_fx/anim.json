@@ -1,58 +1,69 @@
 {
   "character": "Naruto",
   "animation": "rasengan_fx",
-  "sheet_label": "SPECIAL MOVE 1 (WEAK): RASENGAN - sphere FX",
+  "sheet_label": "Rasengan - spinning sphere",
   "source_band": [
-    2958,
-    2993
+    106,
+    154
   ],
   "source_segments": [
     [
-      2958,
-      2993
+      106,
+      154
     ]
   ],
   "content_band": [
-    2960,
-    2990
+    106,
+    154
   ],
   "loop": true,
-  "fps": 12,
+  "fps": 18,
   "canvas": [
-    32,
-    34
+    26,
+    26
   ],
-  "ground_y": 32,
+  "ground_y": 25,
+  "downscale": 2,
   "frames": [
     {
       "file": "rasengan_fx_00.png",
       "src": {
-        "x": 6,
-        "y": 2963,
-        "w": 23,
-        "h": 22
-      },
-      "foot_offset": 5
-    },
-    {
-      "file": "rasengan_fx_01.png",
-      "src": {
-        "x": 35,
-        "y": 2960,
-        "w": 23,
-        "h": 29
+        "x": 7,
+        "y": 106,
+        "w": 48,
+        "h": 47
       },
       "foot_offset": 1
     },
     {
-      "file": "rasengan_fx_02.png",
+      "file": "rasengan_fx_01.png",
       "src": {
-        "x": 64,
-        "y": 2960,
-        "w": 27,
-        "h": 30
+        "x": 58,
+        "y": 106,
+        "w": 48,
+        "h": 48
       },
       "foot_offset": 0
+    },
+    {
+      "file": "rasengan_fx_02.png",
+      "src": {
+        "x": 108,
+        "y": 106,
+        "w": 46,
+        "h": 46
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "rasengan_fx_03.png",
+      "src": {
+        "x": 160,
+        "y": 108,
+        "w": 41,
+        "h": 41
+      },
+      "foot_offset": 5
     }
   ]
 }

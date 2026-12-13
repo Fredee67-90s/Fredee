@@ -23,6 +23,7 @@
     74
   ],
   "ground_y": 72,
+  "downscale": 1,
   "frames": [
     {
       "file": "jump_00.png",

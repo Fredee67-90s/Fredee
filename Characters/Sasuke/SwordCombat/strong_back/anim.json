@@ -23,6 +23,7 @@
     78
   ],
   "ground_y": 76,
+  "downscale": 1,
   "frames": [
     {
       "file": "strong_back_00.png",

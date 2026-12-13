@@ -1,0 +1,77 @@
+{
+  "character": "Naruto",
+  "animation": "kyuubi_rush",
+  "sheet_label": "SPECIAL MOVE 5: KYUUBI CHAKRA MODE - rushing strike",
+  "source_band": [
+    3814,
+    3878
+  ],
+  "source_segments": [
+    [
+      3814,
+      3878
+    ],
+    [
+      3885,
+      3959
+    ],
+    [
+      3885,
+      3959
+    ]
+  ],
+  "content_band": [
+    3817,
+    3947
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    184,
+    64
+  ],
+  "ground_y": 62,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "kyuubi_rush_00.png",
+      "src": {
+        "x": 253,
+        "y": 3817,
+        "w": 128,
+        "h": 60
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kyuubi_rush_01.png",
+      "src": {
+        "x": 387,
+        "y": 3817,
+        "w": 128,
+        "h": 60
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kyuubi_rush_02.png",
+      "src": {
+        "x": 15,
+        "y": 3894,
+        "w": 88,
+        "h": 53
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kyuubi_rush_03.png",
+      "src": {
+        "x": 109,
+        "y": 3904,
+        "w": 47,
+        "h": 43
+      },
+      "foot_offset": 0
+    }
+  ]
+}

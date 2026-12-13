@@ -1,0 +1,59 @@
+{
+  "character": "Naruto",
+  "animation": "oodama_fx_sheet",
+  "sheet_label": "RISING OODAMA RASENGAN - sphere FX (original sheet)",
+  "source_band": [
+    3497,
+    3545
+  ],
+  "source_segments": [
+    [
+      3497,
+      3545
+    ]
+  ],
+  "content_band": [
+    3498,
+    3528
+  ],
+  "loop": true,
+  "fps": 12,
+  "canvas": [
+    32,
+    34
+  ],
+  "ground_y": 32,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "oodama_fx_sheet_00.png",
+      "src": {
+        "x": 5,
+        "y": 3501,
+        "w": 23,
+        "h": 22
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "oodama_fx_sheet_01.png",
+      "src": {
+        "x": 34,
+        "y": 3498,
+        "w": 23,
+        "h": 29
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "oodama_fx_sheet_02.png",
+      "src": {
+        "x": 63,
+        "y": 3498,
+        "w": 27,
+        "h": 30
+      },
+      "foot_offset": 0
+    }
+  ]
+}

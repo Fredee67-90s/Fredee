@@ -23,6 +23,7 @@
     72
   ],
   "ground_y": 70,
+  "downscale": 1,
   "frames": [
     {
       "file": "strong_forward_00.png",

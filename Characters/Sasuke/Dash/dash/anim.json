@@ -23,6 +23,7 @@
     70
   ],
   "ground_y": 68,
+  "downscale": 1,
   "frames": [
     {
       "file": "dash_00.png",

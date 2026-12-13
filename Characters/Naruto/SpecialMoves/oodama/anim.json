@@ -1,0 +1,149 @@
+{
+  "character": "Naruto",
+  "animation": "oodama",
+  "sheet_label": "SPECIAL MOVE 3 (WEAK/STRONG): RISING OODAMA RASENGAN",
+  "source_band": [
+    3362,
+    3441
+  ],
+  "source_segments": [
+    [
+      3362,
+      3441
+    ]
+  ],
+  "content_band": [
+    3362,
+    3440
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    106,
+    82
+  ],
+  "ground_y": 80,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "oodama_00.png",
+      "src": {
+        "x": 9,
+        "y": 3362,
+        "w": 39,
+        "h": 76
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "oodama_01.png",
+      "src": {
+        "x": 55,
+        "y": 3363,
+        "w": 59,
+        "h": 75
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "oodama_02.png",
+      "src": {
+        "x": 127,
+        "y": 3364,
+        "w": 52,
+        "h": 74
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "oodama_03.png",
+      "src": {
+        "x": 196,
+        "y": 3365,
+        "w": 57,
+        "h": 74
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "oodama_04.png",
+      "src": {
+        "x": 279,
+        "y": 3381,
+        "w": 45,
+        "h": 58
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "oodama_05.png",
+      "src": {
+        "x": 330,
+        "y": 3367,
+        "w": 51,
+        "h": 72
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "oodama_06.png",
+      "src": {
+        "x": 407,
+        "y": 3362,
+        "w": 42,
+        "h": 77
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "oodama_07.png",
+      "src": {
+        "x": 469,
+        "y": 3382,
+        "w": 60,
+        "h": 58
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "oodama_08.png",
+      "src": {
+        "x": 532,
+        "y": 3393,
+        "w": 61,
+        "h": 47
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "oodama_09.png",
+      "src": {
+        "x": 596,
+        "y": 3365,
+        "w": 61,
+        "h": 75
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "oodama_10.png",
+      "src": {
+        "x": 659,
+        "y": 3365,
+        "w": 60,
+        "h": 75
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "oodama_11.png",
+      "src": {
+        "x": 723,
+        "y": 3368,
+        "w": 60,
+        "h": 72
+      },
+      "foot_offset": 0
+    }
+  ]
+}

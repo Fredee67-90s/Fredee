@@ -1,0 +1,109 @@
+{
+  "character": "Naruto",
+  "animation": "kage_bunshin",
+  "sheet_label": "SPECIAL MOVE 2 (WEAK/STRONG): KAGE BUNSHIN NO JUTSU",
+  "source_band": [
+    3031,
+    3096
+  ],
+  "source_segments": [
+    [
+      3031,
+      3096
+    ]
+  ],
+  "content_band": [
+    3031,
+    3096
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    86,
+    69
+  ],
+  "ground_y": 67,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "kage_bunshin_00.png",
+      "src": {
+        "x": 1,
+        "y": 3033,
+        "w": 64,
+        "h": 63
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kage_bunshin_01.png",
+      "src": {
+        "x": 76,
+        "y": 3033,
+        "w": 54,
+        "h": 63
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kage_bunshin_02.png",
+      "src": {
+        "x": 142,
+        "y": 3055,
+        "w": 50,
+        "h": 41
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "kage_bunshin_03.png",
+      "src": {
+        "x": 217,
+        "y": 3031,
+        "w": 46,
+        "h": 64
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "kage_bunshin_04.png",
+      "src": {
+        "x": 296,
+        "y": 3037,
+        "w": 46,
+        "h": 56
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "kage_bunshin_05.png",
+      "src": {
+        "x": 378,
+        "y": 3033,
+        "w": 47,
+        "h": 60
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "kage_bunshin_06.png",
+      "src": {
+        "x": 461,
+        "y": 3034,
+        "w": 52,
+        "h": 59
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "kage_bunshin_07.png",
+      "src": {
+        "x": 536,
+        "y": 3031,
+        "w": 55,
+        "h": 65
+      },
+      "foot_offset": 0
+    }
+  ]
+}

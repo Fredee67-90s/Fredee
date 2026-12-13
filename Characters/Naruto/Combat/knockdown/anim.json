@@ -23,6 +23,7 @@
     63
   ],
   "ground_y": 61,
+  "downscale": 1,
   "frames": [
     {
       "file": "knockdown_00.png",

@@ -1,0 +1,99 @@
+{
+  "character": "Boruto",
+  "animation": "sword_throw",
+  "sheet_label": "(unlabelled) thrown sword - the blade leaves his hand",
+  "source_band": [
+    1610,
+    1694
+  ],
+  "source_segments": [
+    [
+      1610,
+      1694
+    ]
+  ],
+  "content_band": [
+    1610,
+    1694
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    86,
+    88
+  ],
+  "ground_y": 86,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "sword_throw_00.png",
+      "src": {
+        "x": 10,
+        "y": 1614,
+        "w": 45,
+        "h": 76
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "sword_throw_01.png",
+      "src": {
+        "x": 65,
+        "y": 1615,
+        "w": 66,
+        "h": 69
+      },
+      "foot_offset": 10
+    },
+    {
+      "file": "sword_throw_02.png",
+      "src": {
+        "x": 138,
+        "y": 1619,
+        "w": 67,
+        "h": 66
+      },
+      "foot_offset": 9
+    },
+    {
+      "file": "sword_throw_03.png",
+      "src": {
+        "x": 211,
+        "y": 1611,
+        "w": 64,
+        "h": 73
+      },
+      "foot_offset": 10
+    },
+    {
+      "file": "sword_throw_04.png",
+      "src": {
+        "x": 275,
+        "y": 1614,
+        "w": 64,
+        "h": 68
+      },
+      "foot_offset": 12
+    },
+    {
+      "file": "sword_throw_05.png",
+      "src": {
+        "x": 342,
+        "y": 1626,
+        "w": 61,
+        "h": 57
+      },
+      "foot_offset": 11
+    },
+    {
+      "file": "sword_throw_06.png",
+      "src": {
+        "x": 417,
+        "y": 1610,
+        "w": 47,
+        "h": 84
+      },
+      "foot_offset": 0
+    }
+  ]
+}

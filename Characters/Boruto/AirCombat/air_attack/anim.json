@@ -1,0 +1,79 @@
+{
+  "character": "Boruto",
+  "animation": "air_attack",
+  "sheet_label": "(unlabelled) airborne sword thrust",
+  "source_band": [
+    592,
+    670
+  ],
+  "source_segments": [
+    [
+      592,
+      670
+    ]
+  ],
+  "content_band": [
+    592,
+    670
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    130,
+    82
+  ],
+  "ground_y": 80,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "air_attack_00.png",
+      "src": {
+        "x": 18,
+        "y": 592,
+        "w": 68,
+        "h": 71
+      },
+      "foot_offset": 7
+    },
+    {
+      "file": "air_attack_01.png",
+      "src": {
+        "x": 94,
+        "y": 592,
+        "w": 125,
+        "h": 70
+      },
+      "foot_offset": 8
+    },
+    {
+      "file": "air_attack_02.png",
+      "src": {
+        "x": 229,
+        "y": 595,
+        "w": 120,
+        "h": 70
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "air_attack_03.png",
+      "src": {
+        "x": 370,
+        "y": 600,
+        "w": 114,
+        "h": 70
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "air_attack_04.png",
+      "src": {
+        "x": 487,
+        "y": 597,
+        "w": 113,
+        "h": 68
+      },
+      "foot_offset": 5
+    }
+  ]
+}

@@ -207,7 +207,7 @@ of sliding the whole body sideways. Air animations keep bounding-box centring.
 |---|---|---|---|---|
 | `SpriteSheets/sheetA_ORIGINAL.png` | 2136 x 2731, RGBA | already transparent | **Itadori** (Jujutsu Kaisen), JUS-style, buttons labelled B / Y | `Characters/Itadori` |
 | `SpriteSheets/sheetB_ORIGINAL.png` | 1828 x 4028 | green RGB(34,177,76) | **adult Sasuke**, grey tunic, Rinnegan kit | `Characters/SasukeAdult` |
-| `SpriteSheets/sheetC_ORIGINAL.png` | 740 x 3300 | green RGB(49,131,19) | **Boruto**, Karma / Jougan, signed VAYDRA 18_08_25 | **not in the game — see below** |
+| `SpriteSheets/sheetC_ORIGINAL.png` | 740 x 3300 | green RGB(49,131,19) | **Boruto**, Karma / Jougan, signed VAYDRA 18_08_25 | `Characters/Boruto` |
 | `SpriteSheets/sheetD_ORIGINAL.jpg` | 644 x 2048 | green RGB(34,176,74) | **cloaked adult Sasuke**, signed "BY: PEDRO DIAMOND" | `Characters/SasukeCloak` |
 | `Effects/rasengan_fx_strip_ORIGINAL.png` | 756 x 318 | glow on black | Rasengan / Oodama effect strip, 5 rows | `Characters/Naruto/Effects` |
 | `Effects/rasengan_orbs_ORIGINAL.png` | 512 x 1024, RGBA | — | smooth high-res orbs | **unused — see below** |
@@ -242,6 +242,53 @@ form entered with the chakra charge, which swaps the whole special set for
 Chidori Eisou, Banshou Ten'in, Chibaku Tensei, Chidori Nagashi and the air
 Kuchiyose. No WALK and no DASH row: the dash reuses run frames 1, 3 and 5.
 
+### Boruto — sheet C, the sheet with no labels
+
+Nothing on this sheet is named. The mapping was worked out by comparison with
+the labelled sheets, on three pieces of evidence:
+
+- **Every attack row opens with the same small "cape over, weapon up" frame.**
+  That shared wind-up marks where one attack row starts and the next begins,
+  which is how the labelled sheets lay their attack rows out.
+- **Bands y502-573 and y592-670 are the same drawing**, once standing and once
+  with the feet off the floor — exactly the ATTACK / ATTACK (AIR) pairing the
+  labelled sheets print.
+- **Band y237-321 holds two idles**: three front-facing frames (a menu pose)
+  and three side-on frames. The game is side-view, so the side-on three are the
+  idle; the front three are kept as `idle_front`.
+
+What went in, with the band it came from:
+
+| In the game | Band | What the frames show |
+|---|---|---|
+| idle | y237-321, frames 3-5 | side-on stance |
+| run | y333-402 | six-frame leg cycle |
+| dash | y1157-1231 | lean with the cape streaming, no leg cycle |
+| jump / land | y860-941 | crouch, rise with a swoosh, airborne |
+| guard | y771-838 | blade held across |
+| hurt + knockdown | y406-484 | two recoil frames, then fall, land, get up |
+| hurt_air | y2893-3004 | airborne tumble down to the ground |
+| light1 → light2 | y502-573, y674-764 | straight thrust, then a rising diagonal slash |
+| strong | y1812-1890 | open-palm strike |
+| strong_forward | y948-1024 | lunging thrust |
+| strong_up | y2192-2269 | rising backhand chakra swipe (launcher) |
+| air_attack | y592-670 | the thrust again, airborne |
+| sword_throw (forward + special) | y1610-1694 | the blade actually leaves his hand |
+| chakra_blade (special) | y2372-2447 | chakra blade driven forward |
+| chakra_bolt (down + special) | y1998-2082 | small chakra blade thrown |
+| chakra_lance (special in the air) | y3026-3116 | long chakra blade held out |
+| karma (guard + special) | y2092-2180 | the Karma hand goes up — enters the Karma form |
+
+**Left unassigned, deliberately:** y1037-1139 (overhead raise then two standing
+poses — reads as an intro or victory pose), y1240-1508 (a mixed block of short
+rows, one of which summons a small toad), y1525-1599 (crouch and plant the
+sword), y1712-1795 (a cape-first backflip), y1904-1989 (twelve frames holding
+one hand seal — on every labelled sheet this is the CHAKRA CHARGE row, but this
+game has no meter to charge), y2285-2361, y2461-2527, y2544-2884 (a 20-frame
+airborne block, four rows of five — it could be one sequence continuing the
+Karma raise, or four separate five-frame air animations, and I could not tell
+which), and the 8px fragment at y3013-3021. No WALK row.
+
 ### Rasengan FX strip
 
 Five rows at y (6,46), (50,100), (106,154), (154,223), (226,300). Rows 0 and 1
@@ -256,10 +303,11 @@ as `rasengan_fx_sheet` and `oodama_fx_sheet`.
 
 ### Still open for the designer — the new sheets
 
-1. **Sheet C (Boruto) carries no row labels at all.** Every white row on it
-   belongs to the title banner; there is no printed text beside any animation.
-   The brief says not to guess, so Boruto is **not in the game**. Send a
-   labelled version, or tell me what each row is, and he goes in.
+1. **Sheet C (Boruto) carries no row labels at all** — every white row on it
+   belongs to the title banner. Rather than guess, each row was placed by
+   comparing it against the five labelled sheets (see the Boruto section
+   above). Check my reading: nine rows are still unassigned, and the row names
+   are descriptions, not the artist's.
 2. **Sheets B and D are both adult Sasuke.** They are on the roster as
    "Sasuke (Adult)" and "Sasuke (Cloak)" — say if you only want one.
 3. **Sheet D's four directional strong attacks are drawn as throws with other

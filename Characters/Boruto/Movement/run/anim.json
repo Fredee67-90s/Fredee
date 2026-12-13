@@ -1,0 +1,89 @@
+{
+  "character": "Boruto",
+  "animation": "run",
+  "sheet_label": "(unlabelled) run cycle",
+  "source_band": [
+    333,
+    402
+  ],
+  "source_segments": [
+    [
+      333,
+      402
+    ]
+  ],
+  "content_band": [
+    333,
+    402
+  ],
+  "loop": true,
+  "fps": 14,
+  "canvas": [
+    128,
+    73
+  ],
+  "ground_y": 71,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "run_00.png",
+      "src": {
+        "x": 5,
+        "y": 337,
+        "w": 72,
+        "h": 64
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "run_01.png",
+      "src": {
+        "x": 83,
+        "y": 337,
+        "w": 72,
+        "h": 63
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "run_02.png",
+      "src": {
+        "x": 164,
+        "y": 338,
+        "w": 72,
+        "h": 64
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "run_03.png",
+      "src": {
+        "x": 245,
+        "y": 337,
+        "w": 72,
+        "h": 64
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "run_04.png",
+      "src": {
+        "x": 323,
+        "y": 335,
+        "w": 72,
+        "h": 64
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "run_05.png",
+      "src": {
+        "x": 411,
+        "y": 333,
+        "w": 72,
+        "h": 64
+      },
+      "foot_offset": 5
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "character": "Boruto",
+  "animation": "guard",
+  "sheet_label": "(unlabelled) blade-across guard",
+  "source_band": [
+    771,
+    838
+  ],
+  "source_segments": [
+    [
+      771,
+      838
+    ]
+  ],
+  "content_band": [
+    771,
+    838
+  ],
+  "loop": false,
+  "fps": 10,
+  "canvas": [
+    98,
+    71
+  ],
+  "ground_y": 69,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "guard_00.png",
+      "src": {
+        "x": 8,
+        "y": 771,
+        "w": 84,
+        "h": 66
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "guard_01.png",
+      "src": {
+        "x": 94,
+        "y": 772,
+        "w": 84,
+        "h": 66
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "guard_02.png",
+      "src": {
+        "x": 178,
+        "y": 771,
+        "w": 84,
+        "h": 66
+      },
+      "foot_offset": 1
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "character": "Boruto",
+  "animation": "hurt",
+  "sheet_label": "(unlabelled) recoil",
+  "source_band": [
+    406,
+    484
+  ],
+  "source_segments": [
+    [
+      406,
+      484
+    ]
+  ],
+  "content_band": [
+    407,
+    484
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    66,
+    81
+  ],
+  "ground_y": 79,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "hurt_00.png",
+      "src": {
+        "x": 9,
+        "y": 407,
+        "w": 48,
+        "h": 77
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "hurt_01.png",
+      "src": {
+        "x": 57,
+        "y": 409,
+        "w": 49,
+        "h": 71
+      },
+      "foot_offset": 4
+    }
+  ]
+}

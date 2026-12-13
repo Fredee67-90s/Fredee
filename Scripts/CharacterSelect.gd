@@ -12,6 +12,10 @@ const CELL := Vector2(84, 112)
 var roster: PackedStringArray = []
 var picks: Array[int] = [0, 1]       ## left, right
 var locked: Array[bool] = [false, false]
+## On a phone there is only one on-screen pad, so one pad picks both sides in
+## turn: it starts on P1, moves to P2 when P1 locks, and goes back on guard.
+var _solo := false
+var _hot := 0
 var _previews: Array[AnimatedSprite2D] = []
 var _cells: Array[Panel] = []
 var _name_labels: Array[Label] = []
@@ -25,8 +29,11 @@ func _ready() -> void:
 		push_error("CharacterSelect: no fighters under res://Characters")
 		return
 	picks[1] = 1 % roster.size()
+	_solo = DisplayServer.is_touchscreen_available()
 	_build()
 	_refresh()
+	## The pad hides itself on desktop, so this costs nothing there.
+	add_child(preload("res://Scripts/TouchControls.gd").new())
 
 
 func _build() -> void:
@@ -90,13 +97,15 @@ func _build() -> void:
 	_hint.size = Vector2(640, 40)
 	_hint.position = Vector2(0, 250)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hint.text = "P1  A / D  then  J to lock\nP2  arrows  then  KP 1 to lock"
+	_hint.text = ("< >  to choose, A to lock in - P1 first, then P2\nG goes back"
+		if _solo
+		else "P1  A / D  then  J to lock\nP2  arrows  then  KP 1 to lock")
 	add_child(_hint)
 
 
 func _refresh() -> void:
 	for i in _cells.size():
-		var on_left: bool = picks[0] == i
+		var on_left: bool = picks[0] == i and (not _solo or _hot == 0 or locked[0])
 		var on_right: bool = picks[1] == i
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(0.13, 0.14, 0.20)
@@ -121,19 +130,32 @@ func _unhandled_input(_e: InputEvent) -> void:
 	pass
 
 
-func _process(_d: float) -> void:
-	for side in 2:
-		var p := "p1" if side == 0 else "p2"
-		if Input.is_action_just_pressed("%s_left" % p):
-			_move(side, -1)
-		if Input.is_action_just_pressed("%s_right" % p):
-			_move(side, 1)
-		if Input.is_action_just_pressed("%s_attack" % p):
-			locked[side] = true
-			_refresh()
-		if Input.is_action_just_pressed("%s_guard" % p) and locked[side]:
+func _pad(p: String, side: int) -> void:
+	if Input.is_action_just_pressed("%s_left" % p):
+		_move(side, -1)
+	if Input.is_action_just_pressed("%s_right" % p):
+		_move(side, 1)
+	if Input.is_action_just_pressed("%s_attack" % p) and not locked[side]:
+		locked[side] = true
+		if _solo and side == 0:
+			_hot = 1
+		_refresh()
+	if Input.is_action_just_pressed("%s_guard" % p):
+		if locked[side]:
 			locked[side] = false
 			_refresh()
+		elif _solo and side == 1:
+			_hot = 0
+			locked[0] = false
+			_refresh()
+
+
+func _process(_d: float) -> void:
+	if _solo:
+		_pad("p1", _hot)
+	else:
+		for side in 2:
+			_pad("p1" if side == 0 else "p2", side)
 	if locked[0] and locked[1]:
 		_start()
 

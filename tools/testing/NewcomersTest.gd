@@ -4,7 +4,7 @@ extends Node
 ## special has to be the one its input slot picks, and each transformation
 ## has to enter the form it declares and then run out.
 
-const WHO := ["Itadori", "SasukeCloak", "SasukeAdult"]
+const WHO := ["Itadori", "SasukeCloak", "SasukeAdult", "Boruto"]
 
 var stage: Stage
 var results: Array[String] = []

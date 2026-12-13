@@ -1,0 +1,119 @@
+{
+  "character": "Boruto",
+  "animation": "hurt_air",
+  "sheet_label": "(unlabelled) airborne tumble",
+  "source_band": [
+    2893,
+    3004
+  ],
+  "source_segments": [
+    [
+      2893,
+      3004
+    ]
+  ],
+  "content_band": [
+    2893,
+    3004
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    80,
+    115
+  ],
+  "ground_y": 113,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "hurt_air_00.png",
+      "src": {
+        "x": 14,
+        "y": 2900,
+        "w": 73,
+        "h": 92
+      },
+      "foot_offset": 12
+    },
+    {
+      "file": "hurt_air_01.png",
+      "src": {
+        "x": 95,
+        "y": 2896,
+        "w": 73,
+        "h": 97
+      },
+      "foot_offset": 11
+    },
+    {
+      "file": "hurt_air_02.png",
+      "src": {
+        "x": 171,
+        "y": 2910,
+        "w": 66,
+        "h": 82
+      },
+      "foot_offset": 12
+    },
+    {
+      "file": "hurt_air_03.png",
+      "src": {
+        "x": 248,
+        "y": 2904,
+        "w": 54,
+        "h": 87
+      },
+      "foot_offset": 13
+    },
+    {
+      "file": "hurt_air_04.png",
+      "src": {
+        "x": 311,
+        "y": 2898,
+        "w": 65,
+        "h": 97
+      },
+      "foot_offset": 9
+    },
+    {
+      "file": "hurt_air_05.png",
+      "src": {
+        "x": 382,
+        "y": 2893,
+        "w": 76,
+        "h": 107
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "hurt_air_06.png",
+      "src": {
+        "x": 486,
+        "y": 2929,
+        "w": 66,
+        "h": 75
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "hurt_air_07.png",
+      "src": {
+        "x": 553,
+        "y": 2948,
+        "w": 65,
+        "h": 55
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "hurt_air_08.png",
+      "src": {
+        "x": 627,
+        "y": 2954,
+        "w": 55,
+        "h": 49
+      },
+      "foot_offset": 1
+    }
+  ]
+}

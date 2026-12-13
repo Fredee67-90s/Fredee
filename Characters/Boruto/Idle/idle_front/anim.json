@@ -1,0 +1,59 @@
+{
+  "character": "Boruto",
+  "animation": "idle_front",
+  "sheet_label": "(unlabelled) front-facing stance",
+  "source_band": [
+    237,
+    321
+  ],
+  "source_segments": [
+    [
+      237,
+      321
+    ]
+  ],
+  "content_band": [
+    237,
+    321
+  ],
+  "loop": true,
+  "fps": 8,
+  "canvas": [
+    74,
+    88
+  ],
+  "ground_y": 86,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "idle_front_00.png",
+      "src": {
+        "x": 11,
+        "y": 238,
+        "w": 55,
+        "h": 83
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "idle_front_01.png",
+      "src": {
+        "x": 74,
+        "y": 237,
+        "w": 57,
+        "h": 83
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "idle_front_02.png",
+      "src": {
+        "x": 139,
+        "y": 238,
+        "w": 58,
+        "h": 83
+      },
+      "foot_offset": 0
+    }
+  ]
+}

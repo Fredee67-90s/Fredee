@@ -1,0 +1,79 @@
+{
+  "character": "Boruto",
+  "animation": "light1",
+  "sheet_label": "(unlabelled) straight sword thrust",
+  "source_band": [
+    502,
+    573
+  ],
+  "source_segments": [
+    [
+      502,
+      573
+    ]
+  ],
+  "content_band": [
+    502,
+    573
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    188,
+    75
+  ],
+  "ground_y": 73,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "light1_00.png",
+      "src": {
+        "x": 5,
+        "y": 502,
+        "w": 71,
+        "h": 71
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light1_01.png",
+      "src": {
+        "x": 81,
+        "y": 505,
+        "w": 125,
+        "h": 68
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light1_02.png",
+      "src": {
+        "x": 214,
+        "y": 505,
+        "w": 120,
+        "h": 68
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "light1_03.png",
+      "src": {
+        "x": 352,
+        "y": 503,
+        "w": 114,
+        "h": 68
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "light1_04.png",
+      "src": {
+        "x": 476,
+        "y": 503,
+        "w": 113,
+        "h": 68
+      },
+      "foot_offset": 2
+    }
+  ]
+}

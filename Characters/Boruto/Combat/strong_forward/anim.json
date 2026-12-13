@@ -1,0 +1,89 @@
+{
+  "character": "Boruto",
+  "animation": "strong_forward",
+  "sheet_label": "(unlabelled) lunging sword thrust",
+  "source_band": [
+    948,
+    1024
+  ],
+  "source_segments": [
+    [
+      948,
+      1024
+    ]
+  ],
+  "content_band": [
+    948,
+    1024
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    140,
+    80
+  ],
+  "ground_y": 78,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "strong_forward_00.png",
+      "src": {
+        "x": 10,
+        "y": 948,
+        "w": 56,
+        "h": 76
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_forward_01.png",
+      "src": {
+        "x": 77,
+        "y": 951,
+        "w": 101,
+        "h": 72
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "strong_forward_02.png",
+      "src": {
+        "x": 178,
+        "y": 959,
+        "w": 98,
+        "h": 64
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "strong_forward_03.png",
+      "src": {
+        "x": 278,
+        "y": 960,
+        "w": 97,
+        "h": 64
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_forward_04.png",
+      "src": {
+        "x": 376,
+        "y": 958,
+        "w": 97,
+        "h": 66
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_forward_05.png",
+      "src": {
+        "x": 474,
+        "y": 959,
+        "w": 98,
+        "h": 64
+      },
+      "foot_offset": 1
+    }
+  ]
+}

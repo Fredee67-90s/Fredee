@@ -1,0 +1,89 @@
+{
+  "character": "Boruto",
+  "animation": "light2",
+  "sheet_label": "(unlabelled) rising diagonal slash",
+  "source_band": [
+    674,
+    764
+  ],
+  "source_segments": [
+    [
+      674,
+      764
+    ]
+  ],
+  "content_band": [
+    674,
+    764
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    146,
+    94
+  ],
+  "ground_y": 92,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "light2_00.png",
+      "src": {
+        "x": 9,
+        "y": 674,
+        "w": 56,
+        "h": 76
+      },
+      "foot_offset": 14
+    },
+    {
+      "file": "light2_01.png",
+      "src": {
+        "x": 86,
+        "y": 686,
+        "w": 98,
+        "h": 69
+      },
+      "foot_offset": 9
+    },
+    {
+      "file": "light2_02.png",
+      "src": {
+        "x": 184,
+        "y": 687,
+        "w": 85,
+        "h": 68
+      },
+      "foot_offset": 9
+    },
+    {
+      "file": "light2_03.png",
+      "src": {
+        "x": 269,
+        "y": 684,
+        "w": 75,
+        "h": 73
+      },
+      "foot_offset": 7
+    },
+    {
+      "file": "light2_04.png",
+      "src": {
+        "x": 350,
+        "y": 692,
+        "w": 99,
+        "h": 69
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "light2_05.png",
+      "src": {
+        "x": 449,
+        "y": 684,
+        "w": 56,
+        "h": 80
+      },
+      "foot_offset": 0
+    }
+  ]
+}

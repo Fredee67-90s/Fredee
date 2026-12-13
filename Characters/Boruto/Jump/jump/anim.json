@@ -1,0 +1,59 @@
+{
+  "character": "Boruto",
+  "animation": "jump",
+  "sheet_label": "(unlabelled) crouch, rise, airborne",
+  "source_band": [
+    860,
+    941
+  ],
+  "source_segments": [
+    [
+      860,
+      941
+    ]
+  ],
+  "content_band": [
+    860,
+    941
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    114,
+    85
+  ],
+  "ground_y": 83,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "jump_00.png",
+      "src": {
+        "x": 12,
+        "y": 861,
+        "w": 56,
+        "h": 80
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "jump_01.png",
+      "src": {
+        "x": 103,
+        "y": 862,
+        "w": 66,
+        "h": 75
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "jump_02.png",
+      "src": {
+        "x": 175,
+        "y": 860,
+        "w": 50,
+        "h": 75
+      },
+      "foot_offset": 6
+    }
+  ]
+}

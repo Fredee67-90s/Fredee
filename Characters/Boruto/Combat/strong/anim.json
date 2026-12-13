@@ -1,0 +1,99 @@
+{
+  "character": "Boruto",
+  "animation": "strong",
+  "sheet_label": "(unlabelled) open-palm strike",
+  "source_band": [
+    1812,
+    1890
+  ],
+  "source_segments": [
+    [
+      1812,
+      1890
+    ]
+  ],
+  "content_band": [
+    1812,
+    1890
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    118,
+    82
+  ],
+  "ground_y": 80,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "strong_00.png",
+      "src": {
+        "x": 13,
+        "y": 1814,
+        "w": 52,
+        "h": 76
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_01.png",
+      "src": {
+        "x": 67,
+        "y": 1813,
+        "w": 56,
+        "h": 76
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "strong_02.png",
+      "src": {
+        "x": 126,
+        "y": 1812,
+        "w": 58,
+        "h": 76
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "strong_03.png",
+      "src": {
+        "x": 202,
+        "y": 1825,
+        "w": 62,
+        "h": 65
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_04.png",
+      "src": {
+        "x": 267,
+        "y": 1824,
+        "w": 76,
+        "h": 64
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "strong_05.png",
+      "src": {
+        "x": 345,
+        "y": 1825,
+        "w": 76,
+        "h": 64
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "strong_06.png",
+      "src": {
+        "x": 426,
+        "y": 1825,
+        "w": 76,
+        "h": 64
+      },
+      "foot_offset": 1
+    }
+  ]
+}

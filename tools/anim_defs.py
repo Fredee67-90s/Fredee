@@ -558,5 +558,124 @@ SASUKE_ADULT = {
 }
 
 
+BORUTO = {
+    # Sheet C, signed "VAYDRA 18_08_25".  This sheet carries NO row labels -
+    # every white row on it belongs to the title banner - so each row here was
+    # read by comparing its poses against the labelled sheets (A, B, D and the
+    # two originals), not off a printed name.  Two things made that possible:
+    # every attack row on this sheet opens with the same small "cape over,
+    # weapon up" wind-up frame, and bands 4 and 5 are the same drawing once on
+    # the ground and once with the feet off it, which is how the labelled
+    # sheets lay out an attack and its air version.  The rows I could not place
+    # that way are listed at the bottom of this dict, unassigned.
+    #
+    # Band 1 holds two idles: frames 0-2 face the camera (a menu pose) and
+    # frames 3-5 are the side-on stance.  The side-on three are the idle.
+    "idle": dict(folder="Idle", label="(unlabelled) side-on stance",
+        band=(237, 321), loop=True, fps=8, align="feet",
+        frames=[(221, 267), (267, 326), (327, 378)]),
+    "idle_front": dict(folder="Idle", label="(unlabelled) front-facing stance",
+        band=(237, 321), loop=True, fps=8, align="feet",
+        frames=[(11, 66), (74, 131), (139, 197)]),
+    "run": dict(folder="Movement", label="(unlabelled) run cycle",
+        band=(333, 402), loop=True, fps=14, align="feet",
+        frames=[(5, 77), (83, 155), (164, 236), (245, 317), (323, 395),
+                (411, 483)]),
+    # No leg cycle and the cape streams straight back: a dash, not a run.
+    "dash": dict(folder="Dash", label="(unlabelled) dash, blade trailing",
+        band=(1157, 1231), loop=False, fps=16, align="feet",
+        frames=[(8, 96), (97, 184), (184, 272), (281, 358)]),
+    # Crouch, rise with a swoosh trail, airborne.
+    "jump": dict(folder="Jump", label="(unlabelled) crouch, rise, airborne",
+        band=(860, 941), loop=False, fps=12, align="feet",
+        frames=[(12, 68), (103, 169), (175, 225)]),
+    "guard": dict(folder="Combat", label="(unlabelled) blade-across guard",
+        band=(771, 838), loop=False, fps=10, align="feet",
+        frames=[(8, 92), (94, 178), (178, 262)]),
+    "hurt": dict(folder="Combat", label="(unlabelled) recoil",
+        band=(406, 484), loop=False, fps=12, align="feet",
+        frames=[(9, 57), (57, 106)]),
+    "knockdown": dict(folder="Combat", label="(unlabelled) fall, land, get up",
+        band=(406, 484), loop=False, fps=10, align="feet",
+        frames=[(116, 154), (162, 231), (242, 316), (328, 411), (428, 492),
+                (511, 555)]),
+    "hurt_air": dict(folder="Combat", label="(unlabelled) airborne tumble",
+        band=(2893, 3004), loop=False, fps=12, align="center",
+        frames=[(14, 87), (95, 168), (171, 237), (248, 302), (311, 376),
+                (382, 458), (486, 552), (553, 618), (627, 682)]),
+    # --- attacks -------------------------------------------------------
+    "light1": dict(folder="Combat", label="(unlabelled) straight sword thrust",
+        band=(502, 573), loop=False, fps=14, align="feet",
+        frames=[(5, 76), (81, 206), (214, 334), (352, 466), (476, 589)]),
+    "light2": dict(folder="Combat", label="(unlabelled) rising diagonal slash",
+        band=(674, 764), loop=False, fps=14, align="feet",
+        frames=[(9, 65), (86, 184), (184, 269), (269, 344), (350, 449),
+                (449, 505)]),
+    "strong": dict(folder="Combat", label="(unlabelled) open-palm strike",
+        band=(1812, 1890), loop=False, fps=14, align="feet",
+        frames=[(13, 65), (67, 123), (126, 184), (202, 264), (267, 343),
+                (345, 421), (426, 502)]),
+    "strong_forward": dict(folder="Combat",
+        label="(unlabelled) lunging sword thrust", band=(948, 1024),
+        loop=False, fps=14, align="feet",
+        frames=[(10, 66), (77, 178), (178, 276), (277, 375), (376, 473),
+                (474, 572)]),
+    "strong_up": dict(folder="Combat",
+        label="(unlabelled) rising backhand chakra swipe", band=(2192, 2269),
+        loop=False, fps=14, align="feet",
+        frames=[(16, 76), (89, 177), (187, 277), (283, 350), (355, 415)]),
+    # The same drawing as light1 with the feet off the floor.
+    "air_attack": dict(folder="AirCombat",
+        label="(unlabelled) airborne sword thrust", band=(592, 670),
+        loop=False, fps=14, align="center",
+        frames=[(18, 86), (94, 219), (229, 349), (370, 484), (487, 600)]),
+    # --- specials ------------------------------------------------------
+    "sword_throw": dict(folder="SpecialMoves",
+        label="(unlabelled) thrown sword - the blade leaves his hand",
+        band=(1610, 1694), loop=False, fps=14, align="feet",
+        frames=[(10, 55), (65, 131), (138, 205), (211, 275), (275, 339),
+                (342, 403), (417, 464)]),
+    "chakra_blade": dict(folder="SpecialMoves",
+        label="(unlabelled) chakra blade driven forward", band=(2372, 2447),
+        loop=False, fps=14, align="feet",
+        frames=[(9, 57), (64, 146), (151, 237), (244, 318), (319, 393),
+                (457, 509)]),
+    "chakra_bolt": dict(folder="SpecialMoves",
+        label="(unlabelled) small chakra blade thrown", band=(1998, 2082),
+        loop=False, fps=14, align="feet",
+        frames=[(21, 77), (77, 147), (149, 230), (232, 309), (329, 369)]),
+    "chakra_lance": dict(folder="SpecialMoves",
+        label="(unlabelled) long chakra blade held out", band=(3026, 3116),
+        loop=False, fps=14, align="feet",
+        frames=[(20, 76), (76, 146), (148, 229), (231, 295), (295, 364),
+                (367, 432), (432, 514)]),
+    # Raising the Karma-marked hand.  The 20-frame airborne block at y2544-2884
+    # looks like the rest of this, but it is four rows of five and I could not
+    # tell whether it is one sequence or four separate air animations, so it is
+    # NOT joined on here - see the note below.
+    "karma": dict(folder="Transformations",
+        label="(unlabelled) raising the Karma hand", band=(2092, 2180),
+        loop=False, fps=10, align="feet",
+        frames=[(5, 57), (57, 115), (118, 176), (195, 249), (250, 305),
+                (308, 366)]),
+}
+
+# Unassigned on sheet C, and reported to the designer rather than guessed at:
+#   y1037-1139  overhead sword raise then two standing poses - reads as an
+#               intro or a victory pose, not an attack.
+#   y1240-1508  a mixed block of short rows, one of which summons a small toad.
+#   y1525-1599  crouching and planting the sword.
+#   y1712-1795  a cape-first backflip, no weapon drawn.
+#   y1904-1989  twelve frames holding one hand seal - on every labelled sheet
+#               this is the CHAKRA CHARGE row, but this game has no meter to
+#               charge, so nothing is bound to it.
+#   y2285-2361  three frames of a chakra blade held level.
+#   y2461-2527  four crouching frames.
+#   y2544-2884  the 20-frame airborne block described above.
+#   y3013-3021  an 8px fragment, not artwork.
+# Boruto has no WALK row either.
+
+
 CHARACTERS = {"Naruto": NARUTO, "Sasuke": SASUKE, "Itadori": ITADORI,
-              "SasukeCloak": SASUKE_CLOAK, "SasukeAdult": SASUKE_ADULT}
+              "SasukeCloak": SASUKE_CLOAK, "SasukeAdult": SASUKE_ADULT,
+              "Boruto": BORUTO}

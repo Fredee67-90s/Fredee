@@ -42,6 +42,39 @@ func run_tests() -> void:
 		sel.picks[0] != sel.picks[1],
 		"%s vs %s" % [sel.roster[sel.picks[0]], sel.roster[sel.picks[1]]])
 
+	# --- one pad picks both sides, the way a phone has to work -----------
+	sel._solo = true
+	sel._hot = 0
+	sel.picks = [0, 1]
+	sel.locked = [false, false]
+	await _press("p1_right")
+	_check("on one pad the P1 cursor moves first",
+		sel.picks[0] == 1 % sel.roster.size() and sel.picks[1] == 1,
+		"p1 on %d, p2 on %d" % [sel.picks[0], sel.picks[1]])
+	await _press("p1_attack")
+	_check("locking P1 hands the same pad to P2",
+		sel.locked[0] and not sel.locked[1] and sel._hot == 1,
+		"locked %s, pad on side %d" % [str(sel.locked), sel._hot])
+	var p1_was: int = sel.picks[0]
+	await _press("p1_right")
+	_check("the pad then moves P2, not P1",
+		sel.picks[0] == p1_was and sel.picks[1] == (2 % sel.roster.size()),
+		"p1 on %d, p2 on %d" % [sel.picks[0], sel.picks[1]])
+	await _press("p2_right")
+	_check("the second keyboard is ignored on one pad",
+		sel.picks[1] == (2 % sel.roster.size()),
+		"p2 on %d" % sel.picks[1])
+	await _press("p1_guard")
+	_check("guard hands the pad back to P1",
+		sel._hot == 0 and not sel.locked[0],
+		"pad on side %d, locked %s" % [sel._hot, str(sel.locked)])
+	sel._solo = false
+	sel._hot = 0
+	sel.picks = [0, 1]
+	sel.locked = [false, false]
+	sel._refresh()
+	await _steps(2)
+
 	var before: int = sel.picks[0]
 	await _press("p1_right")
 	_check("P1 moves along the roster", sel.picks[0] != before,

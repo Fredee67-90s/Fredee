@@ -1,0 +1,79 @@
+{
+  "character": "Boruto",
+  "animation": "strong_up",
+  "sheet_label": "(unlabelled) rising backhand chakra swipe",
+  "source_band": [
+    2192,
+    2269
+  ],
+  "source_segments": [
+    [
+      2192,
+      2269
+    ]
+  ],
+  "content_band": [
+    2192,
+    2269
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    106,
+    81
+  ],
+  "ground_y": 79,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "strong_up_00.png",
+      "src": {
+        "x": 16,
+        "y": 2192,
+        "w": 60,
+        "h": 76
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "strong_up_01.png",
+      "src": {
+        "x": 89,
+        "y": 2193,
+        "w": 88,
+        "h": 76
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_up_02.png",
+      "src": {
+        "x": 187,
+        "y": 2200,
+        "w": 90,
+        "h": 67
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "strong_up_03.png",
+      "src": {
+        "x": 283,
+        "y": 2201,
+        "w": 67,
+        "h": 66
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "strong_up_04.png",
+      "src": {
+        "x": 355,
+        "y": 2199,
+        "w": 60,
+        "h": 68
+      },
+      "foot_offset": 2
+    }
+  ]
+}

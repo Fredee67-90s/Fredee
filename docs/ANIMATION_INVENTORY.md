@@ -403,3 +403,25 @@ and each one becomes a fighter in an afternoon.
 One more thing worth deciding: **sheet F is Naruto, who is already on the
 roster** from the JUS sheet, in a completely different art style. He would be a
 second, separate fighter rather than a replacement.
+
+### A label that only showed up on video
+
+Recording the roster clip caught something eight of Sasuke (Cloak)'s animations
+had been doing since they went in: the word **"DAMAGE"** was floating in the sky
+mid-match, mirrored, because the fighter was facing left.
+
+Sheet D prints its row labels only two or three pixels above the sprites, so a
+band that started at the row's first pixel cut the label in as artwork — and in
+several rows the label was even being counted as a frame. `hurt`,
+`hurt_special`, `hurt_heavy`, `hurt_heavy2`, `hurt_heavy3`, `knockdown`,
+`air_attack` and `strong` were all affected; their bands now start below the
+label.
+
+`extract.py` prints a warning for this now. A band whose first strip of rows is
+nine pixels or less and then has a clear gap before the sprites is almost
+always a label, and it says so by name rather than letting it through quietly.
+Scanning every band of every sheet with that rule, Sasuke (Cloak) was the only
+fighter affected.
+
+The character-select screen also turns the debug read-out off, since it is the
+game's own way into a match; the test scenes load the stage directly and keep it.

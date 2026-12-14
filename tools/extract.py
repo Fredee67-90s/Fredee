@@ -194,6 +194,30 @@ def cut(character, name, spec, im, mask):
     return manifest
 
 
+def _label_warning(mask, spec, name):
+    """A row's printed label cut in as artwork is the easiest mistake to make
+    on these sheets and the hardest to spot: it only shows up mid-match, as a
+    word floating in the sky.  A band whose first strip of rows is a few pixels
+    tall and then has a clear gap before the sprites is almost always a label,
+    so say so rather than let it through silently."""
+    y0, y1 = spec["band"]
+    rows = mask[y0:y1].sum(axis=1)
+    runs = []
+    s = None
+    for i, v in enumerate(rows):
+        if v and s is None:
+            s = i
+        elif not v and s is not None:
+            runs.append((s, i)); s = None
+    if s is not None:
+        runs.append((s, len(rows)))
+    if len(runs) >= 2 and runs[0][1] - runs[0][0] <= 9 \
+            and runs[1][0] - runs[0][1] >= 2:
+        print("  !! %s: band starts at y%d but the artwork starts at y%d - "
+              "the %dpx strip between them looks like the row's label."
+              % (name, y0, y0 + runs[1][0], runs[0][1] - runs[0][0]))
+
+
 def _open(key, rel):
     return st.load(os.path.join(ROOT, "AssetsSource", rel), st.KEY[key],
                    TOL.get(key, 14), key in DESPILL, QUANT.get(key, 0))
@@ -210,6 +234,7 @@ def main():
         im, _, mask = _open(key, os.path.join("SpriteSheets", fn))
         for name, spec in anims.items():
             src_im, src_mask = extra.get(spec.get("sheet", ""), (im, mask))
+            _label_warning(src_mask, spec, "%s %s" % (character, name))
             man = cut(character, name, spec, src_im, src_mask)
             summary.append(f"{character:7s} {name:7s} {len(man['frames']):2d} frames "
                            f"canvas {man['canvas'][0]}x{man['canvas'][1]}  "

@@ -362,6 +362,10 @@ ITADORI = {
 
 
 SASUKE_CLOAK = {
+    # Every band here starts BELOW its row's printed label.  The labels on this
+    # sheet sit only a couple of pixels above the sprites, so a band that began
+    # at the row's first pixel cut the label in as artwork - "TAKING DAMAGE"
+    # was turning up floating in the sky mid-match.
     # Sheet D, signed "BY: PEDRO DIAMOND": the adult Sasuke in the black
     # cloak.  Every row carries its own label and they use the same wording
     # as the first Sasuke sheet, so nothing here is guessed.
@@ -378,21 +382,21 @@ SASUKE_CLOAK = {
         align="feet", frames=[(3, 43), (47, 87), (93, 137)]),
     "guard": dict(folder="Combat", label="GUARD", band=(410, 476), loop=False,
         fps=10, align="feet", frames=[(304, 353), (356, 406)]),
-    "hurt": dict(folder="Combat", label="TAKING DAMAGE", band=(481, 558),
+    "hurt": dict(folder="Combat", label="TAKING DAMAGE", band=(492, 558),
         loop=False, fps=13, align="feet", frames=[(4, 80), (89, 125)]),
     "hurt_special": dict(folder="Combat", label="TAKING SPECIAL DAMAGE",
-        band=(481, 558), loop=False, fps=13, align="feet",
+        band=(492, 558), loop=False, fps=13, align="feet",
         frames=[(184, 253), (256, 306)]),
     "hurt_heavy": dict(folder="Combat", label="TAKING HEAVY DAMAGE 1",
-        band=(576, 657), loop=False, fps=12, align="feet", frames=[(0, 111)]),
+        band=(594, 657), loop=False, fps=12, align="feet", frames=[(0, 111)]),
     "hurt_heavy2": dict(folder="Combat", label="TAKING HEAVY DAMAGE 2",
-        band=(576, 657), loop=False, fps=12, align="feet", frames=[(183, 288)]),
+        band=(594, 657), loop=False, fps=12, align="feet", frames=[(183, 288)]),
     "hurt_heavy3": dict(folder="Combat", label="TAKING HEAVY DAMAGE 3",
-        band=(576, 657), loop=False, fps=12, align="feet", frames=[(342, 447)]),
+        band=(594, 657), loop=False, fps=12, align="feet", frames=[(342, 447)]),
     # This sheet has no KNOCKED DOWN row of its own; heavy damage 1 is the
     # only sequence that ends on the floor, so it stands in for the fall.
     "knockdown": dict(folder="Combat", label="TAKING HEAVY DAMAGE 1 (floor)",
-        band=(576, 657), loop=False, fps=10, align="feet", frames=[(0, 111)]),
+        band=(594, 657), loop=False, fps=10, align="feet", frames=[(0, 111)]),
     "light1": dict(folder="SwordCombat", label="ATTACK (COMBO) 1",
         band=(685, 749), loop=False, fps=15, align="feet",
         frames=[(8, 97), (113, 194), (224, 302)]),
@@ -403,9 +407,9 @@ SASUKE_CLOAK = {
         band=(829, 893), loop=False, fps=15, align="feet",
         frames=[(24, 74), (86, 175), (182, 280)]),
     "air_attack": dict(folder="AirCombat", label="ATTACK COMBO (AIR)",
-        band=(909, 986), loop=False, fps=14, align="feet",
+        band=(923, 986), loop=False, fps=14, align="feet",
         frames=[(2, 49), (49, 99), (103, 149)]),
-    "strong": dict(folder="SwordCombat", label="STRONG ATTACK", band=(996, 1073),
+    "strong": dict(folder="SwordCombat", label="STRONG ATTACK", band=(1009, 1073),
         loop=False, fps=13, align="feet",
         frames=[(8, 75), (75, 167), (174, 272)]),
     # The four directional strongs are drawn as throws: the sheet puts the

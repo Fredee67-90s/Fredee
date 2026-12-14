@@ -82,6 +82,10 @@ func _build() -> void:
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		nm.position = Vector2(0, CELL.y - 16)
 		nm.size = Vector2(CELL.x, 14)
+		## A long name must not bleed into the next cell, and the strip gets
+		## tighter with every fighter added, so it is clipped to its own cell.
+		nm.clip_text = true
+		nm.add_theme_font_size_override("font_size", 9)
 		cell.add_child(nm)
 
 	for i in 2:
@@ -163,6 +167,9 @@ func _process(_d: float) -> void:
 func _start() -> void:
 	set_process(false)
 	var stage: Stage = load(STAGE).instantiate()
+	## This is the game's own way into a match, so the debug read-out stays
+	## off; the test scenes load the stage directly and keep it.
+	stage.show_debug = false
 	stage.left_character = roster[picks[0]]
 	stage.right_character = roster[picks[1]]
 	get_tree().root.add_child(stage)

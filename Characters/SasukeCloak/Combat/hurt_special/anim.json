@@ -3,45 +3,45 @@
   "animation": "hurt_special",
   "sheet_label": "TAKING SPECIAL DAMAGE",
   "source_band": [
-    481,
+    492,
     558
   ],
   "source_segments": [
     [
-      481,
+      492,
       558
     ]
   ],
   "content_band": [
-    482,
+    495,
     556
   ],
   "loop": false,
   "fps": 13,
   "canvas": [
-    84,
-    78
+    74,
+    65
   ],
-  "ground_y": 76,
+  "ground_y": 63,
   "downscale": 1,
   "frames": [
     {
       "file": "hurt_special_00.png",
       "src": {
-        "x": 184,
-        "y": 482,
-        "w": 69,
-        "h": 74
+        "x": 189,
+        "y": 495,
+        "w": 63,
+        "h": 61
       },
       "foot_offset": 0
     },
     {
       "file": "hurt_special_01.png",
       "src": {
-        "x": 256,
-        "y": 482,
-        "w": 50,
-        "h": 72
+        "x": 268,
+        "y": 507,
+        "w": 38,
+        "h": 47
       },
       "foot_offset": 2
     }

@@ -3,35 +3,35 @@
   "animation": "hurt",
   "sheet_label": "TAKING DAMAGE",
   "source_band": [
-    481,
+    492,
     558
   ],
   "source_segments": [
     [
-      481,
+      492,
       558
     ]
   ],
   "content_band": [
-    482,
+    492,
     556
   ],
   "loop": false,
   "fps": 13,
   "canvas": [
-    82,
-    78
+    80,
+    68
   ],
-  "ground_y": 76,
+  "ground_y": 66,
   "downscale": 1,
   "frames": [
     {
       "file": "hurt_00.png",
       "src": {
-        "x": 4,
-        "y": 482,
-        "w": 76,
-        "h": 74
+        "x": 6,
+        "y": 492,
+        "w": 74,
+        "h": 64
       },
       "foot_offset": 0
     },

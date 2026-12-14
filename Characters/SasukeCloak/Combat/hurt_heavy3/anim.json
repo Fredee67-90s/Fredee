@@ -3,35 +3,35 @@
   "animation": "hurt_heavy3",
   "sheet_label": "TAKING HEAVY DAMAGE 3",
   "source_band": [
-    576,
+    594,
     657
   ],
   "source_segments": [
     [
-      576,
+      594,
       657
     ]
   ],
   "content_band": [
-    577,
+    606,
     642
   ],
   "loop": false,
   "fps": 12,
   "canvas": [
-    118,
-    69
+    74,
+    40
   ],
-  "ground_y": 67,
+  "ground_y": 38,
   "downscale": 1,
   "frames": [
     {
       "file": "hurt_heavy3_00.png",
       "src": {
-        "x": 342,
-        "y": 577,
-        "w": 105,
-        "h": 65
+        "x": 371,
+        "y": 606,
+        "w": 54,
+        "h": 36
       },
       "foot_offset": 0
     }

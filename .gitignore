@@ -1,0 +1,12 @@
+# Re-downloadable assets (see tsushima/README.md setup command)
+tsushima/fonts/
+tsushima/geo/
+
+# Build artefacts
+tsushima/atlas_cache/
+tsushima/out/
+tsushima/timing.json
+tsushima/*.png
+tsushima/vo.mp3
+__pycache__/
+*.pyc

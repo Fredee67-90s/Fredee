@@ -1,0 +1,59 @@
+{
+  "character": "Superman",
+  "animation": "hurt",
+  "sheet_label": "Damage",
+  "source_band": [
+    796,
+    850
+  ],
+  "source_segments": [
+    [
+      796,
+      850
+    ]
+  ],
+  "content_band": [
+    805,
+    850
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    42,
+    49
+  ],
+  "ground_y": 47,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "hurt_00.png",
+      "src": {
+        "x": 13,
+        "y": 815,
+        "w": 34,
+        "h": 35
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "hurt_01.png",
+      "src": {
+        "x": 71,
+        "y": 806,
+        "w": 35,
+        "h": 43
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "hurt_02.png",
+      "src": {
+        "x": 116,
+        "y": 805,
+        "w": 31,
+        "h": 44
+      },
+      "foot_offset": 1
+    }
+  ]
+}

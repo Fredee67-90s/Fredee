@@ -1,0 +1,89 @@
+{
+  "character": "Superman",
+  "animation": "air_attack",
+  "sheet_label": "Air Attack's row 1",
+  "source_band": [
+    1428,
+    1471
+  ],
+  "source_segments": [
+    [
+      1428,
+      1471
+    ]
+  ],
+  "content_band": [
+    1428,
+    1471
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    68,
+    47
+  ],
+  "ground_y": 45,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "air_attack_00.png",
+      "src": {
+        "x": 15,
+        "y": 1434,
+        "w": 49,
+        "h": 37
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "air_attack_01.png",
+      "src": {
+        "x": 67,
+        "y": 1433,
+        "w": 63,
+        "h": 34
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "air_attack_02.png",
+      "src": {
+        "x": 135,
+        "y": 1434,
+        "w": 59,
+        "h": 33
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "air_attack_03.png",
+      "src": {
+        "x": 206,
+        "y": 1433,
+        "w": 60,
+        "h": 32
+      },
+      "foot_offset": 6
+    },
+    {
+      "file": "air_attack_04.png",
+      "src": {
+        "x": 269,
+        "y": 1428,
+        "w": 42,
+        "h": 35
+      },
+      "foot_offset": 8
+    },
+    {
+      "file": "air_attack_05.png",
+      "src": {
+        "x": 320,
+        "y": 1428,
+        "w": 37,
+        "h": 35
+      },
+      "foot_offset": 8
+    }
+  ]
+}

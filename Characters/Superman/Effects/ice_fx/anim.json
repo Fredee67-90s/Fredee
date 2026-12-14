@@ -1,0 +1,129 @@
+{
+  "character": "Superman",
+  "animation": "ice_fx",
+  "sheet_label": "Super 2 - Ice Breath (effect)",
+  "source_band": [
+    1776,
+    1860
+  ],
+  "source_segments": [
+    [
+      1776,
+      1860
+    ]
+  ],
+  "content_band": [
+    1776,
+    1860
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    41,
+    44
+  ],
+  "ground_y": 43,
+  "downscale": 2,
+  "frames": [
+    {
+      "file": "ice_fx_00.png",
+      "src": {
+        "x": 323,
+        "y": 1776,
+        "w": 72,
+        "h": 77
+      },
+      "foot_offset": 7
+    },
+    {
+      "file": "ice_fx_01.png",
+      "src": {
+        "x": 408,
+        "y": 1778,
+        "w": 63,
+        "h": 74
+      },
+      "foot_offset": 8
+    },
+    {
+      "file": "ice_fx_02.png",
+      "src": {
+        "x": 487,
+        "y": 1777,
+        "w": 66,
+        "h": 74
+      },
+      "foot_offset": 9
+    },
+    {
+      "file": "ice_fx_03.png",
+      "src": {
+        "x": 565,
+        "y": 1776,
+        "w": 70,
+        "h": 75
+      },
+      "foot_offset": 9
+    },
+    {
+      "file": "ice_fx_04.png",
+      "src": {
+        "x": 650,
+        "y": 1778,
+        "w": 73,
+        "h": 80
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "ice_fx_05.png",
+      "src": {
+        "x": 732,
+        "y": 1777,
+        "w": 76,
+        "h": 82
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "ice_fx_06.png",
+      "src": {
+        "x": 815,
+        "y": 1777,
+        "w": 78,
+        "h": 83
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ice_fx_07.png",
+      "src": {
+        "x": 899,
+        "y": 1776,
+        "w": 76,
+        "h": 84
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ice_fx_08.png",
+      "src": {
+        "x": 981,
+        "y": 1776,
+        "w": 78,
+        "h": 84
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ice_fx_09.png",
+      "src": {
+        "x": 1068,
+        "y": 1776,
+        "w": 73,
+        "h": 84
+      },
+      "foot_offset": 0
+    }
+  ]
+}

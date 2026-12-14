@@ -1,0 +1,89 @@
+{
+  "character": "Superman",
+  "animation": "knockdown",
+  "sheet_label": "Damage (fall and get up)",
+  "source_band": [
+    796,
+    850
+  ],
+  "source_segments": [
+    [
+      796,
+      850
+    ]
+  ],
+  "content_band": [
+    807,
+    849
+  ],
+  "loop": false,
+  "fps": 10,
+  "canvas": [
+    68,
+    46
+  ],
+  "ground_y": 44,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "knockdown_00.png",
+      "src": {
+        "x": 161,
+        "y": 813,
+        "w": 47,
+        "h": 36
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "knockdown_01.png",
+      "src": {
+        "x": 220,
+        "y": 812,
+        "w": 41,
+        "h": 35
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "knockdown_02.png",
+      "src": {
+        "x": 279,
+        "y": 831,
+        "w": 50,
+        "h": 18
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "knockdown_03.png",
+      "src": {
+        "x": 344,
+        "y": 824,
+        "w": 44,
+        "h": 25
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "knockdown_04.png",
+      "src": {
+        "x": 394,
+        "y": 813,
+        "w": 34,
+        "h": 34
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "knockdown_05.png",
+      "src": {
+        "x": 436,
+        "y": 807,
+        "w": 30,
+        "h": 41
+      },
+      "foot_offset": 1
+    }
+  ]
+}

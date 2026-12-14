@@ -1,0 +1,79 @@
+{
+  "character": "Superman",
+  "animation": "dash",
+  "sheet_label": "Dash",
+  "source_band": [
+    298,
+    343
+  ],
+  "source_segments": [
+    [
+      298,
+      343
+    ]
+  ],
+  "content_band": [
+    305,
+    343
+  ],
+  "loop": false,
+  "fps": 16,
+  "canvas": [
+    60,
+    42
+  ],
+  "ground_y": 40,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "dash_00.png",
+      "src": {
+        "x": 19,
+        "y": 305,
+        "w": 52,
+        "h": 34
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "dash_01.png",
+      "src": {
+        "x": 78,
+        "y": 305,
+        "w": 54,
+        "h": 34
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "dash_02.png",
+      "src": {
+        "x": 135,
+        "y": 305,
+        "w": 45,
+        "h": 37
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "dash_03.png",
+      "src": {
+        "x": 186,
+        "y": 305,
+        "w": 38,
+        "h": 37
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "dash_04.png",
+      "src": {
+        "x": 226,
+        "y": 306,
+        "w": 37,
+        "h": 37
+      },
+      "foot_offset": 0
+    }
+  ]
+}

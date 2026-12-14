@@ -1,0 +1,109 @@
+{
+  "character": "Superman",
+  "animation": "walk",
+  "sheet_label": "Walk",
+  "source_band": [
+    224,
+    277
+  ],
+  "source_segments": [
+    [
+      224,
+      277
+    ]
+  ],
+  "content_band": [
+    230,
+    275
+  ],
+  "loop": true,
+  "fps": 14,
+  "canvas": [
+    98,
+    49
+  ],
+  "ground_y": 47,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "walk_00.png",
+      "src": {
+        "x": 7,
+        "y": 230,
+        "w": 54,
+        "h": 45
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "walk_01.png",
+      "src": {
+        "x": 68,
+        "y": 231,
+        "w": 51,
+        "h": 44
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "walk_02.png",
+      "src": {
+        "x": 127,
+        "y": 230,
+        "w": 47,
+        "h": 45
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "walk_03.png",
+      "src": {
+        "x": 180,
+        "y": 233,
+        "w": 48,
+        "h": 42
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "walk_04.png",
+      "src": {
+        "x": 236,
+        "y": 231,
+        "w": 53,
+        "h": 44
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "walk_05.png",
+      "src": {
+        "x": 296,
+        "y": 230,
+        "w": 49,
+        "h": 45
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "walk_06.png",
+      "src": {
+        "x": 353,
+        "y": 230,
+        "w": 51,
+        "h": 45
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "walk_07.png",
+      "src": {
+        "x": 421,
+        "y": 230,
+        "w": 53,
+        "h": 45
+      },
+      "foot_offset": 0
+    }
+  ]
+}

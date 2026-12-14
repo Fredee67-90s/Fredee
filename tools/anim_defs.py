@@ -676,6 +676,134 @@ BORUTO = {
 # Boruto has no WALK row either.
 
 
+SUPERMAN = {
+    # Sheet E.  Printed on it: "SuperMan Sprites by Soulfire / Thanks
+    # Nightmare, Grim and Mike Renner / Give Credit if used", for the game
+    # Nerd Vs The World; the portrait is by Protokitty.  Every row carries its
+    # own printed label, so nothing here is guessed - the names in `label` are
+    # the sheet's own.
+    #
+    # Two things about this sheet are unlike the others.  The cape is drawn
+    # BOTH onto the body frames and again as loose pieces at the end of each
+    # row, for compositing; the body frames already carry a cape, so the loose
+    # pieces are left out.  And the ice effect is drawn on a black panel
+    # rather than on the green, so it is read from the same file a second time
+    # as a glow sheet.
+    "idle": dict(folder="Idle", label="Stand", band=(156, 207), loop=True,
+        fps=9, align="feet",
+        frames=[(16, 47), (55, 92), (96, 135), (137, 175), (184, 220),
+                (235, 266), (277, 309)]),
+    "walk": dict(folder="Movement", label="Walk", band=(224, 277), loop=True,
+        fps=14, align="feet",
+        frames=[(7, 61), (68, 119), (127, 174), (180, 228), (236, 289),
+                (296, 345), (353, 404), (421, 474)]),
+    "dash": dict(folder="Dash", label="Dash", band=(298, 343), loop=False,
+        fps=16, align="feet",
+        frames=[(19, 71), (78, 132), (135, 180), (186, 224), (226, 263)]),
+    "jump": dict(folder="Jump", label="Jump", band=(356, 424), loop=False,
+        fps=12, align="feet",
+        frames=[(13, 54), (58, 91), (94, 126), (140, 190), (199, 237),
+                (249, 284), (298, 331), (345, 384), (391, 431), (437, 478),
+                (486, 521)]),
+    # The row is "Guard Stand/Crouch and Air" - eleven frames, three guards.
+    # Only the standing three are bound to anything.
+    "guard": dict(folder="Combat", label="Guard Stand (of Stand/Crouch and Air)",
+        band=(436, 489), loop=False, fps=10, align="feet",
+        frames=[(14, 53), (57, 96), (102, 141)]),
+    "guard_crouch": dict(folder="Combat", label="Guard Crouch",
+        band=(436, 489), loop=False, fps=10, align="feet",
+        frames=[(145, 185), (195, 238), (244, 287), (289, 333)]),
+    "guard_air": dict(folder="Combat", label="Guard Air", band=(436, 489),
+        loop=False, fps=10, align="center",
+        frames=[(342, 382), (388, 428), (433, 473), (476, 517)]),
+    "intro": dict(folder="Idle", label="Intro", band=(508, 577), loop=False,
+        fps=10, align="feet",
+        frames=[(13, 50), (58, 101), (110, 148), (157, 196), (205, 243),
+                (252, 290), (315, 362), (370, 417), (425, 471), (455, 492),
+                (499, 530), (536, 568)]),
+    "lose": dict(folder="Idle", label="Lose", band=(600, 665), loop=False,
+        fps=8, align="feet",
+        frames=[(17, 60), (63, 112), (117, 157), (161, 189)]),
+    "win": dict(folder="Idle", label="Win", band=(692, 750), loop=False,
+        fps=8, align="feet",
+        frames=[(12, 63), (74, 110), (131, 167), (176, 213), (221, 254)]),
+    "hurt": dict(folder="Combat", label="Damage", band=(796, 850), loop=False,
+        fps=12, align="feet",
+        frames=[(13, 47), (71, 106), (116, 147)]),
+    "knockdown": dict(folder="Combat", label="Damage (fall and get up)",
+        band=(796, 850), loop=False, fps=10, align="feet",
+        frames=[(161, 208), (220, 261), (279, 329), (344, 388), (394, 428),
+                (436, 466)]),
+    "dizzy": dict(folder="Combat", label="Dizzy", band=(796, 850), loop=True,
+        fps=8, align="feet",
+        frames=[(486, 513), (520, 547), (557, 585)]),
+    # --- Attack's: seven rows, read left to right down the sheet -----------
+    "light1": dict(folder="Combat", label="Attack's row 6", band=(1273, 1334),
+        loop=False, fps=14, align="feet",
+        frames=[(18, 46), (50, 98), (108, 165), (171, 224), (235, 277),
+                (285, 316)]),
+    "light2": dict(folder="Combat", label="Attack's row 1", band=(894, 949),
+        loop=False, fps=14, align="feet",
+        frames=[(10, 59), (72, 135), (138, 198), (205, 272), (285, 334),
+                (352, 414), (419, 467), (472, 519)]),
+    "light3": dict(folder="Combat", label="Attack's row 4", band=(1123, 1175),
+        loop=False, fps=14, align="feet",
+        frames=[(25, 58), (67, 117), (121, 185), (196, 253), (264, 312),
+                (318, 353)]),
+    "strong": dict(folder="Combat", label="Attack's row 3", band=(1051, 1102),
+        loop=False, fps=14, align="feet",
+        frames=[(18, 62), (74, 115), (132, 211), (224, 278), (288, 333)]),
+    "strong_forward": dict(folder="Combat", label="Attack's row 5",
+        band=(1207, 1255), loop=False, fps=14, align="feet",
+        frames=[(20, 102), (104, 165), (167, 214), (222, 259), (264, 298)]),
+    "strong_up": dict(folder="Combat", label="Attack's row 2", band=(955, 1041),
+        loop=False, fps=14, align="feet",
+        frames=[(17, 56), (63, 100), (108, 152), (170, 227), (242, 287),
+                (294, 333), (343, 393), (402, 435), (449, 488), (495, 535),
+                (541, 582)]),
+    "strong_down": dict(folder="Combat", label="Crouch Attack's row 2",
+        band=(1650, 1696), loop=False, fps=14, align="feet",
+        frames=[(20, 47), (53, 99), (108, 154), (159, 203)]),
+    "crouch_jab": dict(folder="Combat", label="Crouch Attack's row 1",
+        band=(1576, 1626), loop=False, fps=14, align="feet",
+        frames=[(22, 51), (57, 105), (111, 161), (165, 215)]),
+    "air_attack": dict(folder="AirCombat", label="Air Attack's row 1",
+        band=(1428, 1471), loop=False, fps=14, align="center",
+        frames=[(15, 64), (67, 130), (135, 194), (206, 266), (269, 311),
+                (320, 357)]),
+    "strong_air": dict(folder="AirCombat", label="Air Attack's row 2",
+        band=(1480, 1542), loop=False, fps=14, align="center",
+        frames=[(20, 55), (58, 94), (99, 156), (161, 216), (222, 262),
+                (285, 321)]),
+    "heat_vision": dict(folder="SpecialMoves", label="Attack's row 7",
+        band=(1339, 1390), loop=False, fps=14, align="feet",
+        frames=[(12, 54), (58, 95), (102, 178), (190, 256), (260, 307),
+                (313, 340)]),
+    # --- the two supers, both named on the sheet ---------------------------
+    # The row's own "Super 2 - Ice Breath" label sits at y1785-1791; the band
+    # starts below it so no text is cut in as artwork.
+    "ice_breath": dict(folder="SpecialMoves", label="Super 2 - Ice Breath",
+        band=(1796, 1860), loop=False, fps=12, align="feet",
+        frames=[(8, 37), (43, 77), (92, 134), (140, 184), (196, 242)]),
+    # Drawn on a black panel, so it comes off the glow read of the same file.
+    "ice_fx": dict(folder="Effects", label="Super 2 - Ice Breath (effect)",
+        sheet="superman_glow", band=(1776, 1860), loop=False, fps=14,
+        align="center", vcenter=True, downscale=2,
+        frames=[(323, 395), (408, 471), (487, 553), (565, 635), (650, 723),
+                (732, 808), (815, 893), (899, 975), (981, 1059),
+                (1068, 1141)]),
+    # Its label sits at y1862-1868, so this band starts below it too.
+    "big_rock": dict(folder="SpecialMoves", label="Super 1 - Big Rock",
+        band=(1873, 1952), loop=False, fps=12, align="feet",
+        frames=[(2, 37), (42, 71), (77, 104), (112, 143), (154, 187),
+                (193, 234), (239, 295), (300, 340), (348, 384), (396, 428),
+                (437, 467), (472, 500)]),
+    "rock_fx": dict(folder="Effects", label="Super 1 - Big Rock (the rock)",
+        band=(1873, 1952), loop=False, fps=10, align="center", vcenter=True,
+        frames=[(533, 654), (665, 787), (804, 929), (949, 1070)]),
+}
+
+
 CHARACTERS = {"Naruto": NARUTO, "Sasuke": SASUKE, "Itadori": ITADORI,
               "SasukeCloak": SASUKE_CLOAK, "SasukeAdult": SASUKE_ADULT,
-              "Boruto": BORUTO}
+              "Boruto": BORUTO, "Superman": SUPERMAN}

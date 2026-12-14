@@ -1,0 +1,738 @@
+{
+  "display_name": "Superman",
+  "source_sheet": "AssetsSource/SpriteSheets/sheetE_superman_ORIGINAL.webp",
+  "sheet_credit": "SuperMan Sprites by Soulfire; thanks Nightmare, Grim and Mike Renner; portrait by Protokitty. The sheet asks that credit be given if it is used.",
+  "sprite_scale": 1.55,
+  "categories": [
+    "Idle",
+    "Movement",
+    "Jump",
+    "Dash",
+    "Combat",
+    "AirCombat",
+    "SpecialMoves",
+    "Effects"
+  ],
+  "movement": {
+    "walk_speed": 92,
+    "run_speed": 205,
+    "accel": 1600,
+    "decel": 2200,
+    "air_accel": 780,
+    "gravity": 1500,
+    "max_fall": 620,
+    "jump_velocity": -470,
+    "double_jump_velocity": -415,
+    "max_air_jumps": 1,
+    "dash_speed": 450,
+    "dash_time": 0.18,
+    "air_dash_speed": 410,
+    "air_dash_time": 0.16,
+    "max_air_dashes": 1,
+    "run_hold": 0.16,
+    "land_recovery": 0.12,
+    "knockdown_time": 1.15
+  },
+  "combat": {
+    "health": 1000,
+    "guard": 100,
+    "guard_regen": 14,
+    "counter_window": 12,
+    "knockdown_time": 1.15,
+    "hitstop_scale": 1.0,
+    "attacker_hitstop_scale": 0.5
+  },
+  "forms": {},
+  "attacks": {
+    "light1": {
+      "anim": "light1",
+      "chain": "light2",
+      "holds": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "startup": 5,
+      "active": 3,
+      "recovery": 10,
+      "damage": 36,
+      "hitstun": 14,
+      "knockback": [
+        120,
+        0
+      ],
+      "hitbox": [
+        34,
+        -40,
+        44,
+        26
+      ],
+      "guard_damage": 12,
+      "hitstop": 2,
+      "reaction": "light",
+      "advance": 50
+    },
+    "light2": {
+      "anim": "light2",
+      "chain": "light3",
+      "holds": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "startup": 6,
+      "active": 4,
+      "recovery": 10,
+      "damage": 44,
+      "hitstun": 16,
+      "knockback": [
+        150,
+        -30
+      ],
+      "hitbox": [
+        36,
+        -42,
+        46,
+        28
+      ],
+      "guard_damage": 14,
+      "hitstop": 3,
+      "reaction": "light",
+      "advance": 60
+    },
+    "light3": {
+      "anim": "light3",
+      "holds": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "startup": 6,
+      "active": 5,
+      "recovery": 13,
+      "damage": 58,
+      "hitstun": 20,
+      "knockback": [
+        220,
+        -70
+      ],
+      "hitbox": [
+        40,
+        -42,
+        52,
+        30
+      ],
+      "guard_damage": 18,
+      "hitstop": 3,
+      "reaction": "medium",
+      "advance": 120
+    },
+    "strong": {
+      "anim": "strong",
+      "holds": [
+        6,
+        6,
+        5,
+        5,
+        5
+      ],
+      "startup": 9,
+      "active": 5,
+      "recovery": 13,
+      "damage": 74,
+      "hitstun": 22,
+      "knockback": [
+        260,
+        -60
+      ],
+      "hitbox": [
+        48,
+        -40,
+        62,
+        28
+      ],
+      "guard_damage": 22,
+      "hitstop": 4,
+      "reaction": "heavy",
+      "advance": 200
+    },
+    "strong_forward": {
+      "anim": "strong_forward",
+      "holds": [
+        6,
+        6,
+        6,
+        5,
+        5
+      ],
+      "startup": 8,
+      "active": 5,
+      "recovery": 15,
+      "damage": 80,
+      "hitstun": 22,
+      "knockback": [
+        290,
+        -70
+      ],
+      "hitbox": [
+        56,
+        -38,
+        70,
+        26
+      ],
+      "guard_damage": 24,
+      "hitstop": 4,
+      "reaction": "heavy",
+      "advance": 300
+    },
+    "strong_up": {
+      "anim": "strong_up",
+      "holds": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "startup": 9,
+      "active": 6,
+      "recovery": 29,
+      "damage": 70,
+      "hitstun": 26,
+      "knockback": [
+        90,
+        -440
+      ],
+      "hitbox": [
+        30,
+        -60,
+        46,
+        62
+      ],
+      "guard_damage": 22,
+      "hitstop": 4,
+      "reaction": "launch",
+      "jump_cancel": true
+    },
+    "strong_down": {
+      "anim": "strong_down",
+      "holds": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "startup": 6,
+      "active": 4,
+      "recovery": 10,
+      "damage": 56,
+      "hitstun": 20,
+      "knockback": [
+        180,
+        -50
+      ],
+      "hitbox": [
+        38,
+        -18,
+        52,
+        26
+      ],
+      "guard_damage": 20,
+      "hitstop": 3,
+      "reaction": "heavy",
+      "advance": 110
+    },
+    "air_attack": {
+      "anim": "air_attack",
+      "chain": "strong_air",
+      "holds": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "startup": 5,
+      "active": 5,
+      "recovery": 14,
+      "damage": 48,
+      "hitstun": 18,
+      "knockback": [
+        150,
+        70
+      ],
+      "hitbox": [
+        40,
+        -30,
+        52,
+        28
+      ],
+      "guard_damage": 14,
+      "hitstop": 3,
+      "reaction": "medium"
+    },
+    "strong_air": {
+      "anim": "strong_air",
+      "holds": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        6
+      ],
+      "startup": 7,
+      "active": 6,
+      "recovery": 18,
+      "damage": 66,
+      "hitstun": 22,
+      "knockback": [
+        200,
+        120
+      ],
+      "hitbox": [
+        42,
+        -24,
+        56,
+        34
+      ],
+      "guard_damage": 20,
+      "hitstop": 4,
+      "reaction": "heavy"
+    },
+    "heat_vision": {
+      "anim": "heat_vision",
+      "input": "special",
+      "cancel_level": 2,
+      "holds": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "startup": 14,
+      "active": 14,
+      "recovery": 14,
+      "damage": 88,
+      "hitstun": 24,
+      "knockback": [
+        200,
+        -80
+      ],
+      "hitbox": [
+        60,
+        -46,
+        70,
+        16
+      ],
+      "guard_damage": 24,
+      "hitstop": 5,
+      "reaction": "special",
+      "hitbox_track": [
+        [
+          14,
+          70,
+          -46,
+          80,
+          16
+        ],
+        [
+          20,
+          130,
+          -46,
+          80,
+          16
+        ],
+        [
+          25,
+          190,
+          -46,
+          80,
+          16
+        ]
+      ]
+    },
+    "ice_breath": {
+      "anim": "ice_breath",
+      "input": "special_forward",
+      "cancel_level": 2,
+      "holds": [
+        8,
+        8,
+        8,
+        8,
+        10
+      ],
+      "startup": 18,
+      "active": 12,
+      "recovery": 12,
+      "damage": 96,
+      "hitstun": 30,
+      "knockback": [
+        240,
+        -100
+      ],
+      "hitbox": [
+        52,
+        -44,
+        56,
+        30
+      ],
+      "guard_damage": 28,
+      "hitstop": 6,
+      "reaction": "special",
+      "hitbox_track": [
+        [
+          18,
+          60,
+          -44,
+          56,
+          30
+        ],
+        [
+          23,
+          110,
+          -44,
+          56,
+          30
+        ],
+        [
+          27,
+          160,
+          -44,
+          56,
+          30
+        ]
+      ],
+      "fx": "ice_fx",
+      "fx_from": 18,
+      "fx_offset": [
+        36,
+        -40
+      ],
+      "fx_track": [
+        [
+          18,
+          36,
+          -40
+        ],
+        [
+          21,
+          70,
+          -40
+        ],
+        [
+          24,
+          105,
+          -40
+        ],
+        [
+          27,
+          140,
+          -40
+        ],
+        [
+          29,
+          170,
+          -40
+        ]
+      ]
+    },
+    "big_rock": {
+      "anim": "big_rock",
+      "input": "special_up",
+      "cancel_level": 3,
+      "holds": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "startup": 34,
+      "active": 16,
+      "recovery": 22,
+      "damage": 110,
+      "hitstun": 32,
+      "knockback": [
+        300,
+        -220
+      ],
+      "hitbox": [
+        46,
+        -58,
+        66,
+        52
+      ],
+      "guard_damage": 32,
+      "hitstop": 7,
+      "reaction": "launch",
+      "hitbox_track": [
+        [
+          34,
+          80,
+          -56,
+          70,
+          50
+        ],
+        [
+          40,
+          150,
+          -56,
+          70,
+          50
+        ],
+        [
+          46,
+          220,
+          -56,
+          70,
+          50
+        ]
+      ],
+      "fx": "rock_fx",
+      "fx_from": 16,
+      "fx_offset": [
+        10,
+        -78
+      ],
+      "fx_track": [
+        [
+          16,
+          10,
+          -78
+        ],
+        [
+          34,
+          10,
+          -78
+        ],
+        [
+          38,
+          90,
+          -70
+        ],
+        [
+          44,
+          170,
+          -62
+        ],
+        [
+          48,
+          240,
+          -54
+        ]
+      ]
+    },
+    "crouch_jab": {
+      "anim": "crouch_jab",
+      "input": "special_down",
+      "cancel_level": 1,
+      "holds": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "startup": 5,
+      "active": 3,
+      "recovery": 8,
+      "damage": 34,
+      "hitstun": 14,
+      "knockback": [
+        110,
+        0
+      ],
+      "hitbox": [
+        34,
+        -20,
+        44,
+        22
+      ],
+      "guard_damage": 12,
+      "hitstop": 2,
+      "reaction": "light",
+      "advance": 40
+    }
+  },
+  "states": {
+    "idle": {
+      "anim": "idle",
+      "fps": 9,
+      "loop": true
+    },
+    "walk": {
+      "anim": "walk",
+      "fps": 11,
+      "loop": true
+    },
+    "run": {
+      "anim": "walk",
+      "fps": 16,
+      "loop": true
+    },
+    "jump_rise": {
+      "anim": "jump",
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        1,
+        2,
+        3
+      ]
+    },
+    "jump_fall": {
+      "anim": "jump",
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        7,
+        8
+      ]
+    },
+    "land": {
+      "anim": "jump",
+      "fps": 16,
+      "loop": false,
+      "frames": [
+        9,
+        10
+      ]
+    },
+    "dash": {
+      "anim": "dash",
+      "fps": 16,
+      "loop": false
+    },
+    "guard": {
+      "anim": "guard",
+      "fps": 10,
+      "loop": false
+    },
+    "guard_crouch": {
+      "anim": "guard_crouch",
+      "loop": false
+    },
+    "guard_air": {
+      "anim": "guard_air",
+      "loop": false
+    },
+    "hurt": {
+      "anim": "hurt",
+      "loop": false
+    },
+    "knockdown": {
+      "anim": "knockdown",
+      "loop": false
+    },
+    "dizzy": {
+      "anim": "dizzy",
+      "fps": 8,
+      "loop": true
+    },
+    "intro": {
+      "anim": "intro",
+      "fps": 10,
+      "loop": false
+    },
+    "win": {
+      "anim": "win",
+      "fps": 8,
+      "loop": false
+    },
+    "lose": {
+      "anim": "lose",
+      "fps": 8,
+      "loop": false
+    },
+    "light1": {
+      "anim": "light1",
+      "loop": false
+    },
+    "light2": {
+      "anim": "light2",
+      "loop": false
+    },
+    "light3": {
+      "anim": "light3",
+      "loop": false
+    },
+    "strong": {
+      "anim": "strong",
+      "loop": false
+    },
+    "strong_forward": {
+      "anim": "strong_forward",
+      "loop": false
+    },
+    "strong_up": {
+      "anim": "strong_up",
+      "loop": false
+    },
+    "strong_down": {
+      "anim": "strong_down",
+      "loop": false
+    },
+    "air_attack": {
+      "anim": "air_attack",
+      "loop": false
+    },
+    "strong_air": {
+      "anim": "strong_air",
+      "loop": false
+    },
+    "heat_vision": {
+      "anim": "heat_vision",
+      "loop": false
+    },
+    "ice_breath": {
+      "anim": "ice_breath",
+      "loop": false
+    },
+    "big_rock": {
+      "anim": "big_rock",
+      "loop": false
+    },
+    "crouch_jab": {
+      "anim": "crouch_jab",
+      "loop": false
+    },
+    "ice_fx": {
+      "anim": "ice_fx",
+      "fps": 14,
+      "loop": false
+    },
+    "rock_fx": {
+      "anim": "rock_fx",
+      "fps": 10,
+      "loop": false
+    }
+  }
+}

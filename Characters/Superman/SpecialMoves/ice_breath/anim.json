@@ -1,0 +1,79 @@
+{
+  "character": "Superman",
+  "animation": "ice_breath",
+  "sheet_label": "Super 2 - Ice Breath",
+  "source_band": [
+    1796,
+    1860
+  ],
+  "source_segments": [
+    [
+      1796,
+      1860
+    ]
+  ],
+  "content_band": [
+    1801,
+    1846
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    60,
+    49
+  ],
+  "ground_y": 47,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "ice_breath_00.png",
+      "src": {
+        "x": 8,
+        "y": 1802,
+        "w": 29,
+        "h": 43
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "ice_breath_01.png",
+      "src": {
+        "x": 43,
+        "y": 1801,
+        "w": 34,
+        "h": 44
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "ice_breath_02.png",
+      "src": {
+        "x": 92,
+        "y": 1809,
+        "w": 42,
+        "h": 37
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ice_breath_03.png",
+      "src": {
+        "x": 140,
+        "y": 1809,
+        "w": 44,
+        "h": 37
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "ice_breath_04.png",
+      "src": {
+        "x": 196,
+        "y": 1807,
+        "w": 46,
+        "h": 37
+      },
+      "foot_offset": 2
+    }
+  ]
+}

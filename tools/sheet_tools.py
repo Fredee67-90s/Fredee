@@ -16,10 +16,34 @@ KEY = {
     "boruto": (49, 131, 19),
     "sasuke_cloak": (34, 176, 74),   # a JPEG, so it needs a wide tolerance
     "rasengan_fx": "glow",           # glow drawn on black
+    # The four sheets added last.  The two WebP ones reached me lossily
+    # compressed, so they are keyed wide, despilled and then quantised back
+    # down to a small palette - see `quantise` below.
+    "superman": (33, 177, 76),
+    "superman_fx": "glow",           # the one effect panel drawn on black
+    "naruto_gba": (128, 127, 255),
+    "piccolo": (128, 128, 255),
+    "vegeta": (128, 128, 255),
 }
 
 
-def load(path, key, tol=14, despill=False):
+def quantise(rgb, mask, colors=48):
+    """Snap the artwork back to a small palette.
+
+    A sheet that arrives as WebP or JPEG has had its flat pixel-art colours
+    smeared into thousands of near-duplicates.  Median-cutting the kept pixels
+    back down to `colors` undoes that: nothing is redrawn, the original colours
+    are simply re-pooled.  The keyed-out area is blanked first so it does not
+    eat palette slots.
+    """
+    tmp = rgb.copy()
+    tmp[~mask] = 0
+    q = Image.fromarray(tmp.astype(np.uint8), "RGB").quantize(
+        colors=colors, method=Image.MEDIANCUT, dither=Image.NONE)
+    return np.array(q.convert("RGB")).astype(np.int32)
+
+
+def load(path, key, tol=14, despill=False, colors=0):
     """Open a sheet and return (RGBA image, RGB array, mask of the artwork).
 
     The returned image already carries the right alpha, so a crop of it is
@@ -52,6 +76,8 @@ def load(path, key, tol=14, despill=False):
         spill = mask & (a[:, :, 1] > cast + 8)
         a = a.copy()
         a[:, :, 1] = np.where(spill, cast, a[:, :, 1])
+    if colors:
+        a = quantise(a, mask, colors)
     rgba = np.dstack([a, np.where(mask, 255, 0)]).astype(np.uint8)
     return Image.fromarray(rgba, "RGBA"), a, mask
 

@@ -1,0 +1,139 @@
+{
+  "character": "Superman",
+  "animation": "strong_up",
+  "sheet_label": "Attack's row 2",
+  "source_band": [
+    955,
+    1041
+  ],
+  "source_segments": [
+    [
+      955,
+      1041
+    ]
+  ],
+  "content_band": [
+    961,
+    1041
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    70,
+    84
+  ],
+  "ground_y": 82,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "strong_up_00.png",
+      "src": {
+        "x": 17,
+        "y": 998,
+        "w": 39,
+        "h": 35
+      },
+      "foot_offset": 8
+    },
+    {
+      "file": "strong_up_01.png",
+      "src": {
+        "x": 63,
+        "y": 997,
+        "w": 37,
+        "h": 42
+      },
+      "foot_offset": 2
+    },
+    {
+      "file": "strong_up_02.png",
+      "src": {
+        "x": 108,
+        "y": 983,
+        "w": 44,
+        "h": 58
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_up_03.png",
+      "src": {
+        "x": 170,
+        "y": 988,
+        "w": 57,
+        "h": 39
+      },
+      "foot_offset": 14
+    },
+    {
+      "file": "strong_up_04.png",
+      "src": {
+        "x": 242,
+        "y": 981,
+        "w": 45,
+        "h": 43
+      },
+      "foot_offset": 17
+    },
+    {
+      "file": "strong_up_05.png",
+      "src": {
+        "x": 294,
+        "y": 986,
+        "w": 39,
+        "h": 36
+      },
+      "foot_offset": 19
+    },
+    {
+      "file": "strong_up_06.png",
+      "src": {
+        "x": 343,
+        "y": 987,
+        "w": 50,
+        "h": 43
+      },
+      "foot_offset": 11
+    },
+    {
+      "file": "strong_up_07.png",
+      "src": {
+        "x": 402,
+        "y": 961,
+        "w": 33,
+        "h": 70
+      },
+      "foot_offset": 10
+    },
+    {
+      "file": "strong_up_08.png",
+      "src": {
+        "x": 449,
+        "y": 974,
+        "w": 39,
+        "h": 56
+      },
+      "foot_offset": 11
+    },
+    {
+      "file": "strong_up_09.png",
+      "src": {
+        "x": 495,
+        "y": 993,
+        "w": 40,
+        "h": 37
+      },
+      "foot_offset": 11
+    },
+    {
+      "file": "strong_up_10.png",
+      "src": {
+        "x": 541,
+        "y": 993,
+        "w": 41,
+        "h": 37
+      },
+      "foot_offset": 11
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "character": "Superman",
+  "animation": "guard_air",
+  "sheet_label": "Guard Air",
+  "source_band": [
+    436,
+    489
+  ],
+  "source_segments": [
+    [
+      436,
+      489
+    ]
+  ],
+  "content_band": [
+    440,
+    489
+  ],
+  "loop": false,
+  "fps": 10,
+  "canvas": [
+    46,
+    53
+  ],
+  "ground_y": 51,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "guard_air_00.png",
+      "src": {
+        "x": 342,
+        "y": 440,
+        "w": 40,
+        "h": 48
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "guard_air_01.png",
+      "src": {
+        "x": 388,
+        "y": 443,
+        "w": 40,
+        "h": 46
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "guard_air_02.png",
+      "src": {
+        "x": 433,
+        "y": 443,
+        "w": 40,
+        "h": 46
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "guard_air_03.png",
+      "src": {
+        "x": 476,
+        "y": 443,
+        "w": 41,
+        "h": 46
+      },
+      "foot_offset": 0
+    }
+  ]
+}

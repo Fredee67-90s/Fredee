@@ -1,0 +1,89 @@
+{
+  "character": "Superman",
+  "animation": "heat_vision",
+  "sheet_label": "Attack's row 7",
+  "source_band": [
+    1339,
+    1390
+  ],
+  "source_segments": [
+    [
+      1339,
+      1390
+    ]
+  ],
+  "content_band": [
+    1347,
+    1390
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    110,
+    47
+  ],
+  "ground_y": 45,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "heat_vision_00.png",
+      "src": {
+        "x": 12,
+        "y": 1349,
+        "w": 42,
+        "h": 41
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "heat_vision_01.png",
+      "src": {
+        "x": 58,
+        "y": 1347,
+        "w": 37,
+        "h": 43
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "heat_vision_02.png",
+      "src": {
+        "x": 102,
+        "y": 1356,
+        "w": 76,
+        "h": 34
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "heat_vision_03.png",
+      "src": {
+        "x": 190,
+        "y": 1353,
+        "w": 66,
+        "h": 37
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "heat_vision_04.png",
+      "src": {
+        "x": 260,
+        "y": 1352,
+        "w": 47,
+        "h": 37
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "heat_vision_05.png",
+      "src": {
+        "x": 313,
+        "y": 1348,
+        "w": 27,
+        "h": 41
+      },
+      "foot_offset": 1
+    }
+  ]
+}

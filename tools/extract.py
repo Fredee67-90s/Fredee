@@ -21,18 +21,29 @@ SHEETS = {"Naruto": ("naruto", "naruto_sheet_ORIGINAL.png"),
           "Itadori": ("itadori", "sheetA_ORIGINAL.png"),
           "SasukeAdult": ("sasuke_adult", "sheetB_ORIGINAL.png"),
           "Boruto": ("boruto", "sheetC_ORIGINAL.png"),
-          "SasukeCloak": ("sasuke_cloak", "sheetD_ORIGINAL.jpg")}
+          "SasukeCloak": ("sasuke_cloak", "sheetD_ORIGINAL.jpg"),
+          "Superman": ("superman", "sheetE_superman_ORIGINAL.webp")}
 
 ## Sheets that are not a character's own - a shared effects sheet an
 ## animation can name with spec["sheet"].  Cut the same way, nothing special.
 EXTRA_SHEETS = {"rasengan_fx": ("rasengan_fx",
                                 os.path.join("Effects",
-                                             "rasengan_fx_strip_ORIGINAL.png"))}
+                                             "rasengan_fx_strip_ORIGINAL.png")),
+                ## The same Superman file read a second time as a glow sheet,
+                ## for the one effect on it that is drawn on a black panel
+                ## instead of on the green.  Only that panel is ever cropped
+                ## from it, so the rest reading oddly does not matter.
+                "superman_glow": ("superman_fx",
+                                  os.path.join("SpriteSheets",
+                                               "sheetE_superman_ORIGINAL.webp"))}
 
 ## The JPEG was saved lossily, so its green is never exactly one value, and
 ## it smears into the sprite edges - that sheet is keyed wide and despilled.
-TOL = {"sasuke_cloak": 130}
-DESPILL = {"sasuke_cloak"}
+TOL = {"sasuke_cloak": 130, "superman": 150}
+DESPILL = {"sasuke_cloak", "superman"}
+## Lossy sheets: the flat pixel-art colours arrive smeared into thousands of
+## near-duplicates, so they are pooled back down to this many.
+QUANT = {"superman": 48}
 PAD = 2
 
 
@@ -185,7 +196,7 @@ def cut(character, name, spec, im, mask):
 
 def _open(key, rel):
     return st.load(os.path.join(ROOT, "AssetsSource", rel), st.KEY[key],
-                   TOL.get(key, 14), key in DESPILL)
+                   TOL.get(key, 14), key in DESPILL, QUANT.get(key, 0))
 
 
 def main():

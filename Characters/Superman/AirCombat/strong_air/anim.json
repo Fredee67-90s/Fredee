@@ -1,0 +1,89 @@
+{
+  "character": "Superman",
+  "animation": "strong_air",
+  "sheet_label": "Air Attack's row 2",
+  "source_band": [
+    1480,
+    1542
+  ],
+  "source_segments": [
+    [
+      1480,
+      1542
+    ]
+  ],
+  "content_band": [
+    1488,
+    1542
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    62,
+    58
+  ],
+  "ground_y": 56,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "strong_air_00.png",
+      "src": {
+        "x": 20,
+        "y": 1492,
+        "w": 35,
+        "h": 50
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_air_01.png",
+      "src": {
+        "x": 58,
+        "y": 1497,
+        "w": 36,
+        "h": 41
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "strong_air_02.png",
+      "src": {
+        "x": 99,
+        "y": 1488,
+        "w": 57,
+        "h": 47
+      },
+      "foot_offset": 7
+    },
+    {
+      "file": "strong_air_03.png",
+      "src": {
+        "x": 161,
+        "y": 1503,
+        "w": 55,
+        "h": 31
+      },
+      "foot_offset": 8
+    },
+    {
+      "file": "strong_air_04.png",
+      "src": {
+        "x": 222,
+        "y": 1505,
+        "w": 40,
+        "h": 32
+      },
+      "foot_offset": 5
+    },
+    {
+      "file": "strong_air_05.png",
+      "src": {
+        "x": 285,
+        "y": 1498,
+        "w": 36,
+        "h": 38
+      },
+      "foot_offset": 6
+    }
+  ]
+}

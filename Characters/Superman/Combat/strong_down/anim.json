@@ -1,0 +1,69 @@
+{
+  "character": "Superman",
+  "animation": "strong_down",
+  "sheet_label": "Crouch Attack's row 2",
+  "source_band": [
+    1650,
+    1696
+  ],
+  "source_segments": [
+    [
+      1650,
+      1696
+    ]
+  ],
+  "content_band": [
+    1661,
+    1696
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    66,
+    39
+  ],
+  "ground_y": 37,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "strong_down_00.png",
+      "src": {
+        "x": 20,
+        "y": 1661,
+        "w": 27,
+        "h": 35
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_down_01.png",
+      "src": {
+        "x": 53,
+        "y": 1666,
+        "w": 46,
+        "h": 29
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "strong_down_02.png",
+      "src": {
+        "x": 108,
+        "y": 1666,
+        "w": 46,
+        "h": 29
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "strong_down_03.png",
+      "src": {
+        "x": 159,
+        "y": 1666,
+        "w": 44,
+        "h": 29
+      },
+      "foot_offset": 1
+    }
+  ]
+}

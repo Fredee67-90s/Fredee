@@ -1,0 +1,79 @@
+{
+  "character": "Superman",
+  "animation": "strong",
+  "sheet_label": "Attack's row 3",
+  "source_band": [
+    1051,
+    1102
+  ],
+  "source_segments": [
+    [
+      1051,
+      1102
+    ]
+  ],
+  "content_band": [
+    1059,
+    1099
+  ],
+  "loop": false,
+  "fps": 14,
+  "canvas": [
+    112,
+    44
+  ],
+  "ground_y": 42,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "strong_00.png",
+      "src": {
+        "x": 18,
+        "y": 1062,
+        "w": 44,
+        "h": 34
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "strong_01.png",
+      "src": {
+        "x": 74,
+        "y": 1059,
+        "w": 41,
+        "h": 40
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_02.png",
+      "src": {
+        "x": 132,
+        "y": 1059,
+        "w": 79,
+        "h": 40
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "strong_03.png",
+      "src": {
+        "x": 224,
+        "y": 1060,
+        "w": 54,
+        "h": 36
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "strong_04.png",
+      "src": {
+        "x": 288,
+        "y": 1063,
+        "w": 45,
+        "h": 34
+      },
+      "foot_offset": 2
+    }
+  ]
+}

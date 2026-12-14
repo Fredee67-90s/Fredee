@@ -1,0 +1,149 @@
+{
+  "character": "Superman",
+  "animation": "big_rock",
+  "sheet_label": "Super 1 - Big Rock",
+  "source_band": [
+    1873,
+    1952
+  ],
+  "source_segments": [
+    [
+      1873,
+      1952
+    ]
+  ],
+  "content_band": [
+    1878,
+    1936
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    80,
+    62
+  ],
+  "ground_y": 60,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "big_rock_00.png",
+      "src": {
+        "x": 2,
+        "y": 1909,
+        "w": 35,
+        "h": 27
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "big_rock_01.png",
+      "src": {
+        "x": 42,
+        "y": 1899,
+        "w": 29,
+        "h": 36
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "big_rock_02.png",
+      "src": {
+        "x": 77,
+        "y": 1891,
+        "w": 27,
+        "h": 44
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "big_rock_03.png",
+      "src": {
+        "x": 112,
+        "y": 1885,
+        "w": 31,
+        "h": 50
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "big_rock_04.png",
+      "src": {
+        "x": 154,
+        "y": 1890,
+        "w": 33,
+        "h": 45
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "big_rock_05.png",
+      "src": {
+        "x": 193,
+        "y": 1896,
+        "w": 41,
+        "h": 39
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "big_rock_06.png",
+      "src": {
+        "x": 239,
+        "y": 1878,
+        "w": 56,
+        "h": 57
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "big_rock_07.png",
+      "src": {
+        "x": 300,
+        "y": 1907,
+        "w": 40,
+        "h": 28
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "big_rock_08.png",
+      "src": {
+        "x": 348,
+        "y": 1908,
+        "w": 36,
+        "h": 27
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "big_rock_09.png",
+      "src": {
+        "x": 396,
+        "y": 1908,
+        "w": 32,
+        "h": 27
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "big_rock_10.png",
+      "src": {
+        "x": 437,
+        "y": 1899,
+        "w": 30,
+        "h": 36
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "big_rock_11.png",
+      "src": {
+        "x": 472,
+        "y": 1908,
+        "w": 28,
+        "h": 27
+      },
+      "foot_offset": 1
+    }
+  ]
+}

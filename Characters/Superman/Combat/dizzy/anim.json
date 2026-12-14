@@ -1,0 +1,59 @@
+{
+  "character": "Superman",
+  "animation": "dizzy",
+  "sheet_label": "Dizzy",
+  "source_band": [
+    796,
+    850
+  ],
+  "source_segments": [
+    [
+      796,
+      850
+    ]
+  ],
+  "content_band": [
+    804,
+    848
+  ],
+  "loop": true,
+  "fps": 8,
+  "canvas": [
+    34,
+    48
+  ],
+  "ground_y": 46,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "dizzy_00.png",
+      "src": {
+        "x": 486,
+        "y": 804,
+        "w": 27,
+        "h": 44
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "dizzy_01.png",
+      "src": {
+        "x": 520,
+        "y": 804,
+        "w": 27,
+        "h": 44
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "dizzy_02.png",
+      "src": {
+        "x": 557,
+        "y": 804,
+        "w": 28,
+        "h": 44
+      },
+      "foot_offset": 0
+    }
+  ]
+}

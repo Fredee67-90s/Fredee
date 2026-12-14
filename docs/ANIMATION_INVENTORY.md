@@ -329,3 +329,77 @@ as `rasengan_fx_sheet` and `oodama_fx_sheet`.
    that would alter the original colours.
 8. **The giant Gamakichi illustrations** (Naruto sheet, y4160 down) are at a
    completely different scale to the fighters. Extracted, unused.
+
+---
+
+## 5. Superman, and the three grid sheets
+
+| File (original, never modified) | Size | Key | Who | In the game as |
+|---|---|---|---|---|
+| `SpriteSheets/sheetE_superman_ORIGINAL.webp` | 1196 x 2000 | green RGB(33,177,76) | **Superman**, every row labelled | `Characters/Superman` |
+| `SpriteSheets/sheetF_naruto_ORIGINAL.webp` | 930 x 2000 | RGB(128,127,255) | **Naruto**, a game rip, 10-column grid, no labels | **not in the game — see below** |
+| `SpriteSheets/sheetG_piccolo_ORIGINAL.png` | 1940 x 1708 | RGB(128,128,255) | **Piccolo**, a game rip, 10-column grid, no labels | **not in the game — see below** |
+| `SpriteSheets/sheetH_vegeta_ORIGINAL.png` | 920 x 1816 | RGB(128,128,255) | **Vegeta (Super Saiyan)**, same | **not in the game — see below** |
+
+### The two WebP files arrived damaged
+
+`sheetE` and `sheetF` are WebP, and WebP's lossy compression had already smeared
+their flat pixel-art colours into thousands of near-duplicates: a 100x50 patch
+of the Superman sheet held **2648 distinct colours**, where the clean PNG sheets
+hold about 16. Run-length analysis confirmed it — 83% and 89% of horizontal runs
+were a single pixel, against 55% on a clean sheet.
+
+Nothing was redrawn to fix that. `sheet_tools.quantise` median-cuts the kept
+pixels back down to 48 colours, which re-pools the duplicates into the palette
+they came from, and the key is read wide with a green despill as on sheet D.
+The result is crisp again, but **the original PNGs would still be better** — a
+faint dark fringe left by the compression survives on some edges.
+
+### Superman — sheet E
+
+Credited on the sheet: **"SuperMan Sprites by Soulfire / Thanks Nightmare, Grim
+and Mike Renner / Give Credit if used"**, made for the game *Nerd Vs The World*;
+the portrait is by Protokitty. That credit line is carried in
+`Characters/Superman/character.json` as `sheet_credit`, and the request for
+credit should be honoured anywhere the game is published.
+
+Every row is labelled, so nothing here was guessed: Stand, Walk, Dash, Jump,
+Guard Stand/Crouch and Air, Intro, Lose, Win, Damage, Dizzy, seven Attack's
+rows, two Air Attack's rows, three Crouch Attack's rows, Super 2 - Ice Breath
+and Super 1 - Big Rock.
+
+Two things on this sheet work differently from the others:
+
+- **The cape is drawn twice.** Each row has the body frames, which already carry
+  a cape, and then loose cape pieces at the end for compositing. The loose
+  pieces are left out.
+- **The ice effect is drawn on a black panel**, not on the green. It is read
+  from the same file a second time as a glow sheet (`superman_glow`), and only
+  that panel is ever cropped from it.
+
+13 attacks, 31 states. He is the **first fighter after Naruto with a real WALK
+row**. `sprite_scale` 1.55 — his sprites are about 48px tall against Naruto's 72.
+The three Crouch Attack's rows became the down-strong and a down-special; the
+Intro, Win, Lose, Dizzy, crouch-guard and air-guard rows are extracted and
+loaded but not yet bound to anything, since the game has no round flow.
+
+### The three grid sheets — why they are not in yet
+
+All three are raw rips (`Ripped By Dazz & Fret, Credit Not Required, Do Not
+Steal, tSR Exclusive`) laid out as a **uniform 10-column grid**: 254 frames for
+Naruto, 170 for Piccolo, 185 for Vegeta. The grid is a container, not a
+structure — animations run straight across it and the rows mean nothing.
+
+This is a harder problem than sheet C. There, every row was one animation and
+the rows themselves told me where each began and ended. Here there is no signal
+at all: a seven-frame move followed by a five-frame one just flows across a
+ten-wide grid, and any boundary I drew would be invented.
+
+So instead of guessing, every frame has been cut out and numbered:
+`docs/sheetmaps/naruto_gba_numbered.png`, `piccolo_numbered.png`,
+`vegeta_numbered.png`. Send back ranges — "0-6 idle, 7-14 run, 15-20 jump" —
+and each one becomes a fighter in an afternoon.
+
+One more thing worth deciding: **sheet F is Naruto, who is already on the
+roster** from the JUS sheet, in a completely different art style. He would be a
+second, separate fighter rather than a replacement.

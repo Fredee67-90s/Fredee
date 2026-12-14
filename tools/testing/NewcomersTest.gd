@@ -4,7 +4,7 @@ extends Node
 ## special has to be the one its input slot picks, and each transformation
 ## has to enter the form it declares and then run out.
 
-const WHO := ["Itadori", "SasukeCloak", "SasukeAdult", "Boruto"]
+const WHO := ["Itadori", "SasukeCloak", "SasukeAdult", "Boruto", "Superman"]
 
 var stage: Stage
 var results: Array[String] = []
@@ -151,6 +151,34 @@ func _run(who: String) -> void:
 		_check("%s: the air special is %s%s" % [who, want,
 				"" if form == "" else " in " + form], got == want,
 			   "picked %s, on floor %s" % [got, p1.is_on_floor()])
+
+	# --- 3b. every move that names an effect actually shows it ------------
+	var fxbad: Array[String] = []
+	var fxseen := 0
+	for id in attacks:
+		if not attacks[id].has("fx"):
+			continue
+		fxseen += 1
+		var fx := String(attacks[id]["fx"])
+		if not p1.lib.has_state(fx):
+			fxbad.append("%s: no animation '%s'" % [id, fx])
+			continue
+		await _reset(66.0, String(attacks[id].get("requires_form", "")))
+		p1.start_attack(id)
+		var up := false
+		var ticks := 0
+		while p1.attack_id != "" and ticks < 240:
+			await get_tree().physics_frame
+			ticks += 1
+			if p1._fx != null and is_instance_valid(p1._fx) \
+					and p1._fx.animation == fx:
+				up = true
+		if not up:
+			fxbad.append("%s: '%s' never appeared" % [id, fx])
+	if fxseen > 0:
+		_check("%s: every effect it names appears" % who, fxbad.is_empty(),
+			   "%d effects, bad: %s" % [fxseen,
+									   "none" if fxbad.is_empty() else str(fxbad)])
 
 	# --- 4. transformations ----------------------------------------------
 	for id in attacks:

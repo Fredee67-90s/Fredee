@@ -1,0 +1,59 @@
+{
+  "character": "Superman",
+  "animation": "guard",
+  "sheet_label": "Guard Stand (of Stand/Crouch and Air)",
+  "source_band": [
+    436,
+    489
+  ],
+  "source_segments": [
+    [
+      436,
+      489
+    ]
+  ],
+  "content_band": [
+    441,
+    485
+  ],
+  "loop": false,
+  "fps": 10,
+  "canvas": [
+    56,
+    48
+  ],
+  "ground_y": 46,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "guard_00.png",
+      "src": {
+        "x": 14,
+        "y": 441,
+        "w": 39,
+        "h": 44
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "guard_01.png",
+      "src": {
+        "x": 57,
+        "y": 443,
+        "w": 39,
+        "h": 42
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "guard_02.png",
+      "src": {
+        "x": 102,
+        "y": 443,
+        "w": 39,
+        "h": 42
+      },
+      "foot_offset": 0
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "character": "Superman",
+  "animation": "idle",
+  "sheet_label": "Stand",
+  "source_band": [
+    156,
+    207
+  ],
+  "source_segments": [
+    [
+      156,
+      207
+    ]
+  ],
+  "content_band": [
+    162,
+    207
+  ],
+  "loop": true,
+  "fps": 9,
+  "canvas": [
+    62,
+    49
+  ],
+  "ground_y": 47,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "idle_00.png",
+      "src": {
+        "x": 16,
+        "y": 162,
+        "w": 31,
+        "h": 45
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "idle_01.png",
+      "src": {
+        "x": 55,
+        "y": 162,
+        "w": 37,
+        "h": 45
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "idle_02.png",
+      "src": {
+        "x": 96,
+        "y": 162,
+        "w": 39,
+        "h": 45
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "idle_03.png",
+      "src": {
+        "x": 137,
+        "y": 162,
+        "w": 38,
+        "h": 45
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "idle_04.png",
+      "src": {
+        "x": 184,
+        "y": 162,
+        "w": 36,
+        "h": 45
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "idle_05.png",
+      "src": {
+        "x": 235,
+        "y": 162,
+        "w": 31,
+        "h": 45
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "idle_06.png",
+      "src": {
+        "x": 277,
+        "y": 162,
+        "w": 32,
+        "h": 45
+      },
+      "foot_offset": 0
+    }
+  ]
+}

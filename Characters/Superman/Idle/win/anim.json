@@ -1,0 +1,79 @@
+{
+  "character": "Superman",
+  "animation": "win",
+  "sheet_label": "Win",
+  "source_band": [
+    692,
+    750
+  ],
+  "source_segments": [
+    [
+      692,
+      750
+    ]
+  ],
+  "content_band": [
+    700,
+    750
+  ],
+  "loop": false,
+  "fps": 8,
+  "canvas": [
+    58,
+    54
+  ],
+  "ground_y": 52,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "win_00.png",
+      "src": {
+        "x": 12,
+        "y": 700,
+        "w": 49,
+        "h": 49
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "win_01.png",
+      "src": {
+        "x": 77,
+        "y": 702,
+        "w": 33,
+        "h": 48
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "win_02.png",
+      "src": {
+        "x": 131,
+        "y": 702,
+        "w": 32,
+        "h": 48
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "win_03.png",
+      "src": {
+        "x": 176,
+        "y": 702,
+        "w": 37,
+        "h": 48
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "win_04.png",
+      "src": {
+        "x": 222,
+        "y": 702,
+        "w": 32,
+        "h": 48
+      },
+      "foot_offset": 0
+    }
+  ]
+}

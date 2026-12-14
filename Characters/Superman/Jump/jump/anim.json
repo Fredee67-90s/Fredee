@@ -1,0 +1,139 @@
+{
+  "character": "Superman",
+  "animation": "jump",
+  "sheet_label": "Jump",
+  "source_band": [
+    356,
+    424
+  ],
+  "source_segments": [
+    [
+      356,
+      424
+    ]
+  ],
+  "content_band": [
+    356,
+    422
+  ],
+  "loop": false,
+  "fps": 12,
+  "canvas": [
+    64,
+    70
+  ],
+  "ground_y": 68,
+  "downscale": 1,
+  "frames": [
+    {
+      "file": "jump_00.png",
+      "src": {
+        "x": 13,
+        "y": 356,
+        "w": 41,
+        "h": 57
+      },
+      "foot_offset": 9
+    },
+    {
+      "file": "jump_01.png",
+      "src": {
+        "x": 58,
+        "y": 370,
+        "w": 33,
+        "h": 44
+      },
+      "foot_offset": 8
+    },
+    {
+      "file": "jump_02.png",
+      "src": {
+        "x": 94,
+        "y": 370,
+        "w": 32,
+        "h": 45
+      },
+      "foot_offset": 7
+    },
+    {
+      "file": "jump_03.png",
+      "src": {
+        "x": 140,
+        "y": 372,
+        "w": 50,
+        "h": 44
+      },
+      "foot_offset": 6
+    },
+    {
+      "file": "jump_04.png",
+      "src": {
+        "x": 199,
+        "y": 356,
+        "w": 38,
+        "h": 65
+      },
+      "foot_offset": 1
+    },
+    {
+      "file": "jump_05.png",
+      "src": {
+        "x": 249,
+        "y": 356,
+        "w": 35,
+        "h": 66
+      },
+      "foot_offset": 0
+    },
+    {
+      "file": "jump_06.png",
+      "src": {
+        "x": 298,
+        "y": 356,
+        "w": 33,
+        "h": 63
+      },
+      "foot_offset": 3
+    },
+    {
+      "file": "jump_07.png",
+      "src": {
+        "x": 345,
+        "y": 362,
+        "w": 39,
+        "h": 56
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "jump_08.png",
+      "src": {
+        "x": 391,
+        "y": 381,
+        "w": 40,
+        "h": 37
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "jump_09.png",
+      "src": {
+        "x": 437,
+        "y": 381,
+        "w": 41,
+        "h": 37
+      },
+      "foot_offset": 4
+    },
+    {
+      "file": "jump_10.png",
+      "src": {
+        "x": 486,
+        "y": 385,
+        "w": 35,
+        "h": 33
+      },
+      "foot_offset": 4
+    }
+  ]
+}

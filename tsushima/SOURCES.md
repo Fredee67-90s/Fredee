@@ -1,4 +1,10 @@
-# The Long Way to Tsushima — sources
+# The Long Way to Tsushima (chronological cut) — sources
+
+> **Superseded — contains a known error.** This cut's third line says "Eight days out".
+> The fleet left Libau on 15 October 1904 and the Dogger Bank incident was the night of
+> 21/22 October, which is six days. Use the hook-first cut in `../tsushima-hook/`, which
+> says six. Do not publish this one without re-rendering that line.
+
 
 Every date, number and place on screen, with where it came from. Checked before the
 script was written; figures that sources disagree on are flagged.

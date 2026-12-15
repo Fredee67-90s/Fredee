@@ -14,3 +14,11 @@ __pycache__/
 tsushima/vo_parts/
 tsushima/out_atlas_preview.png
 tsushima/out/
+tsushima-hook/out-wide/
+tsushima-hook/out-vert/
+tsushima-hook/vo_parts/
+tsushima-hook/timing.json
+tsushima-hook/*.png
+tsushima-hook/fonts
+tsushima-hook/geo
+tsushima-hook/atlas_cache

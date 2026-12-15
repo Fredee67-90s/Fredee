@@ -10,3 +10,5 @@ tsushima/*.png
 tsushima/vo.mp3
 __pycache__/
 *.pyc
+tsushima/vo_parts/
+tsushima/out_atlas_preview.png

@@ -457,3 +457,106 @@ def clock():
     p.line([(130, 130), (130, 50)], 7, 0.1)                                               # minute hand on 12
     p.ell(130, 130, 10, 10, 0.1)
     g, m = p.done(); return g, m, {}
+
+
+# =============================================================== voyage props
+def battleship(smoke=True):
+    """A generic pre-dreadnought silhouette: ram bow, two funnels, two turrets. No specific ship."""
+    w, h = 560, 300; p = Pic(w, h)
+    hull = [(28, 196), (60, 176), (470, 176), (520, 186), (534, 206), (500, 236), (86, 236), (44, 222)]
+    p.poly(hull, lin(0, 176, 0, 236, 0.46, 0.18))
+    p.poly([(60, 176), (470, 176), (470, 186), (60, 186)], 0.62)          # deck line
+    p.poly([(190, 136), (372, 136), (372, 176), (190, 176)], lin(0, 136, 0, 176, 0.68, 0.4))
+    p.poly([(236, 110), (330, 110), (330, 136), (236, 136)], 0.55)        # bridge
+    for fx in (248, 306):                                                  # funnels
+        p.poly([(fx, 46), (fx + 40, 46), (fx + 40, 136), (fx, 136)], lin(fx, 0, fx + 40, 0, 0.6, 0.22))
+        p.poly([(fx - 4, 40), (fx + 44, 40), (fx + 44, 54), (fx - 4, 54)], 0.3)
+    for tx, ty in ((138, 162), (424, 162)):                                # turrets
+        p.ell(tx, ty, 34, 22, lin(0, ty - 22, 0, ty + 22, 0.62, 0.26))
+        p.poly([(tx - 6, ty - 10), (tx - 76, ty - 18), (tx - 76, ty - 6), (tx - 6, ty - 2)], 0.3)
+    for mx in (214, 350):                                                  # masts
+        p.line([(mx, 136), (mx, 24)], 5, 0.25, into_mask=True)
+        p.line([(mx - 26, 58), (mx + 26, 58)], 4, 0.3, into_mask=True)
+    if smoke:
+        r = np.random.default_rng(4)
+        for k in range(16):
+            t = k / 15.0
+            cx = 268 - t * 150 + r.uniform(-8, 8); cy = 44 - t * 44 + r.uniform(-7, 7)
+            p.ell(cx, cy, 20 + t * 34, 15 + t * 26, 0.80 - 0.10 * (1 - t), blur=1.6, opacity=0.55)
+    g, m = p.done(); return g, m, {"bow": (534, 206), "stern": (28, 196), "top": (268, 24)}
+
+
+def trawler():
+    """A small steam fishing trawler, nets down."""
+    w, h = 340, 260; p = Pic(w, h)
+    p.poly([(26, 150), (300, 150), (286, 196), (56, 196)], lin(0, 150, 0, 196, 0.5, 0.2))
+    p.poly([(40, 150), (300, 150), (300, 158), (40, 158)], 0.64)
+    p.poly([(150, 104), (228, 104), (228, 150), (150, 150)], lin(0, 104, 0, 150, 0.66, 0.38))
+    p.poly([(176, 62), (202, 62), (202, 104), (176, 104)], 0.42)          # funnel
+    p.line([(96, 150), (96, 28)], 5, 0.25, into_mask=True)                 # mast
+    p.line([(96, 44), (214, 96)], 3, 0.35, into_mask=True)                 # derrick wire
+    for k in range(6):                                                     # net
+        x0 = 44 + k * 10
+        p.line([(x0, 196), (14 + k * 16, 246)], 2, 0.55, into_mask=True)
+    p.line([(14, 246), (104, 246)], 2, 0.55, into_mask=True)
+    g, m = p.done(); return g, m, {"mast": (96, 28)}
+
+
+def coal_sack():
+    """A bulging sack of coal, tied at the neck."""
+    w, h = 260, 300; p = Pic(w, h)
+    body = [(52, 120), (36, 200), (52, 262), (130, 282), (208, 262), (224, 200), (208, 120),
+            (168, 96), (92, 96)]
+    p.poly(body, rad(104, 160, 190, 0.52, 0.14))
+    p.poly([(92, 96), (168, 96), (158, 64), (102, 64)], 0.3)               # neck
+    p.line([(96, 76), (164, 76)], 7, 0.65, into_mask=True)                 # tie
+    p.poly([(112, 40), (148, 34), (156, 62), (104, 64)], 0.4)              # gathered top
+    r = np.random.default_rng(11)
+    for _ in range(14):                                                    # lumps
+        x, y = r.uniform(70, 190), r.uniform(120, 250); rr = r.uniform(8, 16)
+        pts = [(x + math.cos(a) * rr * r.uniform(.7, 1.2), y + math.sin(a) * rr * r.uniform(.7, 1.1))
+               for a in np.linspace(0, 2 * math.pi, 7)[:-1]]
+        p.poly(pts, 0.08, opacity=0.5)
+    g, m = p.done(); return g, m, {}
+
+
+def officer(mood="stern"):
+    """A generic naval officer in a peaked cap - a cartoon type, not a likeness of anyone."""
+    w, h = 420, 560; p = Pic(w, h)
+    sad = mood == "sad"
+    p.poly([(96, 560), (120, 360), (300, 360), (324, 560)], lin(0, 360, 0, 560, 0.5, 0.2))
+    p.poly([(176, 360), (244, 360), (236, 452), (184, 452)], 0.82)        # shirt front
+    for sx in (150, 262):                                                  # epaulettes
+        p.poly([(sx - 32, 362), (sx + 32, 358), (sx + 34, 384), (sx - 30, 388)], 0.66)
+    for k in range(3):
+        p.line([(126, 420 + k * 34), (168, 416 + k * 34)], 5, 0.72, into_mask=True)   # sleeve rings
+    p.ell(210, 262, 86, 98, rad(180, 230, 150, 0.9, 0.62))                 # head
+    p.poly([(124, 262), (296, 262), (300, 300), (120, 300)], 0.0, opacity=0.0)
+    beard = [(136, 268), (150, 338), (210, 368), (270, 338), (284, 268), (248, 300), (172, 300)]
+    p.poly(beard, rad(210, 310, 110, 0.44, 0.2))                           # beard
+    p.ell(210, 170, 104, 46, lin(0, 124, 0, 216, 0.34, 0.12))              # cap crown
+    p.poly([(102, 196), (318, 196), (322, 220), (98, 220)], 0.12)          # cap band
+    p.poly([(96, 216), (324, 216), (344, 238), (76, 238)], 0.06)           # peak
+    p.ell(210, 170, 26, 14, 0.78)                                          # cap badge
+    for ex in (176, 244):
+        p.ell(ex, 244, 11, 13 if not sad else 9, 0.08)
+        p.line([(ex - 22, 222 if not sad else 214), (ex + 22, 216 if not sad else 226)], 7, 0.2, into_mask=True)
+    p.ell(210, 276, 13, 9, 0.5)                                            # nose
+    if sad:
+        p.line([(180, 322), (210, 310), (240, 322)], 6, 0.18, into_mask=True)
+        p.ell(170, 272, 7, 13, 0.72)                                       # tear
+    else:
+        p.line([(180, 312), (210, 320), (240, 312)], 6, 0.18, into_mask=True)
+    g, m = p.done(); return g, m, {"head": (210, 170), "chin": (210, 368)}
+
+
+def anchor():
+    w, h = 300, 380; p = Pic(w, h)
+    p.ell(150, 54, 34, 34, 0.4); p.ell(150, 54, 18, 18, 1.0, into_mask=False)
+    p.poly([(136, 80), (164, 80), (164, 310), (136, 310)], lin(0, 80, 0, 310, 0.46, 0.2))
+    p.poly([(68, 118), (232, 118), (232, 140), (68, 140)], 0.34)           # stock
+    arm = [(150, 326), (56, 262), (34, 290), (86, 344), (150, 362)]
+    p.poly(arm, 0.3); p.poly([(300 - x, y) for x, y in arm], 0.3)
+    p.poly([(26, 252), (62, 246), (52, 296), (20, 292)], 0.22)             # fluke
+    p.poly([(274, 252), (238, 246), (248, 296), (280, 292)], 0.22)
+    g, m = p.done(); return g, m, {}

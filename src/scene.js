@@ -5,7 +5,9 @@
 import * as THREE from 'three';
 import { RENDER, BRIDGE as B, PALETTE as P, LIGHT as L, TEST } from './config.js';
 import { buildBridge, buildTruck } from './bridge.js';
-import { makeSky, makeWater, makeLights } from './world.js';
+import { buildTraffic, animateTraffic, buildBoats, animateBoats,
+         dressTowers, buildHills, buildClouds } from './detail.js';
+import { makeSkyDome, makeWater, makeLights } from './world.js';
 import { makeCameraPath } from './cameraPath.js';
 import { installCaptionStyles, updateCaptions } from './captions.js';
 
@@ -29,13 +31,23 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;   // reference shows no tonemapped look
 
 const scene = new THREE.Scene();
-scene.background = makeSky();
+const skyDome = makeSkyDome();
+scene.add(skyDome);
 scene.fog = new THREE.Fog(P.fog, L.fogNear, L.fogFar);
 
 makeLights(scene);
 const water = makeWater();
 scene.add(water);
-scene.add(buildBridge());
+const bridge = buildBridge();
+dressTowers(bridge);
+scene.add(bridge);
+scene.add(buildHills());
+scene.add(buildClouds());
+
+const traffic = buildTraffic();
+scene.add(traffic);
+const boats = buildBoats();
+scene.add(boats);
 
 const truck = buildTruck();
 scene.add(truck);
@@ -50,8 +62,11 @@ function frameTime(i) { return i / RENDER.fps; }
 window.__renderFrame = function (i) {
   const t = frameTime(i);
   path.apply(camera, t);
+  skyDome.position.copy(camera.position);
   water.material.uniforms.uTime.value = t;
   truck.position.set(TEST.truck.startX + TEST.truck.speed * t, B.deckY + 0.4, 0);
+  animateTraffic(traffic, t);
+  animateBoats(boats, t);
   updateCaptions(capEl, TEST.captions, t);
   renderer.render(scene, camera);
 };
@@ -70,8 +85,11 @@ window.__survey = function (pos, target, fov) {
   camera.position.set(pos[0], pos[1], pos[2]);
   camera.lookAt(new THREE.Vector3(target[0], target[1], target[2]));
   camera.updateMatrixWorld();
+  skyDome.position.copy(camera.position);
   water.material.uniforms.uTime.value = 2.0;
   truck.position.set(-10, B.deckY + 0.4, 0);
+  animateTraffic(traffic, 2.0);
+  animateBoats(boats, 2.0);
   updateCaptions(capEl, [], 0);
   renderer.render(scene, camera);
 };

@@ -2,21 +2,50 @@
 import * as THREE from 'three';
 import { BRIDGE as B, PALETTE as P, LIGHT as L } from './config.js';
 
-export function makeSky() {
-  // vertical gradient drawn into a canvas, used as the scene background
-  const c = document.createElement('canvas');
-  c.width = 4; c.height = 256;
-  const ctx = c.getContext('2d');
-  const grd = ctx.createLinearGradient(0, 0, 0, 256);
-  const hex = (v) => '#' + v.toString(16).padStart(6, '0');
-  grd.addColorStop(0.0, hex(P.skyTop));
-  grd.addColorStop(0.62, hex(P.skyBottom));
-  grd.addColorStop(1.0, hex(P.fog));
-  ctx.fillStyle = grd; ctx.fillRect(0, 0, 4, 256);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.mapping = THREE.EquirectangularReflectionMapping;
-  return tex;
+
+// Sky dome.
+//
+// An equirectangular background texture was tried first and abandoned. Its
+// azimuth seam produced a hard-edged slab across the sky where the sampler
+// returned the gradient's average instead of the right elevation -- two flat
+// regions about 35 levels of blue apart. Disabling mipmaps did not clear it.
+// A dome whose colour is computed from the view direction has no texture to
+// sample, so the failure cannot occur. It is drawn first with depth test off,
+// so it sits behind everything regardless of its radius.
+export function makeSkyDome() {
+  const geo = new THREE.SphereGeometry(900, 32, 20);
+  const mat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthTest: false,
+    depthWrite: false,
+    fog: false,
+    uniforms: {
+      uTop:    { value: new THREE.Color(P.skyTop) },
+      uMid:    { value: new THREE.Color(P.skyBottom) },
+      uBottom: { value: new THREE.Color(P.fog) },
+    },
+    vertexShader: `
+      varying vec3 vDir;
+      void main() {
+        vDir = normalize(position);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `
+      precision highp float;
+      uniform vec3 uTop, uMid, uBottom;
+      varying vec3 vDir;
+      void main() {
+        float h = normalize(vDir).y;
+        vec3 c = (h >= 0.0)
+          ? mix(uMid, uTop, pow(clamp(h, 0.0, 1.0), 0.72))
+          : mix(uMid, uBottom, pow(clamp(-h, 0.0, 1.0), 0.45));
+        gl_FragColor = vec4(c, 1.0);
+      }`,
+  });
+  const m = new THREE.Mesh(geo, mat);
+  m.renderOrder = -1000;
+  m.frustumCulled = false;
+  return m;
 }
 
 // Water: flat plane, procedural ripples and glints in the fragment shader.

@@ -2,23 +2,30 @@
 // numbers in config.js -- no imported models, no external assets.
 import * as THREE from 'three';
 import { BRIDGE as B, PALETTE as P } from './config.js';
+import { makeTextures } from './textures.js';
+import { cableBands } from './detail.js';
+
+const TEX = makeTextures();
 
 const phong = (color, shininess = 18, specular = 0x1a1a18) =>
   new THREE.MeshPhongMaterial({ color, shininess, specular, flatShading: false });
 
+const textured = (tex, shininess = 12, specular = 0x171615) =>
+  new THREE.MeshPhongMaterial({ color: 0xffffff, map: tex, shininess, specular });
+
 export const MAT = {
-  asphalt:   phong(P.asphalt, 6, 0x0e0e0d),
+  asphalt:   textured(TEX.asphalt, 5, 0x0d0d0c),
   deckEdge:  phong(P.deckEdge, 10),
   girder:    phong(P.girder, 14),
-  concrete:  phong(P.concrete, 8, 0x14110d),
-  concreteDk:phong(P.concreteDk, 8, 0x14110d),
-  cable:     phong(P.mainCable, 34, 0x3a2410),
-  hanger:    phong(P.hanger, 40, 0x2a2d2f),
+  concrete:  textured(TEX.concrete, 7, 0x14110d),
+  concreteDk:textured(TEX.concreteDk, 7, 0x14110d),
+  cable:     textured(TEX.cable, 26, 0x3a2410),
+  hanger:    textured(TEX.steel, 38, 0x2a2d2f),
   saddle:    phong(P.saddle, 26),
   truck:     phong(P.truck, 42, 0x2e0e09),
   truckDark: phong(P.truckDark, 30),
   line:      phong(P.lineWhite, 4),
-  land:      phong(P.land, 3),
+  land:      textured(TEX.land, 2),
   landDark:  phong(P.landDark, 3),
   cliff:     phong(P.cliff, 5),
   wire:      phong(P.wire, 58, 0x4a4f52),
@@ -316,6 +323,7 @@ export function buildBridge() {
   for (const z of [-B.cableZ, B.cableZ]) {
     buildMainCable(g, z, z > 0);   // near cable is cut open; far one stays whole
     buildHangers(g, z);
+    cableBands(g, hangerStations(), z, mainSpanCableY);
   }
   return g;
 }

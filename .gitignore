@@ -7,8 +7,10 @@ tsushima/atlas_cache/
 tsushima/out/
 tsushima/timing.json
 tsushima/*.png
+!tsushima/contact-sheet.png
 tsushima/vo.mp3
 __pycache__/
 *.pyc
 tsushima/vo_parts/
 tsushima/out_atlas_preview.png
+tsushima/out/

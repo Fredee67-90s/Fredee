@@ -16,7 +16,7 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw
 from lib import INK, BOARD, YEL, font
 
-LON0, LON1, LAT0, LAT1 = -56.0, 162.0, -58.0, 78.0
+LON0, LON1, LAT0, LAT1 = -100.0, 162.0, -58.0, 78.0
 COS = math.cos(math.radians(32))
 K = 36.0                                               # px per degree latitude
 MW = int(round((LON1 - LON0) * COS * K)); MH = int(round((LAT1 - LAT0) * K))
@@ -158,13 +158,14 @@ def build(cache=None):
         tw = sum(f.getlength(c) for c in text) + sp * (len(text) - 1); x -= tw / 2
         for c in text:
             d.text((x, y), c, font=f, fill=235); x += f.getlength(c) + sp
-    label("ATLANTIC  OCEAN", -28, 2, "italic", 110, 20)
+    label("ATLANTIC  OCEAN", -42, 2, "italic", 120, 22)
+    label("SOUTH\u2002 AMERICA", -62, -12, "serif", 90, 20)
     label("INDIAN  OCEAN", 72, -12, "italic", 110, 20)
     label("NORTH  SEA", 3.2, 57.6, "italic", 30, 6)
     label("BALTIC  SEA", 19.5, 59.6, "italic", 28, 6)
     label("MEDITERRANEAN  SEA", 17, 34.2, "italic", 34, 7)
     label("SEA  OF  JAPAN", 134.5, 40.5, "italic", 30, 6)
-    label("RUSSIAN  EMPIRE", 62, 62, "serif", 120, 28)
+    label("RUSSIAN  EMPIRE", 62, 64, "serif", 86, 20)
     label("GREAT  BRITAIN", -3.4, 52.4, "serif", 26, 6)
     label("AFRICA", 20, 4, "serif", 130, 30)
     label("MADAGASCAR", 47.2, -20.8, "serif", 30, 7)
@@ -175,8 +176,8 @@ def build(cache=None):
     a = np.asarray(im, np.float32) / 255
     gray = (255 - a * 230).astype(np.uint8)
     cv2.imwrite(f0, gray)
-    _paint(emp, cache, "yel_emp")
-    _paint(jap, cache, "yel_jap")
+    _paint(jap, cache, "yel_jap")   # only Japan paints; the empire is far too big
+                                    # to carry the one accent colour as a filled area
     return load(cache)
 
 
@@ -188,7 +189,7 @@ def load(cache=None):
         mips.append(cv2.resize(mips[-1], (mips[-1].shape[1] // 2, mips[-1].shape[0] // 2),
                                interpolation=cv2.INTER_AREA))
     yel = {}
-    for tag in ("yel_emp", "yel_jap"):
+    for tag in ("yel_jap",):
         yel[tag] = (np.load(f"{cache}/{tag}_a.npy").astype(np.float32),
                     np.load(f"{cache}/{tag}_s.npy").astype(np.float32))
     return mips, yel

@@ -286,8 +286,47 @@ function buildLand(group, side) {
 
 // --- anchorages --------------------------------------------------------------
 function buildAnchorage(group, cx) {
-  put(group, box(30, 20, 34, MAT.concrete), cx, B.anchorY - 5, 0);
-  put(group, box(36, 5, 40, MAT.concreteDk), cx, B.anchorY - 17, 0);
+  // A recessed chamber rather than a solid block: floor, back and two side
+  // walls, open at the top and open towards the bridge. This is the reference's
+  // own device -- take a face off a solid thing so the inside can be seen -- and
+  // it is the only way the cable is visibly gripped rather than disappearing
+  // into concrete. The open top lets a camera above look straight in.
+  const side = cx < 0 ? 1 : -1;            // +x is the bridge side for the -x anchorage
+  const Y = B.anchorY;                      // chamber centre, well below the deck
+
+  put(group, box(30, 5, 36, MAT.concrete), cx, Y - 7.5, 0);              // floor
+  put(group, box(8, 15, 36, MAT.concreteDk), cx - side * 11, Y + 2.5, 0); // back wall
+  put(group, box(30, 15, 8, MAT.concrete), cx, Y + 2.5, -14);            // far side wall
+  // The near side wall is cut away. The camera always sits on the +z side, and
+  // a full wall there hid the chamber completely. Only a low lip is left, which
+  // is the same move the reference makes: remove the near face of a solid thing
+  // so its inside can be read.
+  put(group, box(30, 4, 8, MAT.concrete), cx, Y - 5.5, 14);
+  put(group, box(36, 5, 44, MAT.concreteDk), cx, Y - 12, 0);             // apron on the ground
+
+  // The cable opens into separate strands that grip the concrete.
+  const mouthX = cx + side * 15;
+  const backX  = cx - side * 5;
+  for (const cz of [-B.cableZ, B.cableZ]) {
+    const rows = [[0, 0], [1.9, 0], [-1.9, 0], [0, 2.1], [0, -2.1],
+                  [1.4, 1.5], [1.4, -1.5], [-1.4, 1.5], [-1.4, -1.5]];
+    for (const [dy, dz] of rows) {
+      const a  = new THREE.Vector3(mouthX, Y, cz);
+      const c2 = new THREE.Vector3(backX, Y + dy, cz * 0.5 + dz);
+      const dir = c2.clone().sub(a);
+      const len = dir.length();
+      const m = new THREE.Mesh(
+        new THREE.CylinderGeometry(B.cableRadius * 0.24, B.cableRadius * 0.24, len, 7), MAT.wire);
+      m.position.copy(a).add(c2).multiplyScalar(0.5);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+      m.castShadow = true;
+      group.add(m);
+    }
+    const plate = box(1.4, 8.0, 8.0, MAT.saddle);
+    plate.position.set(backX - side * 1.0, Y, cz * 0.5);
+    plate.castShadow = true;
+    group.add(plate);
+  }
 }
 
 // --- truck (the travelling detail the viewer follows) ------------------------

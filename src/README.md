@@ -32,7 +32,22 @@ Playwright is installed globally here and is resolvable by CommonJS (via
 ```bash
 cd src
 npm install                     # once: installs three
-node render.js --out ../renders/motion-test-v1.mp4
+```
+
+**Full video** (31 s, with voiceover):
+
+```bash
+node render.js --page index-film.html --out ../renders/full-v1.mp4
+# then lay the narration over it:
+cd ../audio && ffmpeg -y -i ../renders/full-v1.mp4 -i vo_31s.wav \
+  -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest \
+  -movflags +faststart ../renders/bridge-final-v1.mp4
+```
+
+**Approved motion test** (9 s, silent) — unchanged, still renders exactly as approved:
+
+```bash
+node render.js --out ../renders/motion-test-v6.mp4
 ```
 
 Useful flags:
@@ -40,7 +55,14 @@ Useful flags:
 ```bash
 node render.js --out ../renders/preview.mp4 --scale 0.5   # half-size, faster to eyeball
 node render.js --out ../renders/x.mp4 --keep-frames       # leave PNG frames in renders/frames
+node render.js --page index-film.html ...                 # render the full video instead of the test
 ```
+
+### Rebuilding the voiceover track from scratch
+
+`audio/vo_31s.wav` is `audio/take_B_v3c.mp3` delayed 0.35 s, loudness-normalised
+to -16 LUFS with a -1.5 dBTP ceiling (two-pass `loudnorm`), padded to 31 s and
+converted to 48 kHz stereo. The exact command is in `audio/ASSETS.md`.
 
 The encode is H.264, yuv420p, CRF 18, `+faststart`, at the project frame rate —
 accepted by the usual social platforms. There is no audio track yet.
@@ -66,7 +88,10 @@ Re-running the render produces the same frames.
 | `cameraPath.js` | Eased Catmull-Rom camera spline, including field-of-view interpolation. |
 | `captions.js` | DOM caption overlay: white bold sans, black outline, soft drop shadow, amber accent line, eased fades. |
 | `scene.js` | Assembles everything and exposes `window.__renderFrame(i)` plus `window.__survey(pos, target, fov)` for designing shots. |
-| `index.html` | Page shell with the import map. |
+| `index.html` | Page shell for the **motion test**. |
+| `film.js` | **Full-video timeline**: 13 camera keyframes, 7 captions and the travelling truck, all placed against the measured gaps in the narration. Kept separate from `config.js` so the approved motion test still renders exactly as it was. |
+| `scene-film.js` | Same assembly as `scene.js` but reading `film.js`. A copy rather than a refactor, so nothing the approved test depends on was touched. |
+| `index-film.html` | Page shell for the **full video**. |
 | `render.js` | Serves the folder, drives Chromium frame by frame, encodes with ffmpeg, and reports measured render times. |
 
 ## Supersampling

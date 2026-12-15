@@ -39,7 +39,7 @@ export const BRIDGE = {
   cableMidY: 2.6,           // cable comes close to the deck at midspan, as real ones do
   cableRadius: 0.78,
   cableZ: 8.6,              // one main cable each side, directly above the legs
-  anchorY: -4,
+  anchorY: -12,          // cable ends inside the anchorage chamber, not buried in solid concrete
 
   hangerSpacing: 8,
   hangerRadius: 0.30,       // kept thick enough to survive downsampling

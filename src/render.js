@@ -24,6 +24,7 @@ const OUT    = path.resolve(HERE, arg('out', '../renders/motion-test-v1.mp4'));
 const SCALE  = parseFloat(arg('scale', '1'));
 const FRAMEDIR = path.resolve(HERE, arg('framedir', '../renders/frames'));
 const KEEP   = process.argv.includes('--keep-frames');
+const PAGE   = arg('page', 'index.html');   // index-film.html renders the full video
 
 const MIME = { '.html':'text/html', '.js':'text/javascript', '.mjs':'text/javascript',
                '.css':'text/css', '.json':'application/json' };
@@ -62,7 +63,7 @@ const ms = () => Number(process.hrtime.bigint() / 1000000n);
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
-  await page.goto(`http://127.0.0.1:${port}/index.html`, { waitUntil: 'load' });
+  await page.goto(`http://127.0.0.1:${port}/${PAGE}`, { waitUntil: 'load' });
   await page.waitForFunction('window.__ready === true', null, { timeout: 60000 });
   const meta = await page.evaluate(() => window.__meta);
   const tSetup = ms() - tSetup0;

@@ -106,6 +106,9 @@ export function makeWater() {
   return m;
 }
 
+const LIGHT_DIR = LIGHT_KEYDIR();
+function LIGHT_KEYDIR() { return L.keyDir; }
+
 export function makeLights(scene) {
   const hemi = new THREE.HemisphereLight(L.hemiSky, L.hemiGround, L.hemiIntensity);
   scene.add(hemi);
@@ -118,13 +121,45 @@ export function makeLights(scene) {
   key.position.set(d[0] * 180, d[1] * 180, d[2] * 180);
   key.castShadow = true;
   key.shadow.mapSize.set(L.shadowMapSize, L.shadowMapSize);
-  const s = 150;
+  // A tight shadow frustum that follows the look target (see focusKeyLight)
+  // rather than a wide one fixed at the origin. At 300 units across 2048 texels
+  // the shadow edges were visibly stepped; 190 across 4096 is about 7x finer.
+  const s = L.shadowRadius;
   key.shadow.camera.left = -s; key.shadow.camera.right = s;
   key.shadow.camera.top = s;   key.shadow.camera.bottom = -s;
-  key.shadow.camera.near = 20; key.shadow.camera.far = 520;
+  key.shadow.camera.near = 20; key.shadow.camera.far = 620;
   key.shadow.bias = -0.0012;
   key.shadow.normalBias = 0.05;
   scene.add(key);
   scene.add(key.target);
-  return { hemi, amb, key };
+
+  // Bounce light from the water: lifts the deck underside without casting
+  // shadows, so it reads as indirect light rather than a second sun.
+  const bounce = new THREE.DirectionalLight(L.bounceColor, L.bounceIntensity);
+  const bd = L.bounceDir;
+  bounce.position.set(bd[0] * 180, bd[1] * 180, bd[2] * 180);
+  bounce.castShadow = false;
+  scene.add(bounce);
+  scene.add(bounce.target);
+
+  // Rim light, also shadowless, to separate silhouettes from the sky.
+  const rim = new THREE.DirectionalLight(L.rimColor, L.rimIntensity);
+  const rd = L.rimDir;
+  rim.position.set(rd[0] * 180, rd[1] * 180, rd[2] * 180);
+  rim.castShadow = false;
+  scene.add(rim);
+  scene.add(rim.target);
+
+  return { hemi, amb, key, bounce, rim };
+}
+
+// Keeps the shadow map centred on whatever the camera is looking at, so its
+// limited resolution is spent where it shows.
+export function focusKeyLight(key, target) {
+  const d = LIGHT_DIR;
+  key.target.position.copy(target);
+  key.target.updateMatrixWorld();
+  key.position.set(target.x + d[0] * 260, target.y + d[1] * 260, target.z + d[2] * 260);
+  key.updateMatrixWorld();
+  key.shadow.camera.updateProjectionMatrix();
 }

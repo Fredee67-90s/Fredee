@@ -17,26 +17,81 @@ const phong = (c, s = 16) => new THREE.MeshPhongMaterial({ color: c, shininess: 
 const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
 
 // --- traffic -----------------------------------------------------------------
-const CAR_COLORS = [0xd9d6cf, 0x2f3338, 0x5a6b7d, 0x8a3b30, 0xc9b073, 0x3f5547];
+// Three body types with bonnet, cabin, glazing, wheel arches, lights and
+// number plates. The earlier version was a box with a darker box on top, which
+// read as a toy brick once the camera came close.
+const CAR_COLORS = [0xd9d6cf, 0x2f3338, 0x5a6b7d, 0x8a3b30, 0xc9b073,
+                    0x3f5547, 0x9aa0a6, 0x40506b];
+
+function wheels(car, L, W, matTyre, matHub) {
+  const tyre = new THREE.CylinderGeometry(0.44, 0.44, 0.34, 14);
+  const hub  = new THREE.CylinderGeometry(0.22, 0.22, 0.36, 10);
+  for (const wx of [L * 0.31, -L * 0.31]) {
+    for (const wz of [W * 0.5, -W * 0.5]) {
+      const t = new THREE.Mesh(tyre, matTyre);
+      t.rotation.x = Math.PI / 2; t.position.set(wx, 0.44, wz);
+      t.castShadow = true; car.add(t);
+      const h = new THREE.Mesh(hub, matHub);
+      h.rotation.x = Math.PI / 2; h.position.set(wx, 0.44, wz * 1.03);
+      car.add(h);
+    }
+  }
+}
+
+function buildVehicle(kind, colour) {
+  const car = new THREE.Group();
+  const body  = phong(colour, 56);
+  const tyre  = phong(0x1b1d1f, 12);
+  const hubm  = phong(0xb6bbc0, 60);
+  const glass = phong(0x46525e, 86);
+  const lampF = phong(0xfff6e0, 90);
+  const lampR = phong(0xc2342a, 70);
+  const plate = phong(0xe9e7dd, 20);
+
+  let L, W;
+  if (kind === 0) {           // saloon
+    L = 4.3; W = 1.80;
+    const lower = box(L, 0.62, W, body);           lower.position.y = 0.72; car.add(lower);
+    const bonnet = box(L * 0.30, 0.34, W * 0.96, body); bonnet.position.set(L * 0.33, 1.18, 0); car.add(bonnet);
+    const boot   = box(L * 0.24, 0.40, W * 0.96, body); boot.position.set(-L * 0.36, 1.21, 0); car.add(boot);
+    const cabin  = box(L * 0.46, 0.66, W * 0.90, glass); cabin.position.set(-L * 0.02, 1.38, 0); car.add(cabin);
+    const roof   = box(L * 0.38, 0.14, W * 0.88, body);  roof.position.set(-L * 0.03, 1.74, 0); car.add(roof);
+    lower.castShadow = cabin.castShadow = true;
+  } else if (kind === 1) {    // van
+    L = 5.2; W = 1.95;
+    const lower = box(L, 1.10, W, body);           lower.position.y = 0.95; car.add(lower);
+    const boxy  = box(L * 0.70, 1.15, W, body);    boxy.position.set(-L * 0.14, 2.05, 0); car.add(boxy);
+    const wind  = box(L * 0.08, 0.62, W * 0.88, glass); wind.position.set(L * 0.45, 1.80, 0); car.add(wind);
+    const side  = box(L * 0.26, 0.50, W * 1.01, glass); side.position.set(L * 0.20, 1.86, 0); car.add(side);
+    lower.castShadow = boxy.castShadow = true;
+  } else {                    // pickup
+    L = 4.8; W = 1.88;
+    const lower = box(L, 0.70, W, body);           lower.position.y = 0.78; car.add(lower);
+    const cab   = box(L * 0.38, 0.78, W * 0.94, body); cab.position.set(L * 0.17, 1.52, 0); car.add(cab);
+    const wind  = box(L * 0.30, 0.52, W * 0.97, glass); wind.position.set(L * 0.17, 1.62, 0); car.add(wind);
+    const bed   = box(L * 0.44, 0.44, W * 0.96, body); bed.position.set(-L * 0.28, 1.22, 0); car.add(bed);
+    lower.castShadow = cab.castShadow = true;
+  }
+
+  // lights and plates at both ends
+  for (const dz of [W * 0.30, -W * 0.30]) {
+    const f = box(0.14, 0.20, 0.34, lampF); f.position.set(L * 0.50, 1.00, dz); car.add(f);
+    const r = box(0.12, 0.20, 0.30, lampR); r.position.set(-L * 0.50, 1.05, dz); car.add(r);
+  }
+  const p1 = box(0.07, 0.20, 0.62, plate); p1.position.set(L * 0.51, 0.72, 0); car.add(p1);
+  const p2 = box(0.07, 0.20, 0.62, plate); p2.position.set(-L * 0.51, 0.74, 0); car.add(p2);
+
+  wheels(car, L, W, tyre, hubm);
+  return { car, L };
+}
 
 export function buildTraffic(seed = 7) {
   const rnd = mulberry32(seed);
   const g = new THREE.Group();
   const cars = [];
-  // two lanes each way, cars spread along the deck
   for (let i = 0; i < 34; i++) {
-    const body = phong(CAR_COLORS[Math.floor(rnd() * CAR_COLORS.length)], 48);
-    const dark = phong(0x24262a, 26);
-    const car = new THREE.Group();
-    const L = 3.4 + rnd() * 1.4;
-    const h = box(L, 1.05, 1.75, body); h.position.y = 0.95; h.castShadow = true; car.add(h);
-    const glass = phong(0x5c6670, 54);
-    const cab = box(L * 0.52, 0.8, 1.62, glass); cab.position.set(-L * 0.05, 1.72, 0); car.add(cab);
-    const wg = new THREE.CylinderGeometry(0.42, 0.42, 0.34, 10);
-    for (const [wx, wz] of [[L * 0.3, 0.88], [L * 0.3, -0.88], [-L * 0.3, 0.88], [-L * 0.3, -0.88]]) {
-      const w = new THREE.Mesh(wg, dark);
-      w.rotation.x = Math.PI / 2; w.position.set(wx, 0.42, wz); car.add(w);
-    }
+    const kind = rnd() < 0.62 ? 0 : (rnd() < 0.6 ? 1 : 2);
+    const { car } = buildVehicle(kind, CAR_COLORS[Math.floor(rnd() * CAR_COLORS.length)]);
     const dir = rnd() < 0.5 ? 1 : -1;
     const lane = dir > 0 ? (rnd() < 0.5 ? 1.9 : 5.0) : (rnd() < 0.5 ? -1.9 : -5.0);
     car.position.set(-260 + rnd() * 520, B.deckY + 0.4, lane);

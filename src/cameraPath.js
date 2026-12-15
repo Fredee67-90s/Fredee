@@ -30,6 +30,7 @@ export function makeCameraPath(keys) {
   }
 
   return {
+    targetAt(t) { return tgtCurve.getPoint(u(t)); },
     apply(camera, t) {
       const uu = u(t);
       camera.position.copy(posCurve.getPoint(uu));

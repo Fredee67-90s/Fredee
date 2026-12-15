@@ -7,7 +7,7 @@ import { RENDER, BRIDGE as B, PALETTE as P, LIGHT as L, TEST } from './config.js
 import { buildBridge, buildTruck } from './bridge.js';
 import { buildTraffic, animateTraffic, buildBoats, animateBoats,
          dressTowers, buildHills, buildClouds } from './detail.js';
-import { makeSkyDome, makeWater, makeLights } from './world.js';
+import { makeSkyDome, makeWater, makeLights, focusKeyLight } from './world.js';
 import { makeCameraPath } from './cameraPath.js';
 import { installCaptionStyles, updateCaptions } from './captions.js';
 
@@ -35,7 +35,7 @@ const skyDome = makeSkyDome();
 scene.add(skyDome);
 scene.fog = new THREE.Fog(P.fog, L.fogNear, L.fogFar);
 
-makeLights(scene);
+const lights = makeLights(scene);
 const water = makeWater();
 scene.add(water);
 const bridge = buildBridge();
@@ -54,6 +54,7 @@ scene.add(truck);
 
 const camera = new THREE.PerspectiveCamera(46, RENDER.width / RENDER.height, 0.5, 2000);
 const path = makeCameraPath(TEST.camera);
+const lookTarget = (t) => path.targetAt(t);
 
 const capEl = installCaptionStyles();
 
@@ -63,6 +64,8 @@ window.__renderFrame = function (i) {
   const t = frameTime(i);
   path.apply(camera, t);
   skyDome.position.copy(camera.position);
+  // centre the shadow map on what the camera is looking at
+  focusKeyLight(lights.key, lookTarget(t));
   water.material.uniforms.uTime.value = t;
   truck.position.set(TEST.truck.startX + TEST.truck.speed * t, B.deckY + 0.4, 0);
   animateTraffic(traffic, t);
@@ -86,6 +89,7 @@ window.__survey = function (pos, target, fov) {
   camera.lookAt(new THREE.Vector3(target[0], target[1], target[2]));
   camera.updateMatrixWorld();
   skyDome.position.copy(camera.position);
+  focusKeyLight(lights.key, new THREE.Vector3(target[0], target[1], target[2]));
   water.material.uniforms.uTime.value = 2.0;
   truck.position.set(-10, B.deckY + 0.4, 0);
   animateTraffic(traffic, 2.0);

@@ -99,11 +99,24 @@ export const LIGHT = {
   hemiGround: 0x7d7059,
   hemiIntensity: 1.95,
   keyColor: 0xfff0d2,
-  keyIntensity: 1.75,
+  keyIntensity: 1.9,
   keyDir: [0.45, 1.0, 0.55],
+
+  // Light bounced up off the water. Without it the whole underside of the deck
+  // falls into a flat dark slab, which is most of what the hook shot shows.
+  bounceColor: 0x8fc3d6,
+  bounceIntensity: 0.85,
+  bounceDir: [-0.25, -1.0, 0.35],
+
+  // Weak back light so cables and towers separate from the sky instead of
+  // flattening into it.
+  rimColor: 0xdfe8f2,
+  rimIntensity: 0.55,
+  rimDir: [-0.7, 0.35, -0.9],
   ambient: 0x9aa3a4,
   ambientIntensity: 0.8,
-  shadowMapSize: 2048,
+  shadowMapSize: 4096,
+  shadowRadius: 95,        // half-width of the shadow camera, kept tight for texel density
   fogNear: 170,
   fogFar: 760,
 };

@@ -323,7 +323,9 @@ export function buildBridge() {
   for (const z of [-B.cableZ, B.cableZ]) {
     buildMainCable(g, z, z > 0);   // near cable is cut open; far one stays whole
     buildHangers(g, z);
-    cableBands(g, hangerStations(), z, mainSpanCableY);
+    // no bands inside the cut window, so the exposed bundle stays clean
+    cableBands(g, hangerStations().filter((x) => x < B.cutX0 || x > B.cutX1),
+               z, mainSpanCableY);
   }
   return g;
 }

@@ -46,8 +46,8 @@ export const BRIDGE = {
   hangerMinLen: 1.2,
 
   // Cutaway through one stretch of main cable, revealing the wire bundle.
-  cutX0: -80,
-  cutX1: -62,
+  cutX0: -103.5,
+  cutX1: -96.5,
   cutWireRings: [0, 1, 2, 3, 4, 5, 6],
   cutWireRadius: 0.055,
 
@@ -117,37 +117,37 @@ export const TEST = {
 
   // Camera keyframes: time, position, look-at target, vertical field of view.
   //
-  // Two constraints shaped this path:
-  //  1. x decreases and z increases monotonically for the whole move. An earlier
-  //     path doubled back on itself and measured as a near-stall, with frames
-  //     from 5.90s to 6.87s almost identical.
-  //  2. The hook sits at MIDSPAN, not beside a tower. A previous version framed
-  //     a tower leg while the caption read "nothing below holds this up", so the
-  //     picture contradicted the words. At midspan there is genuinely nothing
-  //     under the deck but open water.
-  // The close-up at the end is reached by narrowing the field of view rather
-  // than dollying in, which keeps the translation monotonic.
+  // The move starts looking ACROSS the bridge and pans along it. Two problems
+  // at STOP 3 both came from looking down the span from the first frame: the
+  // cutaway sat in shot from about 2.6s but was not named until 7.9s, spending
+  // the reveal early, and the far tower intruded at the lower left of the hook
+  // while the caption read "nothing below holds this up".
+  //
+  // Looking across at midspan puts both towers far off-axis, so neither is in
+  // the hook, and it keeps the cutaway outside the frustum until the pan brings
+  // it in at about 7s, just before its caption.
+  //
+  // Every axis is monotonic -- x decreases, y and z increase, and the look
+  // target travels steadily along the span -- so the camera never doubles back
+  // and never stalls.
   camera: [
-    { t: 0.0, pos: [-10, -16, 15], target: [-66,  7,   0  ], fov: 52 },
-    { t: 1.4, pos: [-18,  -8, 18], target: [-70,  7,   0  ], fov: 50 },
-    { t: 2.8, pos: [-26,   1, 22], target: [-76,  9,   0  ], fov: 47 },
-    { t: 4.5, pos: [-34,  11, 27], target: [-77, 13,   0  ], fov: 45 },
-    { t: 6.4, pos: [-42,  15, 30], target: [-74, 13,   0  ], fov: 43 },
-    { t: 9.0, pos: [-52,  14, 33], target: [-71, 11.9, 8.6], fov: 38 },
+    { t: 0.0, pos: [-16, -16, 44], target: [ -16, -6,   0  ], fov: 50 },
+    { t: 1.4, pos: [-24, -10, 46], target: [ -28, -1,   0  ], fov: 49 },
+    { t: 2.8, pos: [-34,  -2, 48], target: [ -44,  6,   0  ], fov: 47 },
+    { t: 4.5, pos: [-46,   7, 51], target: [ -62, 13,   0  ], fov: 45 },
+    { t: 6.4, pos: [-59,  15, 53], target: [ -82, 18,   0  ], fov: 42 },
+    { t: 9.0, pos: [-74,  21, 55], target: [-100, 21.2, 8.6], fov: 34 },
   ],
 
-  // Captions: white bold sans, centred, with the hook's second line in amber.
-  // "Steel wire inside" now starts at 7.9s. At 7.1s the wire bundle was still
-  // too small to read, so the caption named something the frame did not show.
   captions: [
     { in: 0.10, out: 2.30, fade: 0.25, lines: [
         { text: "Nothing below", accent: false },
         { text: "holds this up", accent: true  } ] },
     { in: 4.40, out: 6.20, fade: 0.25, lines: [
         { text: "The main cable", accent: false } ] },
-    { in: 7.90, out: 8.95, fade: 0.25, lines: [
+    { in: 7.60, out: 8.95, fade: 0.25, lines: [
         { text: "Steel wire inside", accent: false } ] },
   ],
 
-  truck: { startX: -150, speed: 13.0 },   // crosses the deck left to right
+  truck: { startX: -150, speed: 13.0 },
 };

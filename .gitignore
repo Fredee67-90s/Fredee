@@ -2,6 +2,10 @@
 # redistributed. Keep them out of version control.
 references/
 
-# Rendered output and intermediate frames are rebuildable from ./src.
-renders/*.mp4
+# Intermediate PNG frames are rebuildable from ./src; the MP4 deliverables are kept.
 renders/frames/
+renders/check/
+
+# npm
+src/node_modules/
+node_modules/

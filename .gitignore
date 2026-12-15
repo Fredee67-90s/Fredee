@@ -1,0 +1,7 @@
+# Reference clips are third-party material, studied under the project rules and never
+# redistributed. Keep them out of version control.
+references/
+
+# Rendered output and intermediate frames are rebuildable from ./src.
+renders/*.mp4
+renders/frames/

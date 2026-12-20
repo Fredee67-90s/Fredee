@@ -1,0 +1,112 @@
+{
+  "_readme": "Copy this file to animations.json, drop your PNG sheets beside it, and edit the entries. Delete any animation you have not supplied yet - the controller will substitute and tell you what is missing rather than invent one.",
+  "format": 1,
+  "sprite_dir": "res://assets/characters/enemy/",
+
+  "defaults": {
+    "fps": 12,
+    "loop": true,
+    "layout": "auto",
+    "align": "feet",
+    "gap": 3,
+    "min_frame_width": 10,
+    "padding": 2,
+    "alpha_threshold": 0.08,
+    "trim_to_content": true
+  },
+
+  "fallbacks": {
+    "walk_aim": "walk",
+    "run_aim": "run",
+    "walk_fire": "fire",
+    "run_fire": "fire",
+    "crouch_fire": "crouch",
+    "crouch_walk": "crouch",
+    "dual_fire": "fire",
+    "dual_idle": "idle",
+    "jump": "fall",
+    "fall": "idle",
+    "dodge": "run",
+    "reload": "idle",
+    "hurt": "idle",
+    "death": "hurt",
+    "pistol_idle": "idle",
+    "pistol_walk": "walk",
+    "pistol_run": "run",
+    "pistol_fire": "fire",
+    "pistol_reload": "reload",
+    "smg_idle": "idle",
+    "smg_fire": "fire",
+    "shotgun_idle": "idle",
+    "shotgun_fire": "fire"
+  },
+
+  "animations": {
+    "idle": {
+      "file": "idle.png",
+      "frames": 8,
+      "fps": 8,
+      "loop": true,
+      "_note": "crop cuts the title row and the FRAME captions off a contact sheet: [x, y, width, height] in source pixels.",
+      "crop": [0, 90, 1344, 420],
+      "background": { "mode": "corner", "tolerance": 30, "feather": true }
+    },
+
+    "walk": {
+      "file": "walk.png",
+      "frames": 8,
+      "fps": 11,
+      "loop": true,
+      "align": "feet",
+      "crop": [0, 90, 1344, 420],
+      "background": { "mode": "corner", "tolerance": 30 },
+      "events": { "1": "footstep", "5": "footstep" }
+    },
+
+    "run": {
+      "file": "run.png",
+      "frames": 8,
+      "fps": 15,
+      "loop": true,
+      "align": "feet",
+      "crop": [0, 90, 1344, 420],
+      "background": { "mode": "color", "color": "#ffffff", "tolerance": 24 },
+      "events": { "0": "footstep", "4": "footstep" }
+    },
+
+    "_disabled_fire": {
+      "_note": "Rename to \"fire\" once you supply the sheet. One-shot clips set loop false.",
+      "file": "fire.png",
+      "frames": 4,
+      "fps": 18,
+      "loop": false,
+      "events": { "0": "muzzle", "1": "shell" }
+    },
+
+    "_disabled_reload": {
+      "file": "reload.png",
+      "frames": 10,
+      "fps": 11,
+      "loop": false,
+      "events": { "6": "reload_done" }
+    },
+
+    "_disabled_ping_pong_example": {
+      "_note": "order lets you replay frames: 0,1,2,3,2,1 is a seamless back-and-forth from a 4-frame sheet.",
+      "file": "breathe.png",
+      "frames": 4,
+      "order": [0, 1, 2, 3, 2, 1],
+      "fps": 7
+    },
+
+    "_disabled_grid_example": {
+      "_note": "Use layout \"grid\" when the sheet is a regular matrix rather than a single row.",
+      "file": "actions_grid.png",
+      "layout": "grid",
+      "cols": 4,
+      "rows": 2,
+      "frames": 8,
+      "fps": 12
+    }
+  }
+}

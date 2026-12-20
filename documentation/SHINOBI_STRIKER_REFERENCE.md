@@ -86,15 +86,66 @@ deliberate design choice and we should copy the *shape* of it, not spread these 
 - The developers reportedly **tuned character velocity down deliberately** so players can read the battlefield during
   eight-player fights. Worth remembering: faster is not automatically more faithful.
 
+## Second research pass — findings that change our design
+
+### There is no sprint button
+
+None of the three control tables I read directly lists a sprint or run modifier. The left stick alone drives speed
+("moves the player at various speeds" — stick pressure gives the walk/run distinction). One Steam forum reply says a
+player who could not stay running was told to **click the left stick (L3)**, which suggests L3 is a run toggle rather
+than a held sprint. Single forum reply, so: LIKELY, not confirmed.
+
+**What this means for us.** Our build currently has a held RUN button that switches into a separate sprint state. That
+is a third speed tier the reference does not appear to have. Two consequences:
+
+- Touch has no stick-click, so a button is a fair mobile adaptation — but it should probably be a **toggle**, not a hold.
+- More importantly, if there are only two speeds, then the ninja run is **the normal run**, not a special sprint pose.
+  That would mean our `Ninja_Run` cycle should be the default full-stick locomotion, with the ordinary run clip dropped
+  or demoted to a jog. UNCONFIRMED — I could not find a source describing which pose the default run uses, and I cannot
+  watch footage to check. **This is the single most valuable thing you could tell me.**
+
+### Speed is a stat, not a constant
+
+- Outfit skills modify movement speed (one listed at **+10%**; a Ranged/Defense skill trades movement speed for easier
+  combos). So movement speed is a **character stat we should keep as a variable from the start**, not a hard-coded number.
+- The **High Speed Movement** buff gives a movement-speed and jump-height boost for **10 seconds**.
+- Status effects scale **movement, jump power and chakra jump distance together by 1.5x** (and a debuff halves all three).
+  That is a strong hint they are driven off one shared speed/power multiplier internally. Worth mirroring: one
+  `mobility_multiplier` feeding all three, rather than three separate buff systems.
+
+### Air dash and falling recovery (Steam thread, read directly)
+
+Clearer than the earlier summary, from players with heavy hours:
+
+- The air dash is **one per jump**. If available, it **cancels any falling animation** from being knocked into a wall.
+- Dash recovers you from a wall-hit fall **only when a substitution is loaded** — reported as working "every single
+  time" under that condition, and unreliable without it. Odd coupling, but two posters independently confirm it.
+- The wire kunai **fails when no surface is in range**, so it is not a universal recovery.
+- There is **no dedicated recovery animation** — a long-standing community complaint. Pits are instant-death hazards.
+
+**What this means for us.** When we build the arena hazards and the dash, recovery should be a *resource* the player
+can spend and run out of, not a guaranteed save. That is where the tension in this game's movement lives.
+
+### Still unanswered after two passes
+
+- Whether the ninja run drains chakra. I searched specifically for this and found **nothing** — the search engine
+  returned results for unrelated games. Genuine dead end.
+- Actual movement speed in m/s, wall-run duration, chakra costs.
+- Whether wall climbing is distinct from wall running.
+- Per-class movement differences (no class stat table exists anywhere I could reach).
+
 ## Open questions I could not answer, and would like from you
 
 These change the tuning directly, and I have no reachable source for them:
 
-1. **Does the ninja run (sprint) drain chakra, or is it free?** Our build currently drains it. Easy to change.
-2. **Is there a ground dash separate from the air dash**, or is the ground dash just the guard-dodge (L2 + stick)?
-3. **Wall running: does it have a time limit**, and does it cost chakra?
-4. **Wall climbing** — is it a distinct move, or just wall running aimed upward?
-5. Roughly **how fast does a ninja run feel** — "crosses the arena in a few seconds", or more grounded?
+1. **Is the normal run already the ninja run pose?** If yes, I should make it the default locomotion rather than a
+   sprint-only pose. This is the biggest open question in the whole document.
+2. **Is run a hold, a toggle (L3), or just full stick?** Changes the mobile control design.
+3. **Does running drain chakra, or is it free?** Our build currently drains it. Easy to change.
+4. **Is there a ground dash separate from the air dash**, or is the ground dash just the guard-dodge (L2 + stick)?
+5. **Wall running: does it have a time limit**, and does it cost chakra?
+6. **Wall climbing** — is it a distinct move, or just wall running aimed upward?
+7. Roughly **how fast does movement feel** — "crosses the arena in a few seconds", or more grounded?
 
 If you can describe any of these from playing it, that is worth more than anything I can reach. Pasted text from a
 guide also works.
@@ -109,3 +160,7 @@ guide also works.
 - [speedrun.com — movement guide](https://www.speedrun.com/shinobi_striker/guides/l7b7m) (403; via search summary only)
 - [Steam discussion — air dash and substitution recovery](https://steamcommunity.com/app/633230/discussions/0/2912094978040522281/) (via search summary)
 - [Siliconera — early hands-on](https://www.siliconera.com/naruto-boruto-shinobi-strikers-starts-flag-capturing/) (via search summary)
+- [Shinobi Striker wiki — Outfit Skills](https://shinobi-striker.fandom.com/wiki/Outfit_Skills) (403; via search summary)
+- [Shinobi Striker wiki — Status Effects](https://shinobi-striker.fandom.com/wiki/Status_Effects) (403; via search summary)
+- [Shinobi Striker wiki — High Speed Movement](https://shinobi-striker.fandom.com/wiki/High_Speed_Movement) (403; via search summary)
+- [Steam discussion — movement bug / L3 run](https://steamcommunity.com/app/633230/discussions/0/1647665620935087821/) (via search summary)

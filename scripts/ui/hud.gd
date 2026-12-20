@@ -35,8 +35,9 @@ func bind_player(player: Player) -> void:
 
 	jump_button.pressed_down.connect(_on_jump_pressed)
 	jump_button.released.connect(_on_jump_released)
-	sprint_button.pressed_down.connect(_on_sprint_pressed)
-	sprint_button.released.connect(_on_sprint_released)
+	# Run is a toggle, mirroring the reference's stick-click rather than a held
+	# sprint: the game it is modelled on has no sprint button at all.
+	sprint_button.pressed_down.connect(_on_run_toggled)
 
 	# Chakra dash and chakra jump land in Milestone 3. The buttons are here so
 	# the layout and simultaneous touch are proven now, but they are shown
@@ -71,14 +72,12 @@ func _on_jump_released() -> void:
 		_input.touch_jump_held = false
 
 
-func _on_sprint_pressed() -> void:
-	if _input:
-		_input.touch_sprint_held = true
-
-
-func _on_sprint_released() -> void:
-	if _input:
-		_input.touch_sprint_held = false
+func _on_run_toggled() -> void:
+	if _input == null:
+		return
+	_input.toggle_run()
+	sprint_button.latched = _input.run_toggle
+	show_toast("Run: on" if _input.run_toggle else "Run: off", 0.9)
 
 
 func _on_chakra_changed(current: float, maximum: float) -> void:

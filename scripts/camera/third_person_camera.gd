@@ -12,9 +12,9 @@ extends Node3D
 @export var max_pitch: float = 42.0
 
 @export var default_distance: float = 4.0
-@export var sprint_distance: float = 4.9
+@export var run_distance: float = 4.5
 @export var default_fov: float = 72.0
-@export var sprint_fov: float = 84.0
+@export var run_fov: float = 80.0
 ## How fast distance and FOV ease toward their targets.
 @export var zoom_smoothing: float = 5.0
 
@@ -81,9 +81,11 @@ func _apply_look(_delta: float) -> void:
 	rotation_degrees = Vector3(_pitch, _yaw, 0.0)
 
 
-func set_sprinting(sprinting: bool) -> void:
-	_target_distance = sprint_distance if sprinting else default_distance
-	_target_fov = sprint_fov if sprinting else default_fov
+## A small pull-back and FOV widen at full speed. Sells pace far better than
+## raising the actual metres per second, which the reference keeps restrained.
+func set_running(running: bool) -> void:
+	_target_distance = run_distance if running else default_distance
+	_target_fov = run_fov if running else default_fov
 
 
 func _apply_zoom(delta: float) -> void:

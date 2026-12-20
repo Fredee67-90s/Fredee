@@ -8,7 +8,7 @@ Read this first, because it determines how much weight each line below deserves.
 
 | Route | Status |
 |---|---|
-| Watching gameplay footage | **Not possible.** I cannot watch video of any kind. Nothing in this document comes from footage. |
+| Gameplay walkthrough video | **Read, via frame extraction.** You supplied a 41-minute Ninja Training walkthrough. I cannot play video, but I split it into stills with ffmpeg and read them. Everything marked WALKTHROUGH below comes from on-screen tutorial panels and control bars in that file. |
 | Shinobi Striker fan wiki (`shinobi-striker.fandom.com`) | **HTTP 403** — blocks automated readers. Only reachable second-hand, through search-engine summaries. |
 | PSNProfiles tips guide | **HTTP 403** — same. |
 | speedrun.com movement guide | **HTTP 403** — same. |
@@ -134,18 +134,78 @@ can spend and run out of, not a guaranteed save. That is where the tension in th
 - Whether wall climbing is distinct from wall running.
 - Per-class movement differences (no class stat table exists anywhere I could reach).
 
+## Third pass — read directly off the walkthrough you supplied
+
+Source: the 41-minute "Ninja Training" walkthrough, sampled as frames. These are the game's own tutorial panels and
+control-hint bars, so this is the most reliable material in this document.
+
+### Confirmed control bar, as the game displays it
+
+| Segment | On-screen hint |
+|---|---|
+| Basic movement | `L: Move`  `R: Adjust Camera`  `X: Jump` |
+| Chakra jump | `Hold R2: Charge Chakra`  `Release R2: Chakra Jump` |
+| Mid-air | `R2 in mid-air: Wire Kunai` |
+| Melee | `Close-Range Attack`  `Strong Attack` |
+| Ninja tools | `Ninja Tools` |
+| Lock-on | `R3: Lock on` |
+| Guard | `L2: Guard`  `R2: Deflect` |
+| Dash | `L2 + L: Dash` |
+| Substitution | `R2 when flinching: Substitution` |
+| Ninjutsu | `L1: Ninjutsu 1`  `R1: Ninjutsu 2` |
+
+**There is no sprint or run button.** Across the whole movement tutorial the hint bar shows only Move, Adjust Camera
+and Jump. Speed comes from stick pressure. This is now CONFIRMED, not inferred.
+
+**The ground dash is the guard button plus a stick direction** (`L2 + L`), not a separate dash button. That answers an
+earlier open question outright — there is no dedicated ground dash.
+
+### Tutorial text, quoted from the panels
+
+- **Chakra Jump** — "Charge your legs with chakra to perform a Chakra Jump!" and "The longer you charge your chakra,
+  the higher and farther you'll leap!" A blue ring builds at the feet while charging, and the launch throws off blue
+  particles.
+- **Wire Kunai** — "You can throw Wire Kunai mid-jump!" and "When the Wire Kunai sticks into a wall, you'll be able to
+  quickly slide over there. You can also use this as a recovery when falling!"
+- **Guard** — "Guarding allows you to block enemy attacks! But you can only guard a certain amount of attacks in
+  succession, so be careful! You can also use Deflect to knock attacks back toward the enemy!"
+- **Substitution** — "When you get attacked, perform a Substitution to greatly reduce the damage! Once you use it,
+  it'll have to cool down before you can use it again, so be careful!"
+- **Normal Attack** — close-range attacks are quick and connect easily; strong attacks take longer but deal a lot of
+  damage; each role's attacks have their own special effects.
+- **Lock-on** — "Lock onto an enemy and stay glued to them!"
+
+### The running pose
+
+At full stick the character runs with **arms held low and trailing slightly behind**, torso roughly upright. It is
+**not** the extreme arms-straight-back pose, and it is **not** a high-pumping athletic run either — it sits between
+the two. CONFIDENCE: moderate. The source is 360p and the character is small in frame, so fine arm detail is not
+resolvable; the overall silhouette is clear enough to rule out both extremes.
+
+### What this changes in our build
+
+1. **Drop the third speed tier.** We had walk / run / sprint. The reference has walk / run driven by stick pressure.
+2. **The run pose is the normal run**, so the authored cycle belongs on default locomotion, not gated behind sprint.
+3. **Tone the arms down** from fully swept back to low-and-trailing.
+4. **Keep a run control on touch anyway** — a phone has no L3 and no reliable analog pressure — but as a *toggle* that
+   forces full-stick speed, not as a third gear.
+5. **Chakra jump is charge-and-release**, with distance scaling on hold time and a ring VFX at the feet. Build it that
+   way in Milestone 3 rather than as a tap.
+6. **Dash is guard + direction**, so guard and dash should be one input pair, not two separate buttons.
+
 ## Open questions I could not answer, and would like from you
 
 These change the tuning directly, and I have no reachable source for them:
 
-1. **Is the normal run already the ninja run pose?** If yes, I should make it the default locomotion rather than a
-   sprint-only pose. This is the biggest open question in the whole document.
-2. **Is run a hold, a toggle (L3), or just full stick?** Changes the mobile control design.
-3. **Does running drain chakra, or is it free?** Our build currently drains it. Easy to change.
-4. **Is there a ground dash separate from the air dash**, or is the ground dash just the guard-dodge (L2 + stick)?
-5. **Wall running: does it have a time limit**, and does it cost chakra?
-6. **Wall climbing** — is it a distinct move, or just wall running aimed upward?
-7. Roughly **how fast does movement feel** — "crosses the arena in a few seconds", or more grounded?
+Answered by the walkthrough: the ground dash (guard + direction), the chakra jump input, and the absence of a sprint
+button. Still open:
+
+1. **Does running drain chakra, or is it free?** Searched specifically, found nothing; the tutorial never shows a
+   meter draining from movement alone. Our build currently drains it — I suspect that is wrong.
+2. **Wall running: time limit, and does it cost chakra?** The walkthrough climbs a cliff face but no tutorial panel
+   covers wall running, which fits the reports that it is automatic on contact.
+3. **Wall climbing** — distinct move, or wall running aimed upward?
+4. Roughly **how fast does movement feel** in metres per second.
 
 If you can describe any of these from playing it, that is worth more than anything I can reach. Pasted text from a
 guide also works.

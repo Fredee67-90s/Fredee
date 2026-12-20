@@ -36,7 +36,8 @@ var _playback: AnimationNodeStateMachinePlayback
 var _movement: MovementController
 var _ready_ok: bool = false
 var _has_ninja_run: bool = false
-## 0 = ordinary run, 1 = ninja run. Eased so the arms sweep back smoothly.
+## 0 = ordinary walk/run arms, 1 = ninja run arms. Eased so they settle back
+## smoothly instead of snapping as speed crosses the threshold.
 var _sprint_blend: float = 0.0
 @export var sprint_blend_speed: float = 7.0
 
@@ -193,9 +194,10 @@ func _update_ground_blend(delta: float) -> void:
 	_blend_speed = lerpf(_blend_speed, speed, t)
 
 	if _has_ninja_run:
-		# Arms sweep back only while actually sprinting, so coasting down from a
-		# sprint returns to the ordinary run instead of holding the pose.
-		var want := 1.0 if _movement.state == MovementController.State.SPRINT else 0.0
+		# The reference runs with the arms low and trailing at full stick, so the
+		# ninja cycle fades in with SPEED rather than being gated behind a sprint
+		# button. Walking keeps the ordinary arm swing.
+		var want := clampf(inverse_lerp(WALK_CLIP_SPEED * 1.2, RUN_CLIP_SPEED * 0.92, _blend_speed), 0.0, 1.0)
 		_sprint_blend = lerpf(_sprint_blend, want, 1.0 - exp(-sprint_blend_speed * delta))
 		_tree.set("parameters/Ground/SprintBlend/blend_amount", _sprint_blend)
 

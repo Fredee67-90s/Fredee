@@ -14,14 +14,15 @@ signal state_changed(new_state: int)
 signal jumped(jump_index: int)   ## 0 = ground jump, 1 = double jump
 signal landed(fall_speed: float)
 
-enum State { IDLE, WALK, RUN, SPRINT, JUMP, FALL, LAND }
+enum State { IDLE, WALK, RUN, JUMP, FALL, LAND }
 
 ## --- Speed ladder (metres / second) --------------------------------------
-## WALK_SPEED and RUN_SPEED sit on the clips' natural stride speeds; the blend
-## space interpolates between them, so anything in this range is stride-matched.
+## Two tiers, matching the reference: the tutorial's control bar never shows a
+## sprint button, so speed comes from stick pressure alone. Both values sit on
+## the clips' natural stride speeds and the blend space interpolates between
+## them, so every speed in this range is stride-matched and the feet stay put.
 @export var walk_speed: float = 1.8
 @export var run_speed: float = 3.3
-@export var sprint_speed: float = 5.8
 
 ## --- Acceleration --------------------------------------------------------
 @export var ground_acceleration: float = 22.0
@@ -163,11 +164,9 @@ func _apply_jump(on_floor: bool) -> void:
 
 
 func _target_speed() -> float:
-	var axis_len := clampf(_input.move_axis.length(), 0.0, 1.0)
+	var axis_len := _input.move_magnitude()
 	if axis_len < 0.01:
 		return 0.0
-	if _input.is_sprinting():
-		return sprint_speed
 	# Partial stick deflection walks, full deflection runs.
 	if axis_len < 0.6:
 		return lerpf(0.0, walk_speed, inverse_lerp(0.0, 0.6, axis_len))
@@ -216,8 +215,6 @@ func _update_state(on_floor: bool) -> void:
 		return
 	if planar_speed < 0.12:
 		state = State.IDLE
-	elif _input.is_sprinting() and planar_speed > run_speed * 0.8:
-		state = State.SPRINT
 	elif planar_speed > walk_speed * 1.15:
 		state = State.RUN
 	else:

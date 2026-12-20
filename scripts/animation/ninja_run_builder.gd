@@ -20,23 +20,28 @@ const OUTPUT_CLIP := "Ninja_Run"
 const ARM_BONES := ["upperarm.l", "lowerarm.l", "wrist.l", "hand.l",
 		"upperarm.r", "lowerarm.r", "wrist.r", "hand.r"]
 
-## How far back and out the arms trail, in the character's own space.
+## How far back and down the arms trail, in the character's own space.
 ## +Z is the direction this rig faces, so -Z is "behind".
-const ARM_DIR_L := Vector3(0.30, -0.16, -0.94)
-const ARM_DIR_R := Vector3(-0.30, -0.16, -0.94)
-## Forearms trail slightly higher than the upper arms so the line reads cleanly
-## instead of collapsing into a single straight stick.
-const FOREARM_DIR_L := Vector3(0.22, -0.05, -0.97)
-const FOREARM_DIR_R := Vector3(-0.22, -0.05, -0.97)
+##
+## Tuned against the reference walkthrough: at full stick the arms sit LOW and
+## trail slightly behind, rather than being thrown straight out backwards. The
+## earlier fully-swept pose read as a parody of the run, not the run.
+const ARM_DIR_L := Vector3(0.30, -0.58, -0.76)
+const ARM_DIR_R := Vector3(-0.30, -0.58, -0.76)
+## Forearms trail a little further back than the upper arms, which gives the
+## silhouette a slight bend instead of one straight stick.
+const FOREARM_DIR_L := Vector3(0.24, -0.40, -0.88)
+const FOREARM_DIR_R := Vector3(-0.24, -0.40, -0.88)
 
-## Torso lean, in degrees, split between the two spine bones.
-const SPINE_PITCH := 14.0
-const CHEST_PITCH := 13.0
+## Torso lean, in degrees, split between the two spine bones. Kept modest: the
+## reference runs close to upright, not folded forward.
+const SPINE_PITCH := 7.0
+const CHEST_PITCH := 6.0
 ## The head counter-rotates so the ninja still looks where they are going.
-const HEAD_PITCH := -24.0
+const HEAD_PITCH := -11.0
 
 ## A small sway keeps the arms alive rather than welded in place. Degrees.
-const ARM_SWAY_DEG := 7.0
+const ARM_SWAY_DEG := 9.0
 
 
 ## Builds the clip and registers it on `player`. Returns true on success.

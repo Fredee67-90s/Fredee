@@ -97,13 +97,12 @@ func _physics_process(delta: float) -> void:
 	if not is_local_authority:
 		return
 
-	# Sprint is gated on chakra, so the HUD meter is never cosmetic.
-	player_input.sprint_enabled = chakra.can_sprint()
 	player_input.resolve(delta)
 
-	var sprinting := player_input.is_sprinting()
-	chakra.tick(delta, sprinting and is_on_floor())
-	camera_pivot.set_sprinting(sprinting and movement.planar_speed > movement.run_speed * 0.8)
+	# Nothing in the reference tutorial shows movement draining chakra, so
+	# running is free and the pool simply sits full until Milestone 3 spends it.
+	chakra.tick(delta, false)
+	camera_pivot.set_running(movement.state == MovementController.State.RUN)
 
 	movement.physics_tick(delta)
 	player_input.tick_buffers(delta)

@@ -13,7 +13,8 @@ extends Node
 
 ## --- Latched state written by the touch HUD ------------------------------
 var touch_move_axis: Vector2 = Vector2.ZERO
-var touch_sprint_held: bool = false
+## Run toggle, mirroring the reference's L3: latched on, not held.
+var run_toggle: bool = false
 var touch_jump_held: bool = false
 
 ## --- Resolved state read by the controllers -------------------------------
@@ -21,11 +22,7 @@ var touch_jump_held: bool = false
 var move_axis: Vector2 = Vector2.ZERO
 ## Camera look delta accumulated since it was last consumed, in pixels.
 var look_delta: Vector2 = Vector2.ZERO
-var sprint_held: bool = false
 var jump_held: bool = false
-## Set false by the player when chakra has run out, so sprint is gated in one
-## place instead of being re-checked by every reader.
-var sprint_enabled: bool = true
 
 ## --- Edge-triggered intents ----------------------------------------------
 ## Buffered so a tap just before touchdown still fires on landing.
@@ -103,7 +100,6 @@ func resolve(_delta: float) -> void:
 	var kb := Input.get_vector("move_left", "move_right", "move_back", "move_forward")
 	move_axis = kb if kb.length() > 0.01 else touch_move_axis
 
-	sprint_held = (touch_sprint_held or Input.is_action_pressed("sprint")) and sprint_enabled
 	jump_held = touch_jump_held or Input.is_action_pressed("jump")
 
 	if Input.is_action_just_pressed("jump"):
@@ -114,7 +110,20 @@ func resolve(_delta: float) -> void:
 		press_chakra_jump()
 
 
-## True when the ninja should actually be sprinting: button held, chakra left,
-## and the stick pushed far enough to mean it.
-func is_sprinting() -> bool:
-	return sprint_held and sprint_enabled and move_axis.length() > 0.5
+## True when the run toggle (or the keyboard run key) is forcing full speed.
+## The reference has no sprint button -- speed comes from stick pressure -- but
+## a phone has no analog pressure worth trusting, so the toggle stands in for it.
+func is_running() -> bool:
+	return run_toggle or Input.is_action_pressed("sprint")
+
+
+## Effective stick magnitude, with the run toggle pinning it to full.
+func move_magnitude() -> float:
+	var m := clampf(move_axis.length(), 0.0, 1.0)
+	if is_running() and m > 0.05:
+		return 1.0
+	return m
+
+
+func toggle_run() -> void:
+	run_toggle = not run_toggle

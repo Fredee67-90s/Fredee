@@ -23,6 +23,12 @@ signal locked_pressed(label_text: String)
 		locked = value
 		queue_redraw()
 
+## Toggle buttons stay lit while their state is on.
+var latched: bool = false:
+	set(value):
+		latched = value
+		queue_redraw()
+
 var _touch_index: int = -1
 var _alpha: float
 var _press_scale: float = 1.0
@@ -61,7 +67,7 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	var want_alpha := active_alpha if _touch_index != -1 else idle_alpha
+	var want_alpha := active_alpha if (_touch_index != -1 or latched) else idle_alpha
 	var want_scale := 0.9 if _touch_index != -1 else 1.0
 	var t := 1.0 - exp(-16.0 * delta)
 	var na := lerpf(_alpha, want_alpha, t)
@@ -79,7 +85,10 @@ func _draw() -> void:
 	if locked:
 		tint = Color(0.55, 0.55, 0.6)
 
-	draw_circle(c, r, Color(0.05, 0.07, 0.12, _alpha * 0.7))
+	var core := Color(0.05, 0.07, 0.12, _alpha * 0.7)
+	if latched and not locked:
+		core = Color(tint.r * 0.35, tint.g * 0.35, tint.b * 0.35, _alpha * 0.85)
+	draw_circle(c, r, core)
 	draw_arc(c, r, 0.0, TAU, 40, Color(tint.r, tint.g, tint.b, _alpha + 0.2), 3.0, true)
 
 	if _font == null:

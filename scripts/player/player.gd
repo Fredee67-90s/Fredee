@@ -32,6 +32,18 @@ signal ability_locked(ability_name: String)
 	"Knife", "Knife_Offhand", "1H_Crossbow", "2H_Crossbow", "Throwable",
 ]
 
+## Cel shading + outline. Off by default: the shader works, but on the current
+## chibi placeholder it flattens the model rather than helping. Turn it on once
+## a properly proportioned anime base model is in place -- that is what it was
+## written for. See documentation/ASSET_REGISTER.md.
+@export var stylise_character: bool = false
+## Rescaling the chibi pack's limb tracks was tried and made the silhouette
+## worse, not better: the mesh is authored chibi, so stretching it just makes a
+## stretched chibi. Left in, and off, until a properly proportioned base model
+## replaces this one. See documentation/ASSET_REGISTER.md.
+@export var reshape_proportions: bool = false
+@export var outline_thickness: float = 0.0035
+
 var _anim_tree: AnimationTree
 var _anim_player: AnimationPlayer
 var _skeleton: Skeleton3D
@@ -49,6 +61,7 @@ func _ready() -> void:
 	_anim_player = _find_animation_player(visual_root)
 	_skeleton = _find_skeleton(visual_root)
 	_hide_unused_meshes()
+	_apply_appearance()
 
 	movement.setup(self, player_input, visual_root, camera_pivot)
 	camera_pivot.setup(self, player_input)
@@ -67,6 +80,21 @@ func _find_animation_player(root: Node) -> AnimationPlayer:
 		if found:
 			return found
 	return null
+
+
+## Art pass: reshape the chibi proportions and swap to cel shading. Runs before
+## the animator builds its graph, so the rescaled tracks are what it blends.
+func _apply_appearance() -> void:
+	if not stylise_character:
+		return
+	var model := visual_root.get_node_or_null("CharacterModel")
+	if model == null:
+		return
+	if reshape_proportions:
+		var lift: float = NinjaAppearance.apply_proportions(_anim_player, _skeleton)
+		# Longer legs put the feet below the floor; raise the model to match.
+		model.position.y += lift
+	NinjaAppearance.apply_toon_shading(model, outline_thickness)
 
 
 func _hide_unused_meshes() -> void:

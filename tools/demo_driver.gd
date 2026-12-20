@@ -26,17 +26,17 @@ func _ready() -> void:
 	_steps = [
 		{"dur": 2.0, "cap": "Idle", "dir": Vector2.ZERO, "look": Vector2(70, 0)},
 		{"dur": 2.5, "cap": "Walk  —  partial stick", "dir": Vector2(0, -1), "mag": 0.42},
-		{"dur": 3.0, "cap": "Run  —  full stick", "dir": Vector2(0, -1), "look": Vector2(60, 0)},
-		{"dur": 6.5, "cap": "Sprint  —  ninja run", "dir": Vector2(0, -1), "sprint": true,
+		{"dur": 3.0, "cap": "Run  —  full stick", "dir": Vector2(0, -1), "run": true, "look": Vector2(60, 0)},
+		{"dur": 6.5, "cap": "Run  —  arms low and trailing", "dir": Vector2(0, -1), "run": true,
 			"look": Vector2(215, 0)},
 		{"dur": 2.0, "cap": "Jump", "dir": Vector2(0, -1), "jump_at": [0.4]},
 		{"dur": 3.0, "cap": "Double jump", "dir": Vector2(0, -1), "jump_at": [0.3, 0.8]},
-		{"dur": 2.0, "cap": "Turning at speed", "dir": Vector2(1, 0), "sprint": true},
+		{"dur": 2.0, "cap": "Turning at speed", "dir": Vector2(1, 0), "run": true},
 		{"dur": 1.0, "cap": "", "dir": Vector2.ZERO, "teleport": Vector3(-25, 13.6, 17),
 			"face": Vector2(0, 1)},
-		{"dur": 4.5, "cap": "Rooftop run, fall, landing", "dir": Vector2(0, 1), "sprint": true,
+		{"dur": 4.5, "cap": "Rooftop run, fall, landing", "dir": Vector2(0, 1), "run": true,
 			"look": Vector2(40, 0)},
-		{"dur": 2.5, "cap": "Sprinting drains chakra", "dir": Vector2(0, -1), "sprint": true},
+		{"dur": 2.5, "cap": "Run toggle, full speed", "dir": Vector2(0, -1), "run": true},
 		{"dur": 4.0, "cap": "Idle  —  KayKit Rogue, CC0", "dir": Vector2.ZERO,
 			"look": Vector2(130, 0)},
 	]
@@ -61,7 +61,7 @@ func _process(delta: float) -> void:
 
 	var pi := player.player_input
 	pi.touch_move_axis = _stick_for(s.get("dir", Vector2.ZERO)) * float(s.get("mag", 1.0))
-	pi.touch_sprint_held = s.get("sprint", false)
+	pi.run_toggle = s.get("run", false)
 	pi.look_delta += s.get("look", Vector2.ZERO) * delta
 
 	for jt in s.get("jump_at", []):

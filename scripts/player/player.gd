@@ -58,8 +58,13 @@ func _ready() -> void:
 		add_to_group("local_player")
 
 	_anim_tree = visual_root.get_node_or_null("AnimationTree") as AnimationTree
-	_anim_player = _find_animation_player(visual_root)
 	_skeleton = _find_skeleton(visual_root)
+	_anim_player = _find_animation_player(visual_root)
+	if _anim_player == null:
+		# Our generated ninja ships geometry only; the clips come from the CC0
+		# pack, rescaled to our limb lengths.
+		var model_root := visual_root.get_node_or_null("CharacterModel")
+		_anim_player = AnimationSource.attach(model_root, _skeleton)
 	_hide_unused_meshes()
 	_apply_appearance()
 
@@ -85,11 +90,13 @@ func _find_animation_player(root: Node) -> AnimationPlayer:
 ## Art pass: reshape the chibi proportions and swap to cel shading. Runs before
 ## the animator builds its graph, so the rescaled tracks are what it blends.
 func _apply_appearance() -> void:
+	NinjaAppearance.rebind_skin(_skeleton)
 	if not stylise_character:
 		return
 	var model := visual_root.get_node_or_null("CharacterModel")
 	if model == null:
 		return
+	NinjaAppearance.rebind_skin(_skeleton)
 	if reshape_proportions:
 		var lift: float = NinjaAppearance.apply_proportions(_anim_player, _skeleton)
 		# Longer legs put the feet below the floor; raise the model to match.

@@ -21,8 +21,8 @@ enum State { IDLE, WALK, RUN, JUMP, FALL, LAND }
 ## sprint button, so speed comes from stick pressure alone. Both values sit on
 ## the clips' natural stride speeds and the blend space interpolates between
 ## them, so every speed in this range is stride-matched and the feet stay put.
-@export var walk_speed: float = 1.8
-@export var run_speed: float = 3.3
+@export var walk_speed: float = 1.78
+@export var run_speed: float = 7.59
 
 ## --- Acceleration --------------------------------------------------------
 @export var ground_acceleration: float = 22.0
@@ -33,10 +33,11 @@ enum State { IDLE, WALK, RUN, JUMP, FALL, LAND }
 @export var air_deceleration: float = 6.0
 
 ## --- Jump ----------------------------------------------------------------
-@export var gravity: float = 22.0
+## Scaled with the character: a 1.74 m ninja needs more than the chibi rig did.
+@export var gravity: float = 24.0
 ## Peak height = v^2 / (2g). 10.5 m/s at g=22 gives a ~2.5 m jump, ~0.95 s hang.
-@export var jump_velocity: float = 10.5
-@export var double_jump_velocity: float = 9.2
+@export var jump_velocity: float = 12.0
+@export var double_jump_velocity: float = 10.4
 @export var max_fall_speed: float = 32.0
 ## Keeps a jump available for a moment after walking off a ledge.
 @export var coyote_time: float = 0.12

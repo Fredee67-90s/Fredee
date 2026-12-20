@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://cshinobiplayer01"]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
-[ext_resource type="PackedScene" uid="uid://rd2gr4xgwnpc" path="res://assets/characters/Rogue_Hooded.glb" id="2_model"]
+[ext_resource type="PackedScene" path="res://assets/characters/ninja_base.glb" id="2_model"]
 [ext_resource type="Script" path="res://scripts/player/player_input.gd" id="3_input"]
 [ext_resource type="Script" path="res://scripts/movement/movement_controller.gd" id="4_move"]
 [ext_resource type="Script" path="res://scripts/movement/chakra_controller.gd" id="5_chakra"]

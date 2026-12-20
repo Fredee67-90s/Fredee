@@ -11,9 +11,13 @@ extends Node
 ## between them is stride-matched and the feet do not slide. Above the top blend
 ## point the clip is time-scaled instead, which is what sells a ninja sprint.
 
-## Measured by forward kinematics on the planted foot. See tools/measure_stride.py.
-const WALK_CLIP_SPEED := 0.78
-const RUN_CLIP_SPEED := 3.33
+## Measured by forward kinematics on the planted foot, on the source pack's
+## skeleton, then scaled by how much longer our ninja's legs are. The same
+## joint rotations sweep a longer leg further, so the ground speed the clip
+## represents scales with AnimationSource.LEG_SCALE. Getting this wrong is
+## exactly what makes feet slide.
+const WALK_CLIP_SPEED := 0.78 * AnimationSource.LEG_SCALE
+const RUN_CLIP_SPEED := 3.33 * AnimationSource.LEG_SCALE
 
 ## Clips that must loop. The glTF importer leaves everything one-shot, so the
 ## loop mode is set explicitly at load time.
@@ -69,6 +73,13 @@ func setup(tree: AnimationTree, anim_player: AnimationPlayer, skeleton: Skeleton
 
 	_force_loop_modes(anim_player)
 
+	# Bone track paths are relative to the model root, not to the AnimationTree's
+	# parent, so root_node has to be aimed at the model or nothing resolves and
+	# the character sits in bind pose.
+	var track_root := anim_player.get_node_or_null(anim_player.root_node)
+	if track_root == null:
+		track_root = anim_player.get_parent()
+	tree.root_node = tree.get_path_to(track_root)
 	tree.anim_player = tree.get_path_to(anim_player)
 	tree.tree_root = _build_graph()
 	tree.active = true

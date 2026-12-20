@@ -102,6 +102,22 @@ static func _skeleton_prefix(anim_player: AnimationPlayer) -> String:
 	return ""
 
 
+## Rebuilds each skinned mesh's bind matrices from the skeleton's own rest.
+##
+## Our generated model writes its own inverseBindMatrices, and any disagreement
+## between those and the imported rest leaves limbs stuck at their bind
+## orientation while the rest of the body animates. The mesh is authored in
+## rest-global space, so deriving the skin from the rest pose is exactly right
+## and removes the chance of a mismatch.
+static func rebind_skin(skeleton: Skeleton3D) -> void:
+	if skeleton == null:
+		return
+	var skin := skeleton.create_skin_from_rest_transforms()
+	for child in skeleton.get_children():
+		if child is MeshInstance3D:
+			(child as MeshInstance3D).skin = skin
+
+
 ## Swaps every surface onto the cel shader, carrying the pack's albedo texture
 ## over, and hangs an outline pass off it.
 static func apply_toon_shading(model_root: Node, outline_thickness: float = 0.014) -> void:
@@ -112,11 +128,17 @@ static func apply_toon_shading(model_root: Node, outline_thickness: float = 0.01
 		for s in mesh_res.get_surface_count():
 			var source := mesh.get_active_material(s)
 			var albedo: Texture2D = null
+			var tint := Color.WHITE
 			if source is StandardMaterial3D:
 				albedo = (source as StandardMaterial3D).albedo_texture
+				tint = (source as StandardMaterial3D).albedo_color
+			elif source is BaseMaterial3D:
+				tint = (source as BaseMaterial3D).albedo_color
 
 			var toon := ShaderMaterial.new()
 			toon.shader = TOON_SHADER
+			toon.set_shader_parameter("base_tint", tint)
+			toon.set_shader_parameter("use_texture", albedo != null)
 			if albedo:
 				toon.set_shader_parameter("albedo_tex", albedo)
 

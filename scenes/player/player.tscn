@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3 uid="uid://cshinobiplayer01"]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://rd2gr4xgwnpc" path="res://assets/characters/Rogue_Hooded.glb" id="2_model"]
+[ext_resource type="Script" path="res://scripts/player/player_input.gd" id="3_input"]
+[ext_resource type="Script" path="res://scripts/movement/movement_controller.gd" id="4_move"]
+[ext_resource type="Script" path="res://scripts/movement/chakra_controller.gd" id="5_chakra"]
+[ext_resource type="Script" path="res://scripts/animation/player_animator.gd" id="6_anim"]
+[ext_resource type="Script" path="res://scripts/camera/third_person_camera.gd" id="7_cam"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.32
+height = 1.5
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 0.35
+floor_max_angle = 0.872665
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="CharacterModel" parent="VisualRoot" instance=ExtResource("2_model")]
+
+[node name="AnimationTree" type="AnimationTree" parent="VisualRoot"]
+callback_mode_process = 0
+active = false
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+top_level = true
+script = ExtResource("7_cam")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+collision_mask = 1
+spring_length = 4.0
+margin = 0.3
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+current = true
+fov = 72.0
+near = 0.08
+far = 300.0
+
+[node name="PlayerInput" type="Node" parent="."]
+script = ExtResource("3_input")
+
+[node name="MovementController" type="Node" parent="."]
+script = ExtResource("4_move")
+
+[node name="ChakraController" type="Node" parent="."]
+script = ExtResource("5_chakra")
+
+[node name="PlayerAnimator" type="Node" parent="."]
+script = ExtResource("6_anim")

@@ -1,0 +1,920 @@
+[gd_scene load_steps=79 format=3 uid="uid://cshinobiarena01"]
+[ext_resource type="Script" path="res://scripts/environments/training_arena.gd" id="1_arena"]
+
+[sub_resource type="StandardMaterial3D" id="M_ground"]
+albedo_color = Color(0.330, 0.460, 0.260, 1)
+roughness = 0.95
+metallic = 0.00
+
+[sub_resource type="StandardMaterial3D" id="M_stone"]
+albedo_color = Color(0.620, 0.610, 0.580, 1)
+roughness = 0.85
+metallic = 0.00
+
+[sub_resource type="StandardMaterial3D" id="M_plaster"]
+albedo_color = Color(0.850, 0.830, 0.760, 1)
+roughness = 0.80
+metallic = 0.00
+
+[sub_resource type="StandardMaterial3D" id="M_wood"]
+albedo_color = Color(0.450, 0.300, 0.190, 1)
+roughness = 0.88
+metallic = 0.00
+
+[sub_resource type="StandardMaterial3D" id="M_roof"]
+albedo_color = Color(0.220, 0.260, 0.340, 1)
+roughness = 0.65
+metallic = 0.00
+
+[sub_resource type="StandardMaterial3D" id="M_accent"]
+albedo_color = Color(0.720, 0.210, 0.170, 1)
+roughness = 0.70
+metallic = 0.00
+
+[sub_resource type="StandardMaterial3D" id="M_foliage"]
+albedo_color = Color(0.240, 0.450, 0.240, 1)
+roughness = 0.95
+metallic = 0.00
+
+[sub_resource type="StandardMaterial3D" id="M_trunk"]
+albedo_color = Color(0.310, 0.220, 0.150, 1)
+roughness = 0.92
+metallic = 0.00
+
+[sub_resource type="StandardMaterial3D" id="M_mat"]
+albedo_color = Color(0.740, 0.620, 0.400, 1)
+roughness = 0.92
+metallic = 0.00
+
+[sub_resource type="BoxMesh" id="BM_0"]
+size = Vector3(96.000, 2.000, 96.000)
+
+[sub_resource type="BoxShape3D" id="BS_0"]
+size = Vector3(96.000, 2.000, 96.000)
+
+[sub_resource type="BoxMesh" id="BM_1"]
+size = Vector3(26.000, 0.400, 26.000)
+
+[sub_resource type="BoxShape3D" id="BS_1"]
+size = Vector3(26.000, 0.400, 26.000)
+
+[sub_resource type="BoxMesh" id="BM_2"]
+size = Vector3(10.000, 0.120, 10.000)
+
+[sub_resource type="BoxShape3D" id="BS_2"]
+size = Vector3(10.000, 0.120, 10.000)
+
+[sub_resource type="BoxMesh" id="BM_3"]
+size = Vector3(11.000, 6.000, 11.000)
+
+[sub_resource type="BoxShape3D" id="BS_3"]
+size = Vector3(11.000, 6.000, 11.000)
+
+[sub_resource type="BoxMesh" id="BM_4"]
+size = Vector3(11.700, 0.400, 11.700)
+
+[sub_resource type="BoxShape3D" id="BS_4"]
+size = Vector3(11.700, 0.400, 11.700)
+
+[sub_resource type="BoxMesh" id="BM_5"]
+size = Vector3(9.000, 9.000, 9.000)
+
+[sub_resource type="BoxShape3D" id="BS_5"]
+size = Vector3(9.000, 9.000, 9.000)
+
+[sub_resource type="BoxMesh" id="BM_6"]
+size = Vector3(9.700, 0.400, 9.700)
+
+[sub_resource type="BoxShape3D" id="BS_6"]
+size = Vector3(9.700, 0.400, 9.700)
+
+[sub_resource type="BoxMesh" id="BM_7"]
+size = Vector3(13.000, 4.000, 9.000)
+
+[sub_resource type="BoxShape3D" id="BS_7"]
+size = Vector3(13.000, 4.000, 9.000)
+
+[sub_resource type="BoxMesh" id="BM_8"]
+size = Vector3(13.700, 0.400, 9.700)
+
+[sub_resource type="BoxShape3D" id="BS_8"]
+size = Vector3(13.700, 0.400, 9.700)
+
+[sub_resource type="BoxMesh" id="BM_9"]
+size = Vector3(10.000, 12.000, 10.000)
+
+[sub_resource type="BoxShape3D" id="BS_9"]
+size = Vector3(10.000, 12.000, 10.000)
+
+[sub_resource type="BoxMesh" id="BM_10"]
+size = Vector3(10.700, 0.400, 10.700)
+
+[sub_resource type="BoxShape3D" id="BS_10"]
+size = Vector3(10.700, 0.400, 10.700)
+
+[sub_resource type="BoxMesh" id="BM_11"]
+size = Vector3(15.000, 7.000, 7.000)
+
+[sub_resource type="BoxShape3D" id="BS_11"]
+size = Vector3(15.000, 7.000, 7.000)
+
+[sub_resource type="BoxMesh" id="BM_12"]
+size = Vector3(15.700, 0.400, 7.700)
+
+[sub_resource type="BoxShape3D" id="BS_12"]
+size = Vector3(15.700, 0.400, 7.700)
+
+[sub_resource type="BoxMesh" id="BM_13"]
+size = Vector3(12.000, 5.000, 12.000)
+
+[sub_resource type="BoxShape3D" id="BS_13"]
+size = Vector3(12.000, 5.000, 12.000)
+
+[sub_resource type="BoxMesh" id="BM_14"]
+size = Vector3(12.700, 0.400, 12.700)
+
+[sub_resource type="BoxShape3D" id="BS_14"]
+size = Vector3(12.700, 0.400, 12.700)
+
+[sub_resource type="BoxMesh" id="BM_15"]
+size = Vector3(6.000, 17.000, 6.000)
+
+[sub_resource type="BoxShape3D" id="BS_15"]
+size = Vector3(6.000, 17.000, 6.000)
+
+[sub_resource type="BoxMesh" id="BM_16"]
+size = Vector3(6.700, 0.400, 6.700)
+
+[sub_resource type="BoxShape3D" id="BS_16"]
+size = Vector3(6.700, 0.400, 6.700)
+
+[sub_resource type="BoxMesh" id="BM_17"]
+size = Vector3(22.000, 7.000, 0.700)
+
+[sub_resource type="BoxShape3D" id="BS_17"]
+size = Vector3(22.000, 7.000, 0.700)
+
+[sub_resource type="BoxMesh" id="BM_18"]
+size = Vector3(18.000, 6.000, 0.700)
+
+[sub_resource type="BoxShape3D" id="BS_18"]
+size = Vector3(18.000, 6.000, 0.700)
+
+[sub_resource type="BoxMesh" id="BM_19"]
+size = Vector3(16.000, 8.000, 0.700)
+
+[sub_resource type="BoxShape3D" id="BS_19"]
+size = Vector3(16.000, 8.000, 0.700)
+
+[sub_resource type="BoxMesh" id="BM_20"]
+size = Vector3(12.000, 9.000, 0.700)
+
+[sub_resource type="BoxShape3D" id="BS_20"]
+size = Vector3(12.000, 9.000, 0.700)
+
+[sub_resource type="BoxMesh" id="BM_21"]
+size = Vector3(6.000, 0.500, 6.000)
+
+[sub_resource type="BoxShape3D" id="BS_21"]
+size = Vector3(6.000, 0.500, 6.000)
+
+[sub_resource type="BoxMesh" id="BM_22"]
+size = Vector3(5.000, 0.500, 5.000)
+
+[sub_resource type="BoxShape3D" id="BS_22"]
+size = Vector3(5.000, 0.500, 5.000)
+
+[sub_resource type="BoxMesh" id="BM_23"]
+size = Vector3(4.500, 0.500, 4.500)
+
+[sub_resource type="BoxShape3D" id="BS_23"]
+size = Vector3(4.500, 0.500, 4.500)
+
+[sub_resource type="BoxMesh" id="BM_24"]
+size = Vector3(4.000, 0.500, 4.000)
+
+[sub_resource type="BoxShape3D" id="BS_24"]
+size = Vector3(4.000, 0.500, 4.000)
+
+[sub_resource type="BoxMesh" id="BM_25"]
+size = Vector3(5.000, 0.400, 7.500)
+
+[sub_resource type="BoxShape3D" id="BS_25"]
+size = Vector3(5.000, 0.400, 7.500)
+
+[sub_resource type="BoxMesh" id="BM_26"]
+size = Vector3(5.000, 0.400, 8.000)
+
+[sub_resource type="BoxShape3D" id="BS_26"]
+size = Vector3(5.000, 0.400, 8.000)
+
+[sub_resource type="BoxMesh" id="BM_27"]
+size = Vector3(0.450, 2.600, 0.450)
+
+[sub_resource type="BoxShape3D" id="BS_27"]
+size = Vector3(0.450, 2.600, 0.450)
+
+[sub_resource type="BoxMesh" id="BM_28"]
+size = Vector3(0.750, 0.180, 0.750)
+
+[sub_resource type="BoxShape3D" id="BS_28"]
+size = Vector3(0.750, 0.180, 0.750)
+
+[sub_resource type="BoxMesh" id="BM_29"]
+size = Vector3(96.000, 3.000, 1.000)
+
+[sub_resource type="BoxShape3D" id="BS_29"]
+size = Vector3(96.000, 3.000, 1.000)
+
+[sub_resource type="BoxMesh" id="BM_30"]
+size = Vector3(94.000, 3.000, 1.000)
+
+[sub_resource type="BoxShape3D" id="BS_30"]
+size = Vector3(94.000, 3.000, 1.000)
+
+[sub_resource type="CylinderMesh" id="CM_trunk"]
+top_radius = 0.28
+bottom_radius = 0.38
+height = 3.4
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="CS_trunk"]
+radius = 0.38
+height = 3.4
+
+[sub_resource type="SphereMesh" id="SM_canopy"]
+radius = 2.3
+height = 3.6
+radial_segments = 10
+rings = 5
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.25, 0.47, 0.82, 1)
+sky_horizon_color = Color(0.72, 0.84, 0.93, 1)
+sky_curve = 0.18
+ground_bottom_color = Color(0.32, 0.36, 0.33, 1)
+ground_horizon_color = Color(0.72, 0.84, 0.93, 1)
+sun_angle_max = 18.0
+sun_curve = 0.08
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.68, 0.78, 0.92, 1)
+ambient_light_sky_contribution = 0.75
+ambient_light_energy = 0.85
+tonemap_mode = 3
+tonemap_white = 2.0
+glow_enabled = true
+glow_intensity = 0.25
+glow_bloom = 0.05
+glow_hdr_threshold = 1.35
+fog_enabled = true
+fog_light_color = Color(0.74, 0.84, 0.93, 1)
+fog_density = 0.0012
+fog_sky_affect = 0.0
+
+[node name="TrainingArena" type="Node3D"]
+script = ExtResource("1_arena")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.86603, -0.25, 0.43301, 0, 0.86603, 0.5, -0.5, -0.43301, 0.75, 0, 24, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.25
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.5
+directional_shadow_mode = 1
+directional_shadow_max_distance = 70.0
+
+[node name="Solids" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, -1.00000, 0.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Ground"]
+mesh = SubResource("BM_0")
+surface_material_override/0 = SubResource("M_ground")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Ground"]
+shape = SubResource("BS_0")
+
+[node name="Plaza" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.20000, 0.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Plaza"]
+mesh = SubResource("BM_1")
+surface_material_override/0 = SubResource("M_stone")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Plaza"]
+shape = SubResource("BS_1")
+
+[node name="PlazaMat" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.46000, 0.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/PlazaMat"]
+mesh = SubResource("BM_2")
+surface_material_override/0 = SubResource("M_mat")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/PlazaMat"]
+shape = SubResource("BS_2")
+
+[node name="House_NW" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -22.00000, 3.00000, -18.00000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/House_NW"]
+mesh = SubResource("BM_3")
+surface_material_override/0 = SubResource("M_plaster")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/House_NW"]
+shape = SubResource("BS_3")
+
+[node name="House_NW_Roof" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -22.00000, 6.20000, -18.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/House_NW_Roof"]
+mesh = SubResource("BM_4")
+surface_material_override/0 = SubResource("M_roof")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/House_NW_Roof"]
+shape = SubResource("BS_4")
+
+[node name="House_NE" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 21.00000, 4.50000, -20.00000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/House_NE"]
+mesh = SubResource("BM_5")
+surface_material_override/0 = SubResource("M_plaster")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/House_NE"]
+shape = SubResource("BS_5")
+
+[node name="House_NE_Roof" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 21.00000, 9.20000, -20.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/House_NE_Roof"]
+mesh = SubResource("BM_6")
+surface_material_override/0 = SubResource("M_roof")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/House_NE_Roof"]
+shape = SubResource("BS_6")
+
+[node name="House_E" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 25.00000, 2.00000, 9.00000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/House_E"]
+mesh = SubResource("BM_7")
+surface_material_override/0 = SubResource("M_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/House_E"]
+shape = SubResource("BS_7")
+
+[node name="House_E_Roof" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 25.00000, 4.20000, 9.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/House_E_Roof"]
+mesh = SubResource("BM_8")
+surface_material_override/0 = SubResource("M_roof")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/House_E_Roof"]
+shape = SubResource("BS_8")
+
+[node name="House_SW" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -25.00000, 6.00000, 17.00000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/House_SW"]
+mesh = SubResource("BM_9")
+surface_material_override/0 = SubResource("M_plaster")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/House_SW"]
+shape = SubResource("BS_9")
+
+[node name="House_SW_Roof" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -25.00000, 12.20000, 17.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/House_SW_Roof"]
+mesh = SubResource("BM_10")
+surface_material_override/0 = SubResource("M_roof")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/House_SW_Roof"]
+shape = SubResource("BS_10")
+
+[node name="House_N" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 1.00000, 3.50000, -31.00000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/House_N"]
+mesh = SubResource("BM_11")
+surface_material_override/0 = SubResource("M_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/House_N"]
+shape = SubResource("BS_11")
+
+[node name="House_N_Roof" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 1.00000, 7.20000, -31.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/House_N_Roof"]
+mesh = SubResource("BM_12")
+surface_material_override/0 = SubResource("M_roof")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/House_N_Roof"]
+shape = SubResource("BS_12")
+
+[node name="House_S" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -6.00000, 2.50000, 30.00000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/House_S"]
+mesh = SubResource("BM_13")
+surface_material_override/0 = SubResource("M_plaster")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/House_S"]
+shape = SubResource("BS_13")
+
+[node name="House_S_Roof" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -6.00000, 5.20000, 30.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/House_S_Roof"]
+mesh = SubResource("BM_14")
+surface_material_override/0 = SubResource("M_roof")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/House_S_Roof"]
+shape = SubResource("BS_14")
+
+[node name="Tower" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -13.00000, 8.50000, -3.00000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Tower"]
+mesh = SubResource("BM_15")
+surface_material_override/0 = SubResource("M_stone")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Tower"]
+shape = SubResource("BS_15")
+
+[node name="Tower_Roof" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -13.00000, 17.20000, -3.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Tower_Roof"]
+mesh = SubResource("BM_16")
+surface_material_override/0 = SubResource("M_roof")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Tower_Roof"]
+shape = SubResource("BS_16")
+
+[node name="RunWall_A" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 6.00000, 3.50000, 20.00000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/RunWall_A"]
+mesh = SubResource("BM_17")
+surface_material_override/0 = SubResource("M_plaster")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/RunWall_A"]
+shape = SubResource("BS_17")
+
+[node name="RunWall_B" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(0.00000, 0.00000, -1.00000, 0.00000, 1.00000, 0.00000, 1.00000, 0.00000, 0.00000, 14.00000, 3.00000, -8.00000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/RunWall_B"]
+mesh = SubResource("BM_18")
+surface_material_override/0 = SubResource("M_plaster")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/RunWall_B"]
+shape = SubResource("BS_18")
+
+[node name="RunWall_C" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -9.00000, 4.00000, -24.00000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/RunWall_C"]
+mesh = SubResource("BM_19")
+surface_material_override/0 = SubResource("M_stone")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/RunWall_C"]
+shape = SubResource("BS_19")
+
+[node name="ChasmWall_L" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(0.00000, 0.00000, -1.00000, 0.00000, 1.00000, 0.00000, 1.00000, 0.00000, 0.00000, -3.40000, 4.50000, -40.00000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/ChasmWall_L"]
+mesh = SubResource("BM_20")
+surface_material_override/0 = SubResource("M_stone")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/ChasmWall_L"]
+shape = SubResource("BS_20")
+
+[node name="ChasmWall_R" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(0.00000, 0.00000, -1.00000, 0.00000, 1.00000, 0.00000, 1.00000, 0.00000, 0.00000, 3.40000, 4.50000, -40.00000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/ChasmWall_R"]
+mesh = SubResource("BM_20")
+surface_material_override/0 = SubResource("M_stone")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/ChasmWall_R"]
+shape = SubResource("BS_20")
+
+[node name="Plat_A" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 11.00000, 3.40000, 15.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Plat_A"]
+mesh = SubResource("BM_21")
+surface_material_override/0 = SubResource("M_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Plat_A"]
+shape = SubResource("BS_21")
+
+[node name="Plat_B" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 17.00000, 6.20000, 19.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Plat_B"]
+mesh = SubResource("BM_22")
+surface_material_override/0 = SubResource("M_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Plat_B"]
+shape = SubResource("BS_22")
+
+[node name="Plat_C" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -11.00000, 4.60000, -11.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Plat_C"]
+mesh = SubResource("BM_21")
+surface_material_override/0 = SubResource("M_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Plat_C"]
+shape = SubResource("BS_21")
+
+[node name="Plat_D" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -4.00000, 7.40000, -17.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Plat_D"]
+mesh = SubResource("BM_23")
+surface_material_override/0 = SubResource("M_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Plat_D"]
+shape = SubResource("BS_23")
+
+[node name="Plat_E" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 8.00000, 9.00000, -22.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Plat_E"]
+mesh = SubResource("BM_22")
+surface_material_override/0 = SubResource("M_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Plat_E"]
+shape = SubResource("BS_22")
+
+[node name="Plat_F" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 16.00000, 9.40000, -14.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Plat_F"]
+mesh = SubResource("BM_24")
+surface_material_override/0 = SubResource("M_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Plat_F"]
+shape = SubResource("BS_24")
+
+[node name="Ramp_Plaza" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 0.92718, -0.37461, 0.00000, 0.37461, 0.92718, 14.20000, 1.55000, 3.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Ramp_Plaza"]
+mesh = SubResource("BM_25")
+surface_material_override/0 = SubResource("M_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Ramp_Plaza"]
+shape = SubResource("BS_25")
+
+[node name="Ramp_North" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(0.00000, 0.00000, -1.00000, -0.40674, 0.91355, -0.00000, 0.91355, 0.40674, 0.00000, -17.00000, 1.70000, -24.50000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Ramp_North"]
+mesh = SubResource("BM_26")
+surface_material_override/0 = SubResource("M_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Ramp_North"]
+shape = SubResource("BS_26")
+
+[node name="Post_1" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -7.00000, 1.50000, -7.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Post_1"]
+mesh = SubResource("BM_27")
+surface_material_override/0 = SubResource("M_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Post_1"]
+shape = SubResource("BS_27")
+
+[node name="PostTop_1" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -7.00000, 2.89000, -7.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/PostTop_1"]
+mesh = SubResource("BM_28")
+surface_material_override/0 = SubResource("M_accent")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/PostTop_1"]
+shape = SubResource("BS_28")
+
+[node name="Post_2" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 7.00000, 1.50000, -7.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Post_2"]
+mesh = SubResource("BM_27")
+surface_material_override/0 = SubResource("M_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Post_2"]
+shape = SubResource("BS_27")
+
+[node name="PostTop_2" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 7.00000, 2.89000, -7.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/PostTop_2"]
+mesh = SubResource("BM_28")
+surface_material_override/0 = SubResource("M_accent")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/PostTop_2"]
+shape = SubResource("BS_28")
+
+[node name="Post_3" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -7.00000, 1.50000, 7.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Post_3"]
+mesh = SubResource("BM_27")
+surface_material_override/0 = SubResource("M_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Post_3"]
+shape = SubResource("BS_27")
+
+[node name="PostTop_3" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, -7.00000, 2.89000, 7.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/PostTop_3"]
+mesh = SubResource("BM_28")
+surface_material_override/0 = SubResource("M_accent")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/PostTop_3"]
+shape = SubResource("BS_28")
+
+[node name="Post_4" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 7.00000, 1.50000, 7.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Post_4"]
+mesh = SubResource("BM_27")
+surface_material_override/0 = SubResource("M_wood")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Post_4"]
+shape = SubResource("BS_27")
+
+[node name="PostTop_4" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 7.00000, 2.89000, 7.00000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/PostTop_4"]
+mesh = SubResource("BM_28")
+surface_material_override/0 = SubResource("M_accent")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/PostTop_4"]
+shape = SubResource("BS_28")
+
+[node name="Bound_N" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 1.50000, -47.50000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Bound_N"]
+mesh = SubResource("BM_29")
+surface_material_override/0 = SubResource("M_stone")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Bound_N"]
+shape = SubResource("BS_29")
+
+[node name="Bound_S" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 0.00000, 0.00000, 1.00000, 0.00000, 1.50000, 47.50000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Bound_S"]
+mesh = SubResource("BM_29")
+surface_material_override/0 = SubResource("M_stone")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Bound_S"]
+shape = SubResource("BS_29")
+
+[node name="Bound_W" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(0.00000, 0.00000, -1.00000, 0.00000, 1.00000, 0.00000, 1.00000, 0.00000, 0.00000, -47.50000, 1.50000, 0.00000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Bound_W"]
+mesh = SubResource("BM_30")
+surface_material_override/0 = SubResource("M_stone")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Bound_W"]
+shape = SubResource("BS_30")
+
+[node name="Bound_E" type="StaticBody3D" parent="Solids"]
+transform = Transform3D(0.00000, 0.00000, -1.00000, 0.00000, 1.00000, 0.00000, 1.00000, 0.00000, 0.00000, 47.50000, 1.50000, 0.00000)
+collision_layer = 5
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Solids/Bound_E"]
+mesh = SubResource("BM_30")
+surface_material_override/0 = SubResource("M_stone")
+
+[node name="Shape" type="CollisionShape3D" parent="Solids/Bound_E"]
+shape = SubResource("BS_30")
+
+[node name="Trees" type="Node3D" parent="."]
+
+[node name="Tree_1" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.00, 1.7, -5.00)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Trunk" type="MeshInstance3D" parent="Trees/Tree_1"]
+mesh = SubResource("CM_trunk")
+surface_material_override/0 = SubResource("M_trunk")
+
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree_1"]
+shape = SubResource("CS_trunk")
+
+[node name="Canopy" type="MeshInstance3D" parent="Trees/Tree_1"]
+transform = Transform3D(1.15, 0, 0, 0, 1, 0, 0, 0, 1.15, 0, 2.6, 0)
+mesh = SubResource("SM_canopy")
+surface_material_override/0 = SubResource("M_foliage")
+
+[node name="Tree_2" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.00, 1.7, -4.00)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Trunk" type="MeshInstance3D" parent="Trees/Tree_2"]
+mesh = SubResource("CM_trunk")
+surface_material_override/0 = SubResource("M_trunk")
+
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree_2"]
+shape = SubResource("CS_trunk")
+
+[node name="Canopy" type="MeshInstance3D" parent="Trees/Tree_2"]
+transform = Transform3D(1.15, 0, 0, 0, 1, 0, 0, 0, 1.15, 0, 2.6, 0)
+mesh = SubResource("SM_canopy")
+surface_material_override/0 = SubResource("M_foliage")
+
+[node name="Tree_3" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.00, 1.7, 33.00)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Trunk" type="MeshInstance3D" parent="Trees/Tree_3"]
+mesh = SubResource("CM_trunk")
+surface_material_override/0 = SubResource("M_trunk")
+
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree_3"]
+shape = SubResource("CS_trunk")
+
+[node name="Canopy" type="MeshInstance3D" parent="Trees/Tree_3"]
+transform = Transform3D(1.15, 0, 0, 0, 1, 0, 0, 0, 1.15, 0, 2.6, 0)
+mesh = SubResource("SM_canopy")
+surface_material_override/0 = SubResource("M_foliage")
+
+[node name="Tree_4" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.00, 1.7, 28.00)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Trunk" type="MeshInstance3D" parent="Trees/Tree_4"]
+mesh = SubResource("CM_trunk")
+surface_material_override/0 = SubResource("M_trunk")
+
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree_4"]
+shape = SubResource("CS_trunk")
+
+[node name="Canopy" type="MeshInstance3D" parent="Trees/Tree_4"]
+transform = Transform3D(1.15, 0, 0, 0, 1, 0, 0, 0, 1.15, 0, 2.6, 0)
+mesh = SubResource("SM_canopy")
+surface_material_override/0 = SubResource("M_foliage")
+
+[node name="Tree_5" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.00, 1.7, 33.00)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Trunk" type="MeshInstance3D" parent="Trees/Tree_5"]
+mesh = SubResource("CM_trunk")
+surface_material_override/0 = SubResource("M_trunk")
+
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree_5"]
+shape = SubResource("CS_trunk")
+
+[node name="Canopy" type="MeshInstance3D" parent="Trees/Tree_5"]
+transform = Transform3D(1.15, 0, 0, 0, 1, 0, 0, 0, 1.15, 0, 2.6, 0)
+mesh = SubResource("SM_canopy")
+surface_material_override/0 = SubResource("M_foliage")
+
+[node name="Tree_6" type="StaticBody3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.00, 1.7, -33.00)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Trunk" type="MeshInstance3D" parent="Trees/Tree_6"]
+mesh = SubResource("CM_trunk")
+surface_material_override/0 = SubResource("M_trunk")
+
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree_6"]
+shape = SubResource("CS_trunk")
+
+[node name="Canopy" type="MeshInstance3D" parent="Trees/Tree_6"]
+transform = Transform3D(1.15, 0, 0, 0, 1, 0, 0, 0, 1.15, 0, 2.6, 0)
+mesh = SubResource("SM_canopy")
+surface_material_override/0 = SubResource("M_foliage")
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="Spawn_1" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00, 1.20, 8.00)
+
+[node name="Spawn_2" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.00, 13.40, 17.00)
+
+[node name="Spawn_3" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.00, 4.20, 15.00)
+
+[node name="Spawn_4" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00, 1.20, -8.00)

@@ -1,0 +1,187 @@
+[gd_scene load_steps=9 format=3 uid="uid://cshinobihud01"]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/camera_touch_area.gd" id="2_cam"]
+[ext_resource type="Script" path="res://scripts/ui/virtual_joystick.gd" id="3_stick"]
+[ext_resource type="Script" path="res://scripts/ui/touch_button.gd" id="4_btn"]
+
+[sub_resource type="StyleBoxFlat" id="SB_bar_bg"]
+bg_color = Color(0.04, 0.05, 0.09, 0.55)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.25)
+
+[sub_resource type="StyleBoxFlat" id="SB_bar_fill"]
+bg_color = Color(0.26, 0.72, 0.98, 0.9)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="LabelSettings" id="LS_toast"]
+font_size = 26
+outline_size = 6
+outline_color = Color(0, 0, 0, 0.75)
+
+[sub_resource type="LabelSettings" id="LS_debug"]
+font_size = 17
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.8)
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="CameraArea" type="Control" parent="."]
+anchors_preset = 0
+anchor_left = 0.4
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("2_cam")
+
+[node name="Joystick" type="Control" parent="."]
+anchors_preset = 0
+anchor_top = 0.18
+anchor_right = 0.4
+anchor_bottom = 1.0
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("3_stick")
+
+[node name="Buttons" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="JumpButton" type="Control" parent="Buttons"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -188.0
+offset_top = -188.0
+offset_right = -48.0
+offset_bottom = -48.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 0
+script = ExtResource("4_btn")
+label_text = "JUMP"
+radius = 64.0
+accent = Color(0.35, 0.78, 0.45, 1)
+
+[node name="SprintButton" type="Control" parent="Buttons"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -328.0
+offset_top = -148.0
+offset_right = -208.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 0
+script = ExtResource("4_btn")
+label_text = "RUN"
+radius = 54.0
+accent = Color(0.98, 0.72, 0.25, 1)
+
+[node name="DashButton" type="Control" parent="Buttons"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -178.0
+offset_top = -316.0
+offset_right = -58.0
+offset_bottom = -196.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 0
+script = ExtResource("4_btn")
+label_text = "DASH"
+radius = 54.0
+accent = Color(0.42, 0.6, 0.98, 1)
+
+[node name="ChakraJumpButton" type="Control" parent="Buttons"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -318.0
+offset_top = -280.0
+offset_right = -198.0
+offset_bottom = -160.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 0
+script = ExtResource("4_btn")
+label_text = "RISE"
+radius = 54.0
+accent = Color(0.75, 0.45, 0.98, 1)
+
+[node name="Readouts" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ChakraBar" type="ProgressBar" parent="Readouts"]
+anchors_preset = 0
+offset_left = 32.0
+offset_top = 28.0
+offset_right = 302.0
+offset_bottom = 50.0
+theme_override_styles/background = SubResource("SB_bar_bg")
+theme_override_styles/fill = SubResource("SB_bar_fill")
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="ChakraLabel" type="Label" parent="Readouts"]
+anchors_preset = 0
+offset_left = 32.0
+offset_top = 52.0
+offset_right = 232.0
+offset_bottom = 74.0
+text = "CHAKRA"
+label_settings = SubResource("LS_debug")
+
+[node name="Toast" type="Label" parent="Readouts"]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.16
+anchor_right = 0.5
+offset_left = -320.0
+offset_right = 320.0
+offset_bottom = 40.0
+grow_horizontal = 2
+horizontal_alignment = 1
+label_settings = SubResource("LS_toast")
+
+[node name="DebugLabel" type="Label" parent="Readouts"]
+anchors_preset = 0
+offset_left = 32.0
+offset_top = 90.0
+offset_right = 332.0
+offset_bottom = 260.0
+visible = false
+label_settings = SubResource("LS_debug")

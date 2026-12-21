@@ -8,10 +8,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw, ImageFont
 
 from designs import ALL
+from rig_spec import ART_SCALE
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-CELL = (330, 470)
-GROUND = 408.0
+S = ART_SCALE                      # figures composite in texture pixels
+CELL = (int(330 * S), int(470 * S))
+GROUND = 408.0 * S
 BG = (22, 24, 33, 255)
 
 
@@ -54,11 +56,13 @@ def polar(origin, angle_deg, length):
 
 
 def draw_figure(canvas, fig: Figure, cx: float, ground: float):
-    m, J, B = fig.m, fig.m["joints"], fig.m["bones"]
+    m = fig.m
+    J = {k: v * S for k, v in m["joints"].items()}
+    B = {k: {"length": v["length"] * S} for k, v in m["bones"].items()}
     far = tuple(m["far_side_tint"])[:3]
     hip_y, waist_y = ground - J["hip"], ground - J["waist"]
     sh_y, head_y = ground - J["shoulder"], ground - J["head_base"]
-    sx, hx = m["shoulder_x"], m["hip_x"]
+    sx, hx = m["shoulder_x"] * S, m["hip_x"] * S
 
     def leg(hip, a_hip, a_knee, tint):
         knee = polar(hip, a_hip, B["thigh"]["length"])
@@ -74,22 +78,22 @@ def draw_figure(canvas, fig: Figure, cx: float, ground: float):
         fig.place(canvas, "body/forearm", elbow, a_sh + a_el, tint)
         fig.place(canvas, "body/hand", wrist, a_sh + a_el, tint)
 
-    fig.place(canvas, "outfit/coat_tail", (cx, hip_y - 6))
-    fig.place(canvas, "hair/hair_back", (cx + 2, head_y))
+    fig.place(canvas, "outfit/coat_tail", (cx, hip_y - 6 * S))
+    fig.place(canvas, "hair/hair_back", (cx + 2 * S, head_y))
     leg((cx - hx, hip_y), 6.0, -8.0, far)
     arm((cx - sx, sh_y), -8.0, -16.0, far)
     fig.place(canvas, "gear/pauldron", (cx - sx, sh_y), -8.0, far)
     fig.place(canvas, "body/hips", (cx, hip_y))
     fig.place(canvas, "body/torso", (cx, waist_y))
-    tip, ang = (cx - 6, sh_y - 8), 12.0
+    tip, ang = (cx - 6 * S, sh_y - 8 * S), 12.0
     for i in range(1, 4):
         fig.place(canvas, f"outfit/scarf_{i}", tip, ang)
-        tip = polar(tip, ang, 24.0)
+        tip = polar(tip, ang, 24.0 * S)
         ang += 15.0
     leg((cx + hx, hip_y), -5.0, -6.0, None)
-    fig.place(canvas, "body/head", (cx + 1, head_y))
-    fig.place(canvas, "hair/hair_front", (cx + 1, head_y))
-    fig.place(canvas, "gear/head_gear", (cx + 1, head_y))
+    fig.place(canvas, "body/head", (cx + 1 * S, head_y))
+    fig.place(canvas, "hair/hair_front", (cx + 1 * S, head_y))
+    fig.place(canvas, "gear/head_gear", (cx + 1 * S, head_y))
     arm((cx + sx, sh_y), 7.0, -14.0, None)
     fig.place(canvas, "gear/pauldron", (cx + sx, sh_y), 7.0, None)
 
@@ -105,15 +109,15 @@ def main():
     n = len(ALL)
     sheet = Image.new("RGBA", (CELL[0] * n, CELL[1]), BG)
     d = ImageDraw.Draw(sheet)
-    f_title, f_body = font(21), font(14)
+    f_title, f_body = font(int(21 * S)), font(int(14 * S))
     for i, design in enumerate(ALL):
         x0 = i * CELL[0]
         if i % 2 == 1:
             d.rectangle([x0, 0, x0 + CELL[0] - 1, CELL[1]], fill=(27, 30, 40, 255))
-        d.line([(x0 + 18, GROUND), (x0 + CELL[0] - 18, GROUND)],
+        d.line([(x0 + 18 * S, GROUND), (x0 + CELL[0] - 18 * S, GROUND)],
                fill=(60, 66, 82, 255), width=2)
         draw_figure(sheet, Figure(design.id), x0 + CELL[0] / 2, GROUND)
-        d.text((x0 + 20, 20), f"{chr(65+i)}.  {design.name}",
+        d.text((x0 + 20 * S, 20 * S), f"{chr(65+i)}.  {design.name}",
                font=f_title, fill=(238, 240, 246, 255))
         words, line, lines = design.blurb.split(), "", []
         for w in words:
@@ -123,12 +127,12 @@ def main():
                 line = (line + " " + w).strip()
         lines.append(line)
         for j, ln in enumerate(lines):
-            d.text((x0 + 20, 48 + j * 17), ln, font=f_body, fill=(150, 158, 176, 255))
+            d.text((x0 + 20 * S, 48 * S + j * 17 * S), ln, font=f_body, fill=(150, 158, 176, 255))
         h = Figure(design.id).m["joints"]["head_top"]
-        d.text((x0 + 20, CELL[1] - 30), f"{h:.0f}px tall", font=f_body,
+        d.text((x0 + 20 * S, CELL[1] - 30 * S), f"{h:.0f}px tall", font=f_body,
                fill=(120, 128, 146, 255))
     out = os.path.join(ROOT, "build", "design_options.png")
-    sheet.resize((sheet.width * 2, sheet.height * 2), Image.LANCZOS).save(out)
+    sheet.save(out)
     print("wrote", out)
 
 

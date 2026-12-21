@@ -22,18 +22,18 @@ from rig_spec import PALETTE as BASE_PALETTE
 BASE_PROPORTIONS = {
     "ankle": 14.0,
     "shin": 62.0,
-    "thigh": 66.0,
-    "pelvis": 16.0,
-    "torso": 86.0,
-    "neck": 12.0,
+    "thigh": 64.0,
+    "pelvis": 17.0,
+    "torso": 84.0,
+    "neck": 9.0,          # short and thick; the long thin neck read as a mast
     "head_h": 60.0,
-    "head_w": 46.0,
-    "shoulder_x": 26.0,
-    "hip_x": 17.0,
+    "head_w": 48.0,       # rounder cranium, shorter jaw
+    "shoulder_x": 34.0,   # ~1.4 head-widths across; 1.1 looked weedy
+    "hip_x": 18.0,
     "bulk": 1.0,
-    "upper_arm": 58.0,
-    "forearm": 52.0,
-    "hand": 19.0,
+    "upper_arm": 54.0,
+    "forearm": 48.0,
+    "hand": 18.0,
 }
 
 
@@ -65,7 +65,7 @@ EMBERVEIL = Design(
     id="emberveil",
     name="Emberveil",
     blurb="Open jacket, trailing neck scarf. Cool slate with one ember accent.",
-    proportions={"head_h": 64.0, "head_w": 49.0},
+    proportions={},
     palette={},
     outfit={"torso": "open_jacket", "sleeves": "full", "neck": "scarf",
             "legs": "wrapped", "feet": "sandal", "head_gear": "headband",
@@ -77,8 +77,8 @@ ASHENHOOD = Design(
     id="ashenhood",
     name="Ashen Hood",
     blurb="Hooded cloak over a wrapped tunic. Charcoal with pale jade.",
-    proportions={"shin": 68.0, "thigh": 72.0, "torso": 90.0, "head_h": 58.0,
-                 "head_w": 45.0, "bulk": 0.90, "shoulder_x": 25.0},
+    proportions={"shin": 66.0, "thigh": 68.0, "torso": 88.0, "head_h": 58.0,
+                 "head_w": 46.0, "bulk": 0.92, "shoulder_x": 32.0},
     palette={
         "jacket": (48, 50, 56, 255), "jacket_shade": (33, 35, 41, 255),
         "jacket_light": (68, 71, 79, 255),
@@ -100,9 +100,9 @@ STORMPLATE = Design(
     id="stormplate",
     name="Stormplate",
     blurb="Plated flak vest, bare arms, guarded shins. Deep teal and brass.",
-    proportions={"shin": 56.0, "thigh": 60.0, "torso": 84.0, "head_h": 64.0,
-                 "head_w": 50.0, "bulk": 1.20, "shoulder_x": 30.0,
-                 "hip_x": 19.0, "upper_arm": 55.0, "forearm": 50.0},
+    proportions={"shin": 58.0, "thigh": 60.0, "torso": 82.0, "head_h": 62.0,
+                 "head_w": 51.0, "bulk": 1.18, "shoulder_x": 39.0,
+                 "hip_x": 20.0, "upper_arm": 52.0, "forearm": 46.0},
     palette={
         "jacket": (34, 66, 72, 255), "jacket_shade": (22, 47, 53, 255),
         "jacket_light": (52, 90, 97, 255),
@@ -124,8 +124,8 @@ DUSKRUNNER = Design(
     id="duskrunner",
     name="Duskrunner",
     blurb="Long open coat, sleeveless, high collar. Near-black with crimson.",
-    proportions={"shin": 70.0, "thigh": 74.0, "torso": 88.0, "head_h": 56.0,
-                 "head_w": 44.0, "bulk": 0.88, "shoulder_x": 26.0},
+    proportions={"shin": 68.0, "thigh": 70.0, "torso": 86.0, "head_h": 57.0,
+                 "head_w": 46.0, "bulk": 0.90, "shoulder_x": 33.0},
     palette={
         "jacket": (30, 29, 36, 255), "jacket_shade": (19, 18, 24, 255),
         "jacket_light": (49, 47, 58, 255),
@@ -162,11 +162,11 @@ def derive_metrics(design: Design) -> dict:
     joints["head_base"] = joints["shoulder"] + p["neck"]
     joints["head_top"] = joints["head_base"] + p["head_h"]
     bones = {
-        "upper_arm": (p["upper_arm"], 11.0 * b, 9.0 * b),
-        "forearm": (p["forearm"], 9.5 * b, 7.0 * b),
-        "hand": (p["hand"], 8.2 * b, 6.2 * b),
-        "thigh": (p["thigh"], 17.0 * b, 12.0 * b),
-        "shin": (p["shin"], 12.0 * b, 8.5 * b),
+        "upper_arm": (p["upper_arm"], 12.0 * b, 9.5 * b),
+        "forearm": (p["forearm"], 10.5 * b, 7.0 * b),
+        "hand": (p["hand"], 8.6 * b, 6.4 * b),
+        "thigh": (p["thigh"], 18.5 * b, 12.5 * b),
+        "shin": (p["shin"], 13.0 * b, 8.2 * b),
     }
     return {
         "joints": joints,
@@ -175,7 +175,7 @@ def derive_metrics(design: Design) -> dict:
         "hip_x": p["hip_x"],
         "bulk": b,
         "head": {"height": p["head_h"], "width": p["head_w"]},
-        "torso": {"length": p["torso"], "waist_r": 21.0 * b, "chest_r": 30.0 * b},
-        "pelvis": {"length": p["pelvis"], "top_r": 21.0 * b, "bottom_r": 19.0 * b},
+        "torso": {"length": p["torso"], "waist_r": 22.0 * b, "chest_r": 34.0 * b},
+        "pelvis": {"length": p["pelvis"], "top_r": 22.0 * b, "bottom_r": 20.0 * b},
         "foot": {"toe": 30.0 * b, "heel": 11.0 * b, "height": 14.0},
     }

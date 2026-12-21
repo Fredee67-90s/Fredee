@@ -92,5 +92,9 @@ PALETTE = {
 # two reads, and depth stays readable at any animation pose.
 FAR_SIDE_TINT = (0.60, 0.63, 0.72, 1.0)
 
-OUTLINE_WIDTH = 2.6
+OUTLINE_WIDTH = 2.1
 SUPERSAMPLE = 4
+
+# Textures render at 2x design pixels so edges stay crisp on HD phone panels.
+# The engine divides by this, so rig maths stays in design pixels throughout.
+ART_SCALE = 2.0

@@ -1,0 +1,20 @@
+# Godot 4
+.godot/
+/android/
+export_presets.cfg
+*.translation
+
+# Build output
+/build/*.apk
+/build/*.aab
+/build/*.zip
+
+# Tooling
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
+/build/

@@ -421,10 +421,14 @@ def render_group(shapes, size, origin, scale, body, shade, close_px=3.0):
     return img, mask
 
 
-def render_figure(pose, width=360, height=400, scale_out=2.0):
+def render_figure(pose, width=360, height=400, scale_out=2.0, ground=None,
+                  origin_x=None):
     far, near, hair, details = build_groups(pose)
     scale = SS * scale_out
-    origin = (width * 0.5 / scale_out, height - 24.0)
+    root = pose.get("root", (0.0, 0.0))
+    ox = width * 0.5 if origin_x is None else origin_x
+    oy = (height - 24.0) if ground is None else ground
+    origin = (ox + root[0], oy + root[1])
     size = (int(width * scale_out * SS), int(height * scale_out * SS))
 
     canvas = Image.new("RGBA", size, (0, 0, 0, 0))

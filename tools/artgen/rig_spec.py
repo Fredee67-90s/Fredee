@@ -91,6 +91,9 @@ PALETTE = {
 # Far-side limbs are tinted down at runtime rather than redrawn: one texture,
 # two reads, and depth stays readable at any animation pose.
 FAR_SIDE_TINT = (0.60, 0.63, 0.72, 1.0)
+# Near-side limbs lift a touch so a dark sleeve does not vanish into a dark
+# torso. Two modulate values, no extra textures, and depth stays readable.
+NEAR_SIDE_TINT = (1.09, 1.07, 1.04, 1.0)
 
 OUTLINE_WIDTH = 2.1
 SUPERSAMPLE = 4

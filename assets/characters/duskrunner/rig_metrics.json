@@ -39,14 +39,20 @@
   "joints": {
     "ankle": 14.0,
     "chest": 223.18,
-    "head_base": 264.0,
-    "head_top": 321.0,
+    "head_base": 260.0,
+    "head_top": 317.0,
     "hip": 152.0,
     "knee": 82.0,
-    "neck": 260.85,
+    "neck": 258.25,
     "shoulder": 255.0,
     "waist": 169.0
   },
+  "near_side_tint": [
+    1.09,
+    1.07,
+    1.04,
+    1.0
+  ],
   "outfit": {
     "feet": "boot",
     "hair": "long_tied",
@@ -71,11 +77,11 @@
     "body/forearm": {
       "pivot": [
         35.4,
-        33.911
+        33.1
       ],
       "size": [
         70,
-        163
+        162
       ],
       "texture": "res://assets/characters/duskrunner/body/forearm.png"
     },
@@ -92,23 +98,23 @@
     },
     "body/head": {
       "pivot": [
-        66.2,
-        139.9
+        67.12,
+        134.2
       ],
       "size": [
-        133,
-        187
+        134,
+        158
       ],
       "texture": "res://assets/characters/duskrunner/body/head.png"
     },
     "body/hips": {
       "pivot": [
-        55.8,
+        56.2,
         50.2
       ],
       "size": [
         126,
-        70
+        76
       ],
       "texture": "res://assets/characters/duskrunner/body/hips.png"
     },
@@ -158,23 +164,23 @@
     },
     "hair/hair_back": {
       "pivot": [
-        91.5,
-        147.88
+        84.6,
+        143.32
       ],
       "size": [
-        160,
-        223
+        152,
+        221
       ],
       "texture": "res://assets/characters/duskrunner/hair/hair_back.png"
     },
     "hair/hair_front": {
       "pivot": [
-        65.28,
-        150.16
+        66.2,
+        143.32
       ],
       "size": [
-        131,
-        113
+        132,
+        97
       ],
       "texture": "res://assets/characters/duskrunner/hair/hair_front.png"
     },
@@ -184,7 +190,7 @@
         24.2
       ],
       "size": [
-        130,
+        132,
         206
       ],
       "texture": "res://assets/characters/duskrunner/outfit/coat_tail.png"

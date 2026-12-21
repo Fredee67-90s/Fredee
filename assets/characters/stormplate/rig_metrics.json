@@ -39,14 +39,20 @@
   "joints": {
     "ankle": 14.0,
     "chest": 200.66,
-    "head_base": 240.0,
-    "head_top": 302.0,
+    "head_base": 236.0,
+    "head_top": 298.0,
     "hip": 132.0,
     "knee": 72.0,
-    "neck": 236.85,
+    "neck": 234.25,
     "shoulder": 231.0,
     "waist": 149.0
   },
+  "near_side_tint": [
+    1.09,
+    1.07,
+    1.04,
+    1.0
+  ],
   "outfit": {
     "feet": "sandal",
     "hair": "spiky",
@@ -71,11 +77,11 @@
     "body/forearm": {
       "pivot": [
         41.28,
-        39.732
+        38.98
       ],
       "size": [
         81,
-        171
+        170
       ],
       "texture": "res://assets/characters/stormplate/body/forearm.png"
     },
@@ -92,12 +98,12 @@
     },
     "body/head": {
       "pivot": [
-        71.2,
-        150.4
+        72.22,
+        144.2
       ],
       "size": [
-        143,
-        203
+        144,
+        172
       ],
       "texture": "res://assets/characters/stormplate/body/head.png"
     },
@@ -108,7 +114,7 @@
       ],
       "size": [
         142,
-        70
+        76
       ],
       "texture": "res://assets/characters/stormplate/body/hips.png"
     },
@@ -137,11 +143,11 @@
     "body/torso": {
       "pivot": [
         102.44,
-        184.2
+        202.2
       ],
       "size": [
         205,
-        206
+        224
       ],
       "texture": "res://assets/characters/stormplate/body/torso.png"
     },
@@ -159,7 +165,7 @@
     "gear/head_gear": {
       "pivot": [
         115.06,
-        125.48
+        123.0
       ],
       "size": [
         187,
@@ -180,23 +186,23 @@
     },
     "hair/hair_back": {
       "pivot": [
-        97.72,
-        166.52
+        84.46,
+        159.08
       ],
       "size": [
-        170,
-        152
+        156,
+        147
       ],
       "texture": "res://assets/characters/stormplate/hair/hair_back.png"
     },
     "hair/hair_front": {
       "pivot": [
-        70.18,
-        161.56
+        71.2,
+        154.12
       ],
       "size": [
-        141,
-        120
+        142,
+        102
       ],
       "texture": "res://assets/characters/stormplate/hair/hair_front.png"
     }

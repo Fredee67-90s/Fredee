@@ -39,14 +39,20 @@
   "joints": {
     "ankle": 14.0,
     "chest": 220.44,
-    "head_base": 262.0,
-    "head_top": 320.0,
+    "head_base": 258.0,
+    "head_top": 316.0,
     "hip": 148.0,
     "knee": 80.0,
-    "neck": 258.85,
+    "neck": 256.25,
     "shoulder": 253.0,
     "waist": 165.0
   },
+  "near_side_tint": [
+    1.09,
+    1.07,
+    1.04,
+    1.0
+  ],
   "outfit": {
     "feet": "boot",
     "hair": "flat",
@@ -71,11 +77,11 @@
     "body/forearm": {
       "pivot": [
         35.82,
-        34.327
+        33.52
       ],
       "size": [
         70,
-        164
+        163
       ],
       "texture": "res://assets/characters/ashenhood/body/forearm.png"
     },
@@ -92,23 +98,23 @@
     },
     "body/head": {
       "pivot": [
-        66.2,
-        142.0
+        67.12,
+        136.2
       ],
       "size": [
-        133,
-        190
+        134,
+        161
       ],
       "texture": "res://assets/characters/ashenhood/body/head.png"
     },
     "body/hips": {
       "pivot": [
-        56.68,
+        57.0,
         50.2
       ],
       "size": [
         127,
-        70
+        76
       ],
       "texture": "res://assets/characters/ashenhood/body/hips.png"
     },
@@ -147,11 +153,11 @@
     },
     "body/upper_arm": {
       "pivot": [
-        38.046,
+        39.813,
         36.28
       ],
       "size": [
-        74,
+        80,
         181
       ],
       "texture": "res://assets/characters/ashenhood/body/upper_arm.png"
@@ -169,23 +175,23 @@
     },
     "hair/hair_back": {
       "pivot": [
-        73.56,
-        150.12
+        71.72,
+        143.16
       ],
       "size": [
-        143,
-        140
+        140,
+        138
       ],
       "texture": "res://assets/characters/ashenhood/hair/hair_back.png"
     },
     "hair/hair_front": {
       "pivot": [
-        69.88,
-        147.8
+        68.96,
+        140.84
       ],
       "size": [
-        136,
-        101
+        134,
+        96
       ],
       "texture": "res://assets/characters/ashenhood/hair/hair_front.png"
     }

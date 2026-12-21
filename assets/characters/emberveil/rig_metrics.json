@@ -39,14 +39,20 @@
   "joints": {
     "ankle": 14.0,
     "chest": 209.92,
-    "head_base": 250.0,
-    "head_top": 310.0,
+    "head_base": 246.0,
+    "head_top": 306.0,
     "hip": 140.0,
     "knee": 76.0,
-    "neck": 246.85,
+    "neck": 244.25,
     "shoulder": 241.0,
     "waist": 157.0
   },
+  "near_side_tint": [
+    1.09,
+    1.07,
+    1.04,
+    1.0
+  ],
   "outfit": {
     "feet": "sandal",
     "hair": "spiky",
@@ -71,11 +77,11 @@
     "body/forearm": {
       "pivot": [
         37.5,
-        35.99
+        35.2
       ],
       "size": [
         74,
-        167
+        166
       ],
       "texture": "res://assets/characters/emberveil/body/forearm.png"
     },
@@ -92,12 +98,12 @@
     },
     "body/head": {
       "pivot": [
-        68.2,
-        146.2
+        71.2,
+        140.2
       ],
       "size": [
-        137,
-        195
+        142,
+        165
       ],
       "texture": "res://assets/characters/emberveil/body/head.png"
     },
@@ -108,7 +114,7 @@
       ],
       "size": [
         130,
-        70
+        76
       ],
       "texture": "res://assets/characters/emberveil/body/hips.png"
     },
@@ -137,55 +143,55 @@
     "body/torso": {
       "pivot": [
         92.2,
-        188.2
+        206.2
       ],
       "size": [
         184,
-        210
+        228
       ],
       "texture": "res://assets/characters/emberveil/body/torso.png"
     },
     "body/upper_arm": {
       "pivot": [
-        40.12,
+        42.04,
         38.2
       ],
       "size": [
-        78,
+        84,
         184
       ],
       "texture": "res://assets/characters/emberveil/body/upper_arm.png"
     },
     "gear/head_gear": {
       "pivot": [
-        109.48,
-        122.6
+        113.2,
+        120.2
       ],
       "size": [
-        178,
+        184,
         108
       ],
       "texture": "res://assets/characters/emberveil/gear/head_gear.png"
     },
     "hair/hair_back": {
       "pivot": [
-        93.16,
-        161.8
+        83.2,
+        154.6
       ],
       "size": [
-        162,
-        148
+        153,
+        144
       ],
       "texture": "res://assets/characters/emberveil/hair/hair_back.png"
     },
     "hair/hair_front": {
       "pivot": [
-        67.24,
-        157.0
+        70.2,
+        149.8
       ],
       "size": [
-        135,
-        117
+        140,
+        100
       ],
       "texture": "res://assets/characters/emberveil/hair/hair_front.png"
     },

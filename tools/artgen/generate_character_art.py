@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from designs import ALL, BY_ID, Design, derive_metrics
 from draw_lib import Part
-from rig_spec import ART_SCALE, FAR_SIDE_TINT
+from rig_spec import ART_SCALE, FAR_SIDE_TINT, NEAR_SIDE_TINT
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
@@ -127,7 +127,10 @@ class CharacterBuilder:
         p = self.add(Part("body/upper_arm"))
         if sleeves == "full":
             p.capsule((0, 0), (0, length), r0, r1, c["jacket"], rmid=r0 * 0.95)
-            p.stroke([(-r0 + 2, 6.0), (r0 - 2, 4.5)], 1.7, c["jacket_light"],
+            # deltoid cap: sits proud of the shoulder joint and overlaps the
+            # torso, which is what reads as "connected" rather than "attached"
+            p.circle((0, r0 * 0.30), r0 * 1.16, c["jacket"])
+            p.stroke([(-r0 + 2, 7.5), (r0 - 2, 6.0)], 1.7, c["jacket_light"],
                      smooth=4)
             p.stroke([(-r1 - 0.5, length - 4), (r1 + 0.5, length - 5)], 2.0,
                      c["jacket_shade"])
@@ -135,7 +138,7 @@ class CharacterBuilder:
         else:
             # deltoid then a softer biceps mass, so a bare arm reads as muscle
             p.capsule((0, 0), (0, length), r0 * 0.94, r1, c["skin"], rmid=r0 * 0.9)
-            p.circle((0, r0 * 0.5), r0 * 0.98, c["skin"])
+            p.circle((0, r0 * 0.30), r0 * 1.10, c["skin"])
             cap = length * (0.33 if sleeves == "short" else 0.13)
             p.capsule((0, -1.5), (0, cap), r0 + 1.0, r0 * 0.88,
                       c["jacket"] if sleeves == "short" else c["wrap"])
@@ -150,9 +153,9 @@ class CharacterBuilder:
             shade = c["skin_shade"]
         p.capsule((-r0 * 0.40, 4), (-r1 * 0.33, length - 2), r0 * 0.68, r1 * 0.68,
                   shade, layer="shade")
-        p.seam((0, 0), r0 * 0.96)
+        p.seam((0, 0), r0 * 1.16)
         p.seam((0, length), r1 * 0.95)
-        p.contact((0, -1), r0 * 1.1, 0.42)
+        p.contact((0, -2), r0 * 1.2, 0.40)
         return p
 
     def forearm(self):
@@ -160,8 +163,8 @@ class CharacterBuilder:
         c = self.c
         p = self.add(Part("body/forearm"))
         p.capsule((0, 0), (0, length), r0, r1, c["skin"], rmid=r0 * 0.86)
-        p.capsule((0, -0.5), (0, length * 0.58), r0 * 0.99, r1 + 2.2, c["wrap"],
-                  rmid=r0 * 0.9)
+        p.capsule((0, 1.0), (0, length * 0.60), r0 * 0.93, r0 * 0.80, c["wrap"],
+                  rmid=r0 * 0.88)
         p.capsule((-r0 * 0.40, 3), (-r1 * 0.36, length - 1), r0 * 0.66, r1 * 0.72,
                   c["skin_shade"], layer="shade")
         for i in range(4):
@@ -273,6 +276,12 @@ class CharacterBuilder:
             p.stroke([(-wr + 3, -L * 0.14), (wr - 3, -L * 0.16)], 2.0,
                      c["jacket_shade"])
 
+        if neck in ("scarf", "none"):
+            p.poly([(-13, -L - 9), (13, -L - 9), (11.5, -L + 4), (-11.5, -L + 4)],
+                   c["jacket"], smooth=5)
+            p.poly([(-13, -L - 9), (-2, -L - 9), (-2, -L + 4), (-11.5, -L + 4)],
+                   c["jacket_shade"], layer="shade", smooth=4)
+            p.stroke([(-12, -L - 6), (12, -L - 6.5)], 1.8, c["jacket_light"])
         if neck == "high_collar":
             p.poly([(-14, -L - 14), (14, -L - 14), (12, -L + 3), (-12, -L + 3)],
                    c["jacket"], smooth=5)
@@ -290,8 +299,8 @@ class CharacterBuilder:
         hx = self.m["hip_x"]
         c = self.c
         p = self.add(Part("body/hips"))
-        p.poly([(-br - 1, 3), (-tr, -L), (tr, -L), (br + 1, 3)], c["pants"],
-               smooth=7)
+        p.poly([(-br - 3, 6), (-br - 2, -L * 0.3), (-tr, -L), (tr, -L),
+                (br + 2, -L * 0.3), (br + 3, 6)], c["pants"], smooth=9)
         p.poly([(-br - 1, 3), (-tr, -L), (-5, -L), (-4, 3)], c["pants_shade"],
                layer="shade", smooth=6)
         p.poly([(-tr - 1, -L - 1), (tr + 1, -L - 1), (tr + 1, -L + 6),
@@ -313,7 +322,9 @@ class CharacterBuilder:
         p.poly([(-21, -5), (-3, -5), (-5, length), (-16, length),
                 (-25, length * 0.55)], c["jacket_shade"], layer="shade", smooth=7)
         p.stroke([(0, 5), (1, length - 6)], 1.8, c["jacket_light"], smooth=6)
-        p.stroke([(-16, length - 4), (17, length - 5)], 2.2, c["accent_shade"])
+        p.stroke([(-16, length - 4), (17, length - 5)], 2.6, c["accent"])
+        p.stroke([(21, -4), (26, length * 0.55), (17, length - 2)], 2.0,
+                 c["jacket_light"], smooth=8)
         return p
 
     def pauldron(self):
@@ -329,51 +340,74 @@ class CharacterBuilder:
 
     # ----------------------------------------------------------------- head
     def head(self):
+        """Anime head in three-quarter view, facing +x.
+
+        Laid out against fixed landmarks as fractions of head height, measured
+        from the head_base joint:
+
+            crown    -1.00      hairline -0.74
+            eye line -0.50      nose     -0.28
+            mouth    -0.18      chin     -0.06
+
+        Earlier passes put the chin a quarter of a head ABOVE head_base, which
+        left ~23px of bare neck hanging below the jaw. Face and neck merged
+        into one pale column - the "muzzle". Anchoring the chin just above the
+        joint, and keeping the neck narrower than the jaw, fixes it.
+        """
         h, w = self.m["head"]["height"], self.m["head"]["width"]
         hw = w * 0.5
         c = self.c
         p = self.add(Part("body/head", margin=8.0))
-        # short thick neck, shaded where the jaw overhangs it
-        p.capsule((-1, 4), (-1, -11), 10.0 * self.b, 10.5 * self.b, c["skin"])
-        p.capsule((-6, 4), (-6, -9), 6.0, 6.2, c["skin_shade"], layer="shade")
-        # rounded cranium with a short jaw: the first pass pinched the skull
-        # and ran the jaw long, which read as a small head on a mast
-        p.poly([(-hw * 0.96, -h * 0.54), (-hw * 1.00, -h * 0.80),
-                (-hw * 0.60, -h * 1.00), (0, -h * 1.05),
-                (hw * 0.62, -h * 0.97), (hw * 0.96, -h * 0.74),
-                (hw * 1.02, -h * 0.50), (hw * 0.92, -h * 0.29),
-                (hw * 0.60, -h * 0.11), (hw * 0.10, -h * 0.05),
-                (-hw * 0.46, -h * 0.17), (-hw * 0.86, -h * 0.35)],
-               c["skin"], smooth=14)
-        p.ellipse((-hw * 0.40, -h * 0.47), 6.2, 9.0, c["skin"])
-        p.poly([(-hw * 0.96, -h * 0.54), (-hw * 1.00, -h * 0.80),
-                (-hw * 0.60, -h * 1.00), (-hw * 0.22, -h * 1.03),
-                (-hw * 0.30, -h * 0.60), (-hw * 0.46, -h * 0.17),
-                (-hw * 0.86, -h * 0.35)], c["skin_shade"], layer="shade", smooth=10)
-        p.stroke([(-hw * 0.44, -h * 0.44), (-hw * 0.30, -h * 0.40)], 1.4,
+
+        # neck: narrower than the jaw, set back under the skull, short enough
+        # that the collar covers its base
+        p.capsule((-hw * 0.16, -h * 0.075), (-hw * 0.16, -h * 0.24),
+                  6.4 * self.b, 7.0 * self.b, c["skin"])
+        p.capsule((-hw * 0.42, -h * 0.08), (-hw * 0.42, -h * 0.20), 3.8, 4.0,
+                  c["skin_shade"], layer="shade")
+
+        # cranium and jaw
+        p.poly([(-hw * 1.02, -h * 0.58), (-hw * 0.92, -h * 0.84),
+                (-hw * 0.44, -h * 1.00), (hw * 0.28, -h * 1.00),
+                (hw * 0.82, -h * 0.84), (hw * 1.00, -h * 0.62),
+                (hw * 1.00, -h * 0.44), (hw * 0.94, -h * 0.32),
+                (hw * 0.76, -h * 0.21), (hw * 0.38, -h * 0.145),
+                (-hw * 0.26, -h * 0.17), (-hw * 0.74, -h * 0.30),
+                (-hw * 0.98, -h * 0.44)], c["skin"], smooth=14)
+        p.ellipse((-hw * 0.60, -h * 0.50), 5.8, 8.0, c["skin"])      # ear
+        p.poly([(-hw * 1.00, -h * 0.56), (-hw * 0.90, -h * 0.82),
+                (-hw * 0.44, -h * 0.99), (-hw * 0.12, -h * 0.98),
+                (-hw * 0.26, -h * 0.56), (-hw * 0.26, -h * 0.17),
+                (-hw * 0.74, -h * 0.30), (-hw * 0.98, -h * 0.44)],
+               c["skin_shade"], layer="shade", smooth=10)
+        p.stroke([(-hw * 0.64, -h * 0.53), (-hw * 0.50, -h * 0.48)], 1.4,
                  c["skin_shade"])
-        # large anime eyes: tall iris, thick upper lash, single specular dot
-        eye_y = -h * 0.455
-        for cx, sc in ((hw * 0.56, 1.0), (-hw * 0.10, 0.86)):
-            p.ellipse((cx, eye_y), 6.6 * sc, 5.6 * sc, c["eye_white"],
+        p.stroke([(hw * 0.70, -h * 0.235), (-hw * 0.06, -h * 0.185)], 1.6,
+                 c["skin_shade"], smooth=6)                          # jaw line
+
+        # large anime eyes: tall iris, heavy upper lash, one specular dot
+        eye_y = -h * 0.545
+        for cx, sc in ((hw * 0.50, 1.0), (-hw * 0.16, 0.86)):
+            p.ellipse((cx, eye_y), 6.4 * sc, 5.4 * sc, c["eye_white"],
                       silhouette=False)
-            p.ellipse((cx + 1.0 * sc, eye_y + 0.4), 3.9 * sc, 4.8 * sc,
+            p.ellipse((cx + 0.9 * sc, eye_y + 0.4), 3.8 * sc, 4.6 * sc,
                       c["iris"], silhouette=False)
-            p.ellipse((cx + 1.0 * sc, eye_y + 1.6), 2.4 * sc, 2.8 * sc,
+            p.ellipse((cx + 0.9 * sc, eye_y + 1.5), 2.3 * sc, 2.7 * sc,
                       c["iris_dark"], silhouette=False)
-            p.ellipse((cx - 1.4 * sc, eye_y - 2.0), 1.7 * sc, 1.7 * sc,
+            p.ellipse((cx - 1.4 * sc, eye_y - 1.9), 1.6 * sc, 1.6 * sc,
                       c["eye_white"], silhouette=False)
-            p.stroke([(cx - 6.8 * sc, eye_y - 3.0), (cx - 0.5, eye_y - 5.6),
-                      (cx + 6.4 * sc, eye_y - 2.4)], 2.8, c["outline"], smooth=8)
-            p.stroke([(cx - 5.6 * sc, eye_y + 4.4), (cx + 4.4 * sc, eye_y + 3.8)],
-                     1.4, c["skin_shade"])
-            p.stroke([(cx - 6.4 * sc, eye_y - 9.2), (cx + 0.5, eye_y - 10.6),
-                      (cx + 5.8 * sc, eye_y - 8.2)], 2.2, c["hair"], smooth=6)
-        p.stroke([(hw * 0.90, -h * 0.38), (hw * 0.96, -h * 0.31)], 1.5,
-                 c["skin_shade"])
-        p.stroke([(hw * 0.44, -h * 0.20), (hw * 0.68, -h * 0.21)], 1.5,
-                 c["skin_shade"])
-        p.contact((0, -h * 0.98), hw * 0.9, 0.30)
+            p.stroke([(cx - 6.6 * sc, eye_y - 2.8), (cx - 0.5, eye_y - 5.4),
+                      (cx + 6.2 * sc, eye_y - 2.2)], 2.7, c["outline"], smooth=8)
+            p.stroke([(cx - 5.4 * sc, eye_y + 4.2), (cx + 4.2 * sc, eye_y + 3.6)],
+                     1.3, c["skin_shade"])
+            p.stroke([(cx - 6.2 * sc, eye_y - 9.0), (cx + 0.4, eye_y - 10.4),
+                      (cx + 5.6 * sc, eye_y - 8.0)], 2.1, c["hair"], smooth=6)
+        p.stroke([(hw * 0.98, -h * 0.37), (hw * 0.92, -h * 0.305)], 1.5,
+                 c["skin_shade"])                                    # nose
+        p.stroke([(hw * 0.58, -h * 0.255), (hw * 0.80, -h * 0.265)], 1.5,
+                 c["skin_shade"])                                    # mouth
+        p.contact((0, -h * 0.94), hw * 0.9, 0.26)
+        p.contact((-hw * 0.10, -h * 0.13), hw * 0.62, 0.34)
         return p
 
     def hair_back(self):
@@ -383,42 +417,42 @@ class CharacterBuilder:
         style = self.d.flag("hair", "spiky")
         p = self.add(Part("hair/hair_back", margin=8.0))
         if style == "long_tied":
-            p.poly([(-hw * 1.05, -h * 0.86), (-hw * 0.4, -h * 1.12),
-                    (hw * 0.5, -h * 1.06), (hw * 1.02, -h * 0.80),
-                    (hw * 1.05, -h * 0.56), (hw * 0.5, -h * 0.70),
-                    (-hw * 0.2, -h * 0.76), (-hw * 0.75, -h * 0.48),
-                    (-hw * 1.0, -h * 0.08), (-hw * 1.55, h * 0.44),
-                    (-hw * 1.08, h * 0.48), (-hw * 0.76, -h * 0.04),
-                    (-hw * 0.95, -h * 0.52)], c["hair"], smooth=10)
-            p.poly([(-hw * 1.0, -h * 0.08), (-hw * 1.55, h * 0.44),
-                    (-hw * 1.08, h * 0.48), (-hw * 0.76, -h * 0.04)],
+            p.poly([(-hw * 1.04, -h * 0.80), (-hw * 0.40, -h * 1.08),
+                    (hw * 0.48, -h * 1.04), (hw * 1.00, -h * 0.76),
+                    (hw * 1.02, -h * 0.52), (hw * 0.48, -h * 0.66),
+                    (-hw * 0.20, -h * 0.72), (-hw * 0.74, -h * 0.44),
+                    (-hw * 0.98, -h * 0.06), (-hw * 1.40, h * 0.46),
+                    (-hw * 0.96, h * 0.50), (-hw * 0.74, -h * 0.02),
+                    (-hw * 0.94, -h * 0.48)], c["hair"], smooth=10)
+            p.poly([(-hw * 0.98, -h * 0.06), (-hw * 1.40, h * 0.46),
+                    (-hw * 0.96, h * 0.50), (-hw * 0.74, -h * 0.02)],
                    c["hair_shade"], layer="shade", smooth=8)
-            p.stroke([(-hw * 1.0, -h * 0.20), (-hw * 1.3, h * 0.32)], 2.2,
+            p.stroke([(-hw * 0.98, -h * 0.18), (-hw * 1.20, h * 0.34)], 2.2,
                      c["hair_light"], smooth=8)
         elif style == "flat":
-            p.poly([(-hw * 1.10, -h * 0.80), (-hw * 0.45, -h * 1.12),
-                    (hw * 0.45, -h * 1.10), (hw * 1.04, -h * 0.78),
-                    (hw * 1.06, -h * 0.54), (hw * 0.4, -h * 0.66),
-                    (-hw * 0.3, -h * 0.70), (-hw * 0.9, -h * 0.46),
-                    (-hw * 1.16, -h * 0.26)], c["hair"], smooth=10)
-            p.poly([(-hw * 1.10, -h * 0.80), (-hw * 0.5, -h * 1.12),
-                    (-hw * 0.2, -h * 1.08), (-hw * 0.9, -h * 0.46),
-                    (-hw * 1.16, -h * 0.26)], c["hair_shade"], layer="shade",
+            p.poly([(-hw * 1.08, -h * 0.74), (-hw * 0.44, -h * 1.06),
+                    (hw * 0.44, -h * 1.04), (hw * 1.02, -h * 0.74),
+                    (hw * 1.04, -h * 0.50), (hw * 0.38, -h * 0.62),
+                    (-hw * 0.30, -h * 0.66), (-hw * 0.88, -h * 0.42),
+                    (-hw * 1.12, -h * 0.22)], c["hair"], smooth=10)
+            p.poly([(-hw * 1.08, -h * 0.74), (-hw * 0.48, -h * 1.06),
+                    (-hw * 0.20, -h * 1.02), (-hw * 0.88, -h * 0.42),
+                    (-hw * 1.12, -h * 0.22)], c["hair_shade"], layer="shade",
                    smooth=8)
-        else:  # spiky - volume above the crown, swept tips behind
-            p.poly([(-hw * 0.95, -h * 0.90), (-hw * 0.46, -h * 1.18),
-                    (hw * 0.30, -h * 1.16), (hw * 0.92, -h * 0.86),
-                    (hw * 1.02, -h * 0.60), (hw * 0.58, -h * 0.72),
-                    (hw * 0.24, -h * 0.64), (-hw * 0.18, -h * 0.76),
-                    (-hw * 0.62, -h * 0.68), (-hw * 0.84, -h * 0.46),
-                    (-hw * 1.30, -h * 0.54), (-hw * 1.10, -h * 0.28),
-                    (-hw * 1.52, -h * 0.38), (-hw * 1.20, -h * 0.72)],
+        else:  # spiky: volume over the crown, swept tips behind the skull
+            p.poly([(-hw * 0.94, -h * 0.84), (-hw * 0.44, -h * 1.12),
+                    (hw * 0.30, -h * 1.10), (hw * 0.92, -h * 0.82),
+                    (hw * 1.00, -h * 0.58), (hw * 0.56, -h * 0.70),
+                    (hw * 0.22, -h * 0.62), (-hw * 0.18, -h * 0.72),
+                    (-hw * 0.60, -h * 0.64), (-hw * 0.82, -h * 0.44),
+                    (-hw * 1.18, -h * 0.52), (-hw * 1.02, -h * 0.26),
+                    (-hw * 1.26, -h * 0.36), (-hw * 1.10, -h * 0.68)],
                    c["hair"], smooth=5)
-            p.poly([(-hw * 0.84, -h * 0.46), (-hw * 1.30, -h * 0.54),
-                    (-hw * 1.10, -h * 0.28), (-hw * 1.52, -h * 0.38),
-                    (-hw * 1.20, -h * 0.72)], c["hair_shade"], layer="shade",
+            p.poly([(-hw * 0.82, -h * 0.44), (-hw * 1.18, -h * 0.52),
+                    (-hw * 1.02, -h * 0.26), (-hw * 1.26, -h * 0.36),
+                    (-hw * 1.10, -h * 0.68)], c["hair_shade"], layer="shade",
                    smooth=5)
-            p.stroke([(-hw * 0.58, -h * 0.94), (-hw * 0.90, -h * 0.62)], 2.2,
+            p.stroke([(-hw * 0.56, -h * 0.88), (-hw * 0.88, -h * 0.58)], 2.2,
                      c["hair_light"], smooth=6)
         return p
 
@@ -429,33 +463,34 @@ class CharacterBuilder:
         style = self.d.flag("hair", "spiky")
         p = self.add(Part("hair/hair_front", margin=8.0))
         if style == "flat":
-            p.poly([(-hw * 1.06, -h * 0.78), (-hw * 0.5, -h * 1.10),
-                    (hw * 0.42, -h * 1.08), (hw * 1.00, -h * 0.76),
-                    (hw * 1.00, -h * 0.58), (hw * 0.3, -h * 0.66),
-                    (-hw * 0.45, -h * 0.62), (-hw * 1.08, -h * 0.66)],
+            p.poly([(-hw * 1.04, -h * 0.72), (-hw * 0.48, -h * 1.04),
+                    (hw * 0.42, -h * 1.02), (hw * 0.98, -h * 0.72),
+                    (hw * 0.98, -h * 0.56), (hw * 0.28, -h * 0.64),
+                    (-hw * 0.44, -h * 0.60), (-hw * 1.06, -h * 0.62)],
                    c["hair"], smooth=9)
-            p.poly([(-hw * 1.06, -h * 0.78), (-hw * 0.5, -h * 1.10),
-                    (-hw * 0.2, -h * 1.06), (-hw * 0.45, -h * 0.62),
-                    (-hw * 1.08, -h * 0.66)], c["hair_shade"], layer="shade",
+            p.poly([(-hw * 1.04, -h * 0.72), (-hw * 0.48, -h * 1.04),
+                    (-hw * 0.20, -h * 1.00), (-hw * 0.44, -h * 0.60),
+                    (-hw * 1.06, -h * 0.62)], c["hair_shade"], layer="shade",
                    smooth=7)
-            p.stroke([(hw * 0.1, -h * 0.98), (hw * 0.62, -h * 0.72)], 2.2,
+            p.stroke([(hw * 0.10, -h * 0.94), (hw * 0.60, -h * 0.70)], 2.2,
                      c["hair_light"], smooth=6)
         else:
-            # fringe of separated locks falling over the brow
-            p.poly([(-hw * 0.98, -h * 0.80), (-hw * 0.54, -h * 1.14),
-                    (hw * 0.28, -h * 1.12), (hw * 0.94, -h * 0.82),
-                    (hw * 1.00, -h * 0.62), (hw * 0.62, -h * 0.74),
-                    (hw * 0.50, -h * 0.52), (hw * 0.16, -h * 0.70),
-                    (-hw * 0.10, -h * 0.50), (-hw * 0.36, -h * 0.72),
-                    (-hw * 0.74, -h * 0.56), (-hw * 0.90, -h * 0.70)],
+            # fringe of separated locks, clearing the eye line so a forehead
+            # exists: the previous version covered the eyes entirely
+            p.poly([(-hw * 1.00, -h * 0.78), (-hw * 0.52, -h * 1.08),
+                    (hw * 0.28, -h * 1.06), (hw * 0.96, -h * 0.80),
+                    (hw * 1.00, -h * 0.64), (hw * 0.64, -h * 0.74),
+                    (hw * 0.52, -h * 0.60), (hw * 0.16, -h * 0.72),
+                    (-hw * 0.08, -h * 0.58), (-hw * 0.38, -h * 0.74),
+                    (-hw * 0.76, -h * 0.62), (-hw * 0.92, -h * 0.72)],
                    c["hair"], smooth=4)
-            p.poly([(-hw * 0.98, -h * 0.80), (-hw * 0.54, -h * 1.14),
-                    (-hw * 0.18, -h * 1.10), (-hw * 0.28, -h * 0.64),
-                    (-hw * 0.74, -h * 0.56), (-hw * 0.90, -h * 0.70)],
+            p.poly([(-hw * 1.00, -h * 0.78), (-hw * 0.52, -h * 1.08),
+                    (-hw * 0.18, -h * 1.04), (-hw * 0.30, -h * 0.68),
+                    (-hw * 0.76, -h * 0.62), (-hw * 0.92, -h * 0.72)],
                    c["hair_shade"], layer="shade", smooth=5)
-            p.stroke([(hw * 0.06, -h * 1.02), (hw * 0.56, -h * 0.76)], 2.4,
+            p.stroke([(hw * 0.06, -h * 0.98), (hw * 0.58, -h * 0.80)], 2.4,
                      c["hair_light"], smooth=6)
-            p.stroke([(-hw * 0.46, -h * 1.04), (-hw * 0.76, -h * 0.70)], 1.9,
+            p.stroke([(-hw * 0.46, -h * 1.00), (-hw * 0.78, -h * 0.74)], 1.9,
                      c["hair_light"], smooth=6)
         return p
 
@@ -483,7 +518,7 @@ class CharacterBuilder:
             p.stroke([(-hw * 1.46, -h * 0.48), (-hw * 1.12, -h * 0.22)], 2.0,
                      c["accent"], smooth=6)
         else:  # headband
-            band_y = -h * 0.72
+            band_y = -h * 0.70
             p.poly([(-hw * 1.04, band_y - 7), (hw * 0.98, band_y - 8),
                     (hw * 1.0, band_y + 4), (-hw * 1.04, band_y + 4)],
                    c["jacket_shade"], smooth=4)
@@ -549,6 +584,7 @@ def emit(design: Design, verbose: bool = True) -> str:
         "bones": {k: {"length": round(v[0], 3), "r0": round(v[1], 3),
                       "r1": round(v[2], 3)} for k, v in m["bones"].items()},
         "far_side_tint": list(FAR_SIDE_TINT),
+        "near_side_tint": list(NEAR_SIDE_TINT),
         "texture_scale": round(1.0 / ART_SCALE, 6),
         "outfit": dict(design.outfit),
         "parts": {},

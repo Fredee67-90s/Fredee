@@ -25,9 +25,10 @@ BASE_PROPORTIONS = {
     "thigh": 64.0,
     "pelvis": 17.0,
     "torso": 84.0,
-    "neck": 9.0,          # short and thick; the long thin neck read as a mast
+    "neck": 5.0,          # head_base close to the shoulders: a long gap here
+                      # leaves bare neck hanging below the jaw
     "head_h": 60.0,
-    "head_w": 48.0,       # rounder cranium, shorter jaw
+    "head_w": 50.0,       # rounder cranium, shorter jaw
     "shoulder_x": 34.0,   # ~1.4 head-widths across; 1.1 looked weedy
     "hip_x": 18.0,
     "bulk": 1.0,

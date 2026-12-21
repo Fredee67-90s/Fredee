@@ -26,6 +26,9 @@ const C_ACCENT := Color("#e8c15a")
 const C_STEEL := Color("#6f7682")
 const C_OUTLINE := Color("#0b0c10")
 
+const NEIGHBOURS: Array[Vector2i] = [
+	Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
+
 
 ## Returns a SpriteFrames covering every state the controller may ask for.
 static func build(tint: Color = C_COAT) -> SpriteFrames:
@@ -218,9 +221,9 @@ static func _outline(img: Image, c: Color) -> void:
 			if src.get_pixel(x, y).a > 0.05:
 				continue
 			var touching := false
-			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-				var nx := x + d.x
-				var ny := y + d.y
+			for d in NEIGHBOURS:
+				var nx: int = x + d.x
+				var ny: int = y + d.y
 				if nx < 0 or ny < 0 or nx >= W or ny >= H:
 					continue
 				if src.get_pixel(nx, ny).a > 0.05:

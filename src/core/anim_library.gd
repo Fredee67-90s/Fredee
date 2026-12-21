@@ -173,7 +173,7 @@ func _build_animation(name: String, cfg: Dictionary) -> void:
 	for k in cfg.get("events", {}).keys():
 		events[int(k)] = String(cfg["events"][k])
 
-	var off := cfg.get("offset", [0, 0])
+	var off: Variant = cfg.get("offset", [0, 0])
 	var offset := Vector2.ZERO
 	if off is Array and (off as Array).size() == 2:
 		offset = Vector2(float(off[0]), float(off[1]))

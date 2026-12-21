@@ -76,14 +76,19 @@ func use_library(lib: AnimLibrary) -> void:
 func _apply_library() -> void:
 	if library == null or sprite == null:
 		return
+	if verbose:
+		print(library.report())
+	# An empty SpriteFrames would make AnimatedSprite2D complain about an
+	# unnamed animation. Leave the sprite untouched until there is artwork;
+	# the caller substitutes placeholder frames in that case.
+	if library.frames == null or library.frames.get_animation_names().is_empty():
+		return
 	sprite.sprite_frames = library.frames
 	sprite.centered = true
 	if not sprite.frame_changed.is_connected(_on_frame_changed):
 		sprite.frame_changed.connect(_on_frame_changed)
 	if not sprite.animation_finished.is_connected(_on_animation_finished):
 		sprite.animation_finished.connect(_on_animation_finished)
-	if verbose:
-		print(library.report())
 	_reported.clear()
 	var want := current_state if current_state != "" else autostart_state
 	current_state = ""

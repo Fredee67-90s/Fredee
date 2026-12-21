@@ -23,6 +23,7 @@ var btn_crouch: TouchButton
 var btn_dodge: TouchButton
 var btn_sprint: TouchButton
 var btn_dual: TouchButton
+var btn_jump: TouchButton
 
 var _health_bar: ProgressBar
 var _ammo_label: Label
@@ -167,6 +168,7 @@ func _build_controls() -> void:
 	btn_crouch = _button(root, Vector2(-82, -112), 42, "CRCH", Color("#b79ae8"))
 	btn_crouch.toggle_mode = true
 	btn_dual = _button(root, Vector2(-160, -368), 38, "DUAL", Color("#e8c15a"))
+	btn_jump = _button(root, Vector2(-330, -200), 42, "JUMP", Color("#8ae8d6"))
 
 	# Sprint sits by the movement stick, where the left thumb already is.
 	btn_sprint = _button(root, Vector2(272, -150), 40, "RUN", Color("#9ae88a"))
@@ -178,10 +180,11 @@ func _build_controls() -> void:
 	btn_swap.pressed.connect(func() -> void: input.touch_swap = true)
 	btn_dodge.pressed.connect(func() -> void: input.touch_dodge = true)
 	btn_dual.pressed.connect(func() -> void: input.touch_dual = true)
+	btn_jump.pressed.connect(func() -> void: input.touch_jump = true)
 
 	if not Game.touch_controls:
 		for n in [move_stick, aim_stick, btn_fire, btn_reload, btn_swap,
-				btn_crouch, btn_dodge, btn_sprint, btn_dual]:
+				btn_crouch, btn_dodge, btn_sprint, btn_dual, btn_jump]:
 			(n as Control).modulate.a = 0.35
 
 

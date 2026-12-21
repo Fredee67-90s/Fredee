@@ -36,6 +36,7 @@ var touch_reload := false
 var touch_swap := false
 var touch_dodge := false
 var touch_dual := false
+var touch_jump := false
 
 ## Firing from the aim stick alone (twin-stick style) as well as the button.
 var fire_on_aim: bool = true
@@ -67,9 +68,10 @@ func _process(_delta: float) -> void:
 	swap_pressed = touch_swap or Input.is_action_just_pressed("swap_weapon")
 	dodge_pressed = touch_dodge or Input.is_action_just_pressed("dodge")
 	dual_pressed = touch_dual or Input.is_action_just_pressed("dual_mode")
-	jump_pressed = Input.is_action_just_pressed("jump")
+	jump_pressed = touch_jump or Input.is_action_just_pressed("jump")
 
 	touch_reload = false
 	touch_swap = false
 	touch_dodge = false
 	touch_dual = false
+	touch_jump = false

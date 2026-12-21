@@ -29,6 +29,7 @@ func _ready() -> void:
 	_build_player()
 	_build_camera()
 	_build_hud()
+	_maybe_build_demo_pilot()
 	_spawn_wave()
 	Game.enemy_died.connect(_on_enemy_died)
 
@@ -126,7 +127,7 @@ func _build_camera() -> void:
 	camera.name = "Camera"
 	camera.position_smoothing_enabled = true
 	camera.position_smoothing_speed = 6.0
-	camera.zoom = Vector2.ONE * 0.85
+	camera.zoom = Vector2.ONE * 1.0
 	camera.limit_left = int(-WORLD_WIDTH * 0.5)
 	camera.limit_right = int(WORLD_WIDTH * 0.5)
 	camera.limit_bottom = 420
@@ -142,12 +143,23 @@ func _build_hud() -> void:
 	add_child(hud)
 
 
+## Attract mode: launch with `godot -- --demo` to let the game play itself.
+func _maybe_build_demo_pilot() -> void:
+	if not OS.get_cmdline_user_args().has("--demo"):
+		return
+	var pilot := DemoPilot.new()
+	pilot.name = "DemoPilot"
+	pilot.setup(player, input)
+	add_child(pilot)
+	Game.notice.emit("demo mode")
+
+
 func _process(delta: float) -> void:
 	if camera == null or player == null or not is_instance_valid(player):
 		return
 	# Lead the camera toward where the player is heading and where they aim,
 	# so the screen opens up in the direction of the action.
-	var lead := Vector2(player.velocity.x * 0.22, -60.0)
+	var lead := Vector2(player.velocity.x * 0.22, -150.0)
 	if input != null and input.aim_strength > 0.2:
 		lead += input.aim * 90.0
 	var target := player.global_position + lead

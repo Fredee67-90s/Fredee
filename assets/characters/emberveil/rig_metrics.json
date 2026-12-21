@@ -27,6 +27,8 @@
       "r1": 9.0
     }
   },
+  "design_id": "emberveil",
+  "design_name": "Emberveil",
   "far_side_tint": [
     0.6,
     0.63,
@@ -36,14 +38,23 @@
   "hip_x": 17.0,
   "joints": {
     "ankle": 14.0,
-    "chest": 212.0,
+    "chest": 212.18,
     "head_base": 256.0,
-    "head_top": 316.0,
+    "head_top": 320.0,
     "hip": 142.0,
     "knee": 76.0,
-    "neck": 252.0,
+    "neck": 251.8,
     "shoulder": 244.0,
     "waist": 158.0
+  },
+  "outfit": {
+    "feet": "sandal",
+    "hair": "spiky",
+    "head_gear": "headband",
+    "legs": "wrapped",
+    "neck": "scarf",
+    "sleeves": "full",
+    "torso": "open_jacket"
   },
   "parts": {
     "body/foot": {
@@ -55,18 +66,18 @@
         56,
         36
       ],
-      "texture": "res://assets/characters/shinobi_base/body/foot.png"
+      "texture": "res://assets/characters/emberveil/body/foot.png"
     },
     "body/forearm": {
       "pivot": [
-        17.6,
+        18.35,
         17.1
       ],
       "size": [
-        35,
+        36,
         84
       ],
-      "texture": "res://assets/characters/shinobi_base/body/forearm.png"
+      "texture": "res://assets/characters/emberveil/body/forearm.png"
     },
     "body/hand": {
       "pivot": [
@@ -77,18 +88,18 @@
         32,
         43
       ],
-      "texture": "res://assets/characters/shinobi_base/body/hand.png"
+      "texture": "res://assets/characters/emberveil/body/hand.png"
     },
     "body/head": {
       "pivot": [
-        30.6,
-        68.6
+        34.1,
+        73.6
       ],
       "size": [
-        60,
-        87
+        66,
+        93
       ],
-      "texture": "res://assets/characters/shinobi_base/body/head.png"
+      "texture": "res://assets/characters/emberveil/body/head.png"
     },
     "body/hips": {
       "pivot": [
@@ -99,84 +110,84 @@
         63,
         34
       ],
-      "texture": "res://assets/characters/shinobi_base/body/hips.png"
+      "texture": "res://assets/characters/emberveil/body/hips.png"
     },
     "body/shin": {
       "pivot": [
-        21.6,
+        20.92,
         19.6
       ],
       "size": [
         41,
         98
       ],
-      "texture": "res://assets/characters/shinobi_base/body/shin.png"
+      "texture": "res://assets/characters/emberveil/body/shin.png"
     },
     "body/thigh": {
       "pivot": [
-        27.6,
+        27.72,
         24.6
       ],
       "size": [
         52,
         110
       ],
-      "texture": "res://assets/characters/shinobi_base/body/thigh.png"
+      "texture": "res://assets/characters/emberveil/body/thigh.png"
     },
     "body/torso": {
       "pivot": [
-        38.6,
-        94.6
+        39.6,
+        95.6
       ],
       "size": [
-        77,
-        103
+        79,
+        105
       ],
-      "texture": "res://assets/characters/shinobi_base/body/torso.png"
+      "texture": "res://assets/characters/emberveil/body/torso.png"
     },
     "body/upper_arm": {
       "pivot": [
-        19.6,
+        19.56,
         18.6
       ],
       "size": [
         38,
         93
       ],
-      "texture": "res://assets/characters/shinobi_base/body/upper_arm.png"
+      "texture": "res://assets/characters/emberveil/body/upper_arm.png"
     },
-    "gear/headband": {
+    "gear/head_gear": {
       "pivot": [
-        49.6,
-        61.6
+        53.1,
+        65.24
       ],
       "size": [
-        80,
-        48
+        86,
+        50
       ],
-      "texture": "res://assets/characters/shinobi_base/gear/headband.png"
+      "texture": "res://assets/characters/emberveil/gear/head_gear.png"
     },
     "hair/hair_back": {
       "pivot": [
-        41.6,
-        71.6
+        44.635,
+        76.6
       ],
       "size": [
-        72,
-        60
+        78,
+        65
       ],
-      "texture": "res://assets/characters/shinobi_base/hair/hair_back.png"
+      "texture": "res://assets/characters/emberveil/hair/hair_back.png"
     },
     "hair/hair_front": {
       "pivot": [
-        29.6,
-        70.6
+        31.895,
+        75.6
       ],
       "size": [
-        59,
-        45
+        64,
+        49
       ],
-      "texture": "res://assets/characters/shinobi_base/hair/hair_front.png"
+      "texture": "res://assets/characters/emberveil/hair/hair_front.png"
     },
     "outfit/scarf_1": {
       "pivot": [
@@ -187,7 +198,7 @@
         30,
         39
       ],
-      "texture": "res://assets/characters/shinobi_base/outfit/scarf_1.png"
+      "texture": "res://assets/characters/emberveil/outfit/scarf_1.png"
     },
     "outfit/scarf_2": {
       "pivot": [
@@ -198,7 +209,7 @@
         29,
         39
       ],
-      "texture": "res://assets/characters/shinobi_base/outfit/scarf_2.png"
+      "texture": "res://assets/characters/emberveil/outfit/scarf_2.png"
     },
     "outfit/scarf_3": {
       "pivot": [
@@ -209,7 +220,7 @@
         28,
         39
       ],
-      "texture": "res://assets/characters/shinobi_base/outfit/scarf_3.png"
+      "texture": "res://assets/characters/emberveil/outfit/scarf_3.png"
     }
   },
   "shoulder_x": 26.0

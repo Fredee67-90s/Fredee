@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Renders every design preset in the same neutral stance for comparison."""
+from __future__ import annotations
+
+import json, math, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from PIL import Image, ImageDraw, ImageFont
+
+from designs import ALL
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+CELL = (330, 470)
+GROUND = 408.0
+BG = (22, 24, 33, 255)
+
+
+class Figure:
+    def __init__(self, design_id: str):
+        self.dir = os.path.join(ROOT, "assets", "characters", design_id)
+        self.m = json.load(open(os.path.join(self.dir, "rig_metrics.json")))
+        self.cache = {}
+
+    def has(self, name): return name in self.m["parts"]
+
+    def load(self, name):
+        if name not in self.cache:
+            info = self.m["parts"][name]
+            self.cache[name] = (Image.open(os.path.join(self.dir, name + ".png"))
+                                .convert("RGBA"), tuple(info["pivot"]))
+        return self.cache[name]
+
+    def place(self, canvas, name, anchor, angle=0.0, tint=None):
+        if not self.has(name):
+            return
+        img, pivot = self.load(name)
+        if tint:
+            r, g, b, a = img.split()
+            img = Image.merge("RGBA", (r.point(lambda v: int(v * tint[0])),
+                                       g.point(lambda v: int(v * tint[1])),
+                                       b.point(lambda v: int(v * tint[2])), a))
+        if abs(angle) > 0.01:
+            big = Image.new("RGBA", (img.width * 3, img.height * 3), (0, 0, 0, 0))
+            big.alpha_composite(img, (img.width, img.height))
+            pivot = (pivot[0] + img.width, pivot[1] + img.height)
+            img = big.rotate(-angle, resample=Image.BICUBIC, center=pivot)
+        canvas.alpha_composite(img, (int(round(anchor[0] - pivot[0])),
+                                     int(round(anchor[1] - pivot[1]))))
+
+
+def polar(origin, angle_deg, length):
+    a = math.radians(angle_deg)
+    return (origin[0] - math.sin(a) * length, origin[1] + math.cos(a) * length)
+
+
+def draw_figure(canvas, fig: Figure, cx: float, ground: float):
+    m, J, B = fig.m, fig.m["joints"], fig.m["bones"]
+    far = tuple(m["far_side_tint"])[:3]
+    hip_y, waist_y = ground - J["hip"], ground - J["waist"]
+    sh_y, head_y = ground - J["shoulder"], ground - J["head_base"]
+    sx, hx = m["shoulder_x"], m["hip_x"]
+
+    def leg(hip, a_hip, a_knee, tint):
+        knee = polar(hip, a_hip, B["thigh"]["length"])
+        ankle = polar(knee, a_hip + a_knee, B["shin"]["length"])
+        fig.place(canvas, "body/thigh", hip, a_hip, tint)
+        fig.place(canvas, "body/shin", knee, a_hip + a_knee, tint)
+        fig.place(canvas, "body/foot", ankle, 0.0, tint)
+
+    def arm(sh, a_sh, a_el, tint):
+        elbow = polar(sh, a_sh, B["upper_arm"]["length"])
+        wrist = polar(elbow, a_sh + a_el, B["forearm"]["length"])
+        fig.place(canvas, "body/upper_arm", sh, a_sh, tint)
+        fig.place(canvas, "body/forearm", elbow, a_sh + a_el, tint)
+        fig.place(canvas, "body/hand", wrist, a_sh + a_el, tint)
+
+    fig.place(canvas, "outfit/coat_tail", (cx, hip_y - 6))
+    fig.place(canvas, "hair/hair_back", (cx + 2, head_y))
+    leg((cx - hx, hip_y), 6.0, -8.0, far)
+    arm((cx - sx, sh_y), -8.0, -16.0, far)
+    fig.place(canvas, "gear/pauldron", (cx - sx, sh_y), -8.0, far)
+    fig.place(canvas, "body/hips", (cx, hip_y))
+    fig.place(canvas, "body/torso", (cx, waist_y))
+    tip, ang = (cx - 6, sh_y - 8), 12.0
+    for i in range(1, 4):
+        fig.place(canvas, f"outfit/scarf_{i}", tip, ang)
+        tip = polar(tip, ang, 24.0)
+        ang += 15.0
+    leg((cx + hx, hip_y), -5.0, -6.0, None)
+    fig.place(canvas, "body/head", (cx + 1, head_y))
+    fig.place(canvas, "hair/hair_front", (cx + 1, head_y))
+    fig.place(canvas, "gear/head_gear", (cx + 1, head_y))
+    arm((cx + sx, sh_y), 7.0, -14.0, None)
+    fig.place(canvas, "gear/pauldron", (cx + sx, sh_y), 7.0, None)
+
+
+def font(size):
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:
+        return ImageFont.load_default()
+
+
+def main():
+    n = len(ALL)
+    sheet = Image.new("RGBA", (CELL[0] * n, CELL[1]), BG)
+    d = ImageDraw.Draw(sheet)
+    f_title, f_body = font(21), font(14)
+    for i, design in enumerate(ALL):
+        x0 = i * CELL[0]
+        if i % 2 == 1:
+            d.rectangle([x0, 0, x0 + CELL[0] - 1, CELL[1]], fill=(27, 30, 40, 255))
+        d.line([(x0 + 18, GROUND), (x0 + CELL[0] - 18, GROUND)],
+               fill=(60, 66, 82, 255), width=2)
+        draw_figure(sheet, Figure(design.id), x0 + CELL[0] / 2, GROUND)
+        d.text((x0 + 20, 20), f"{chr(65+i)}.  {design.name}",
+               font=f_title, fill=(238, 240, 246, 255))
+        words, line, lines = design.blurb.split(), "", []
+        for w in words:
+            if len(line) + len(w) > 36:
+                lines.append(line); line = w
+            else:
+                line = (line + " " + w).strip()
+        lines.append(line)
+        for j, ln in enumerate(lines):
+            d.text((x0 + 20, 48 + j * 17), ln, font=f_body, fill=(150, 158, 176, 255))
+        h = Figure(design.id).m["joints"]["head_top"]
+        d.text((x0 + 20, CELL[1] - 30), f"{h:.0f}px tall", font=f_body,
+               fill=(120, 128, 146, 255))
+    out = os.path.join(ROOT, "build", "design_options.png")
+    sheet.resize((sheet.width * 2, sheet.height * 2), Image.LANCZOS).save(out)
+    print("wrote", out)
+
+
+if __name__ == "__main__":
+    main()
